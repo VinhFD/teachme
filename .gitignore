@@ -7,6 +7,10 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
 
 # next.js
 /.next/
@@ -26,6 +30,9 @@
 # local screenshots / assets not needed in repo
 /Screenshot*.png
 /*-*.png
+
+# cloned reference repos (keep locally, do not push)
+/references/learnhouse/
 
 # debug
 npm-debug.log*

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Logo } from './logo';
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from 'lucide-react';
+import { useTranslations } from '@/contexts/locale-context';
 
 interface Category {
   id: string;
@@ -13,6 +14,7 @@ interface Category {
 }
 
 export function Footer() {
+  const t = useTranslations();
   const currentYear = new Date().getFullYear();
   const [popularCategories, setPopularCategories] = useState<Category[]>([]);
 
@@ -54,10 +56,7 @@ export function Footer() {
           {/* Company Info */}
           <div className="space-y-4">
             <Logo size="md" showText={false} />
-            <p className="text-blue-600 text-sm leading-relaxed">
-              Nền tảng kết nối học viên Việt Nam với các giáo viên người nước ngoài tài năng, 
-              học tiếng Anh thông qua đam mê và kỹ năng chuyên môn.
-            </p>
+            <p className="text-blue-600 text-sm leading-relaxed">{t('footer.tagline')}</p>
             <div className="flex space-x-4">
               <a
                 href="#"
@@ -85,36 +84,36 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-blue-900 font-semibold mb-4">Liên kết nhanh</h3>
+            <h3 className="text-blue-900 font-semibold mb-4">{t('footer.quickLinks')}</h3>
             <ul className="space-y-2">
               <li>
                 <Link href="/about" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
-                  Giới thiệu
+                  {t('nav.public.about')}
                 </Link>
               </li>
               <li>
                 <Link href="/" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
-                  Khóa học
+                  {t('nav.public.courses')}
                 </Link>
               </li>
               <li>
                 <Link href="/categories" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
-                  Danh mục
+                  {t('nav.public.categories')}
                 </Link>
               </li>
               <li>
                 <Link href="/about-us" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
-                  Về chúng tôi
+                  {t('nav.public.aboutUs')}
                 </Link>
               </li>
               <li>
                 <Link href="/login" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
-                  Đăng nhập
+                  {t('nav.public.login')}
                 </Link>
               </li>
               <li>
                 <Link href="/register" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
-                  Đăng ký
+                  {t('nav.public.registerStudent')}
                 </Link>
               </li>
             </ul>
@@ -122,7 +121,7 @@ export function Footer() {
 
           {/* Categories */}
           <div>
-            <h3 className="text-blue-900 font-semibold mb-4">Danh mục phổ biến</h3>
+            <h3 className="text-blue-900 font-semibold mb-4">{t('footer.popularCategories')}</h3>
             <ul className="space-y-2">
               {popularCategories.length > 0 ? (
                 <>
@@ -138,14 +137,14 @@ export function Footer() {
                   ))}
                   <li>
                     <Link href="/categories" className="text-blue-600 hover:text-blue-700 text-sm transition-colors font-medium">
-                      Xem tất cả danh mục →
+                      {t('footer.viewAllCategoriesArrow')}
                     </Link>
                   </li>
                 </>
               ) : (
                 <li>
                   <Link href="/categories" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
-                    Xem tất cả danh mục
+                    {t('footer.viewAllCategories')}
                   </Link>
                 </li>
               )}
@@ -154,7 +153,7 @@ export function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-blue-900 font-semibold mb-4">Liên hệ</h3>
+            <h3 className="text-blue-900 font-semibold mb-4">{t('footer.contact')}</h3>
             <ul className="space-y-3">
               <li className="flex items-start space-x-3">
                 <Mail className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
@@ -171,7 +170,7 @@ export function Footer() {
               <li className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
                 <span className="text-blue-600 text-sm">
-                  Hà Nội, Việt Nam
+                  {t('footer.location')}
                 </span>
               </li>
             </ul>
@@ -182,17 +181,17 @@ export function Footer() {
         <div className="mt-8 pt-8 border-t border-gray-200">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-blue-600 text-sm">
-              © {currentYear} TeachMe Skills. Tất cả quyền được bảo lưu.
+              {t('footer.copyright', { year: currentYear })}
             </p>
             <div className="flex space-x-6 text-sm">
               <Link href="#" className="text-blue-600 hover:text-blue-700 transition-colors">
-                Chính sách bảo mật
+                {t('footer.privacy')}
               </Link>
               <Link href="#" className="text-blue-600 hover:text-blue-700 transition-colors">
-                Điều khoản sử dụng
+                {t('footer.terms')}
               </Link>
               <Link href="#" className="text-blue-600 hover:text-blue-700 transition-colors">
-                FAQ
+                {t('footer.faq')}
               </Link>
             </div>
           </div>

@@ -14,13 +14,29 @@ model User {
   id            String    @id @default(uuid())
   email         String    @unique
   password_hash String
-  role          String    // "teacher" | "admin"
+  role          String    // "teacher" | "admin" | "student"
   is_active     Boolean   @default(true)
   created_at    DateTime  @default(now())
   
   teacher_profile TeacherProfile?
+  student_profile StudentProfile?
+  registrations   Registration[]
   
   @@map("users")
+}
+
+model StudentProfile {
+  id         String   @id @default(uuid())
+  user_id    String   @unique
+  user       User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  name       String
+  phone      String
+  location   String?
+  avatar_url String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("student_profiles")
 }
 
 model TeacherProfile {
@@ -75,28 +91,171 @@ model Course {
   learning_outcomes String?
   teaching_method   String?
   expected_duration String?
+  session_count     Int      @default(24)
   is_published      Boolean  @default(false)
   created_at        DateTime @default(now())
   updated_at        DateTime @updatedAt
   
   registrations     Registration[]
+  study_groups      StudyGroup[]
   content_blocks    ContentBlock[] @relation("CourseContentBlocks")
   
   @@map("courses")
 }
 
+model StudyGroup {
+  id             String   @id @default(uuid())
+  course_id      String
+  course         Course   @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  name           String
+  description    String?
+  location       String
+  schedule_slots String?  // JSON string: Array of time slots
+  max_students   Int?
+  is_open        Boolean  @default(true)
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  registrations  Registration[]
+  session_logs   SessionLog[]
+  assignments    Assignment[]
+
+  @@map("study_groups")
+}
+
+model SessionLog {
+  id               String    @id @default(uuid())
+  study_group_id   String
+  study_group      StudyGroup @relation(fields: [study_group_id], references: [id], onDelete: Cascade)
+  session_number   Int
+  session_date     DateTime?
+  summary          String?
+  completed        Boolean   @default(false)
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+
+  attendances      Attendance[]
+  materials        SessionMaterial[]
+  assignments      Assignment[]
+
+  @@unique([study_group_id, session_number])
+  @@map("session_logs")
+}
+
+model Attendance {
+  id               String   @id @default(uuid())
+  session_log_id   String
+  session_log      SessionLog @relation(fields: [session_log_id], references: [id], onDelete: Cascade)
+  registration_id  String
+  registration     Registration @relation(fields: [registration_id], references: [id], onDelete: Cascade)
+  status           String   @default("present") // present | absent | late | excused
+  note             String?
+  created_at       DateTime @default(now())
+
+  @@unique([session_log_id, registration_id])
+  @@map("attendances")
+}
+
 model Registration {
   id                   String   @id @default(uuid())
+  user_id              String?
+  user                 User?    @relation(fields: [user_id], references: [id], onDelete: SetNull)
   course_id             String
   course                Course   @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  study_group_id        String?
+  study_group           StudyGroup? @relation(fields: [study_group_id], references: [id], onDelete: SetNull)
+  access_token          String?  @unique @default(uuid())
   student_name          String
   phone                 String
   student_location      String
   note                  String?
   available_time_slots  String?    // JSON string: Array of time slots
   created_at            DateTime @default(now())
-  
+
+  attendances           Attendance[]
+  submissions           Submission[]
+
   @@map("registrations")
+}
+
+model SessionMaterial {
+  id             String     @id @default(uuid())
+  session_log_id String
+  session_log    SessionLog @relation(fields: [session_log_id], references: [id], onDelete: Cascade)
+  title          String
+  description    String?
+  file_url       String
+  file_name      String
+  file_size      Int?
+  mime_type      String?
+  created_at     DateTime   @default(now())
+
+  @@map("session_materials")
+}
+
+model Assignment {
+  id               String     @id @default(uuid())
+  study_group_id   String
+  study_group      StudyGroup @relation(fields: [study_group_id], references: [id], onDelete: Cascade)
+  session_log_id   String?
+  session_log      SessionLog? @relation(fields: [session_log_id], references: [id], onDelete: SetNull)
+  title            String
+  description      String?
+  due_at           DateTime?
+  max_score        Float      @default(10)
+  is_published     Boolean    @default(true)
+  created_at       DateTime   @default(now())
+  updated_at       DateTime   @updatedAt
+
+  attachments      AssignmentAttachment[]
+  submissions      Submission[]
+
+  @@map("assignments")
+}
+
+model AssignmentAttachment {
+  id            String     @id @default(uuid())
+  assignment_id String
+  assignment    Assignment @relation(fields: [assignment_id], references: [id], onDelete: Cascade)
+  file_url      String
+  file_name     String
+  file_size     Int?
+  mime_type     String?
+  created_at    DateTime   @default(now())
+
+  @@map("assignment_attachments")
+}
+
+model Submission {
+  id               String       @id @default(uuid())
+  assignment_id    String
+  assignment       Assignment   @relation(fields: [assignment_id], references: [id], onDelete: Cascade)
+  registration_id  String
+  registration     Registration @relation(fields: [registration_id], references: [id], onDelete: Cascade)
+  note             String?
+  submitted_at     DateTime?
+  score            Float?
+  feedback         String?
+  graded_at        DateTime?
+  status           String       @default("not_submitted") // not_submitted | submitted | graded | returned
+
+  files            SubmissionFile[]
+
+  @@unique([assignment_id, registration_id])
+  @@map("submissions")
+}
+
+model SubmissionFile {
+  id            String     @id @default(uuid())
+  submission_id String
+  submission    Submission @relation(fields: [submission_id], references: [id], onDelete: Cascade)
+  file_url      String
+  file_name     String
+  file_size      Int?
+  mime_type     String?
+  created_at    DateTime   @default(now())
+
+  @@map("submission_files")
 }
 
 model ContentBlock {

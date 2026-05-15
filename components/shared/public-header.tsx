@@ -3,7 +3,10 @@
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Logo } from '@/components/shared/logo';
+import { LocaleSwitcher } from '@/components/shared/locale-switcher';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTranslations } from '@/contexts/locale-context';
+import { getHomePath } from '@/shared/auth-roles';
 import { User, LogOut } from 'lucide-react';
 
 interface PublicHeaderProps {
@@ -12,12 +15,14 @@ interface PublicHeaderProps {
   backLabel?: string;
 }
 
-export function PublicHeader({ showBackButton = false, backHref = '/', backLabel = 'Quay lại' }: PublicHeaderProps) {
+export function PublicHeader({
+  showBackButton = false,
+  backHref = '/',
+  backLabel,
+}: PublicHeaderProps) {
+  const t = useTranslations();
   const { user, loading, logout } = useAuth();
-
-  const handleLogout = async () => {
-    await logout();
-  };
+  const resolvedBackLabel = backLabel ?? t('nav.public.back');
 
   return (
     <header className="bg-white border-b border-gray-200">
@@ -27,48 +32,58 @@ export function PublicHeader({ showBackButton = false, backHref = '/', backLabel
             <Logo size="lg" showText={false} />
             {showBackButton && (
               <Link href={backHref} className="flex items-center text-blue-600 hover:text-blue-700">
-                <span className="font-medium text-sm">{backLabel}</span>
+                <span className="font-medium text-sm">{resolvedBackLabel}</span>
               </Link>
             )}
           </div>
           <nav className="hidden md:flex space-x-6 flex-1 justify-center">
             <Link href="/about" className="text-blue-700 hover:text-blue-600 text-sm uppercase">
-              Giới thiệu
+              {t('nav.public.about')}
             </Link>
             <Link href="/" className="text-blue-700 hover:text-blue-600 text-sm uppercase">
-              Khóa học
+              {t('nav.public.courses')}
             </Link>
             <Link href="/categories" className="text-blue-700 hover:text-blue-600 text-sm uppercase">
-              Danh mục
+              {t('nav.public.categories')}
             </Link>
             <Link href="/about-us" className="text-blue-700 hover:text-blue-600 text-sm uppercase">
-              Về chúng tôi
+              {t('nav.public.aboutUs')}
             </Link>
           </nav>
           <div className="flex items-center space-x-2">
+            <LocaleSwitcher />
             {loading ? (
-              <div className="w-20 h-8"></div>
+              <div className="w-20 h-8" />
             ) : user ? (
               <>
-                <Link href="/dashboard">
+                <Link href={getHomePath(user.role)}>
                   <Button variant="outline" size="sm" className="flex items-center space-x-2">
-                    {user.teacher_profile?.avatar_url ? (
+                    {user.teacher_profile?.avatar_url || user.student_profile?.avatar_url ? (
                       <img
-                        src={user.teacher_profile.avatar_url}
-                        alt={user.teacher_profile.name || user.email}
+                        src={
+                          user.teacher_profile?.avatar_url || user.student_profile?.avatar_url
+                        }
+                        alt={
+                          user.teacher_profile?.name ||
+                          user.student_profile?.name ||
+                          user.email
+                        }
                         className="w-4 h-4 rounded-full"
                       />
                     ) : (
                       <User className="w-4 h-4" />
                     )}
-                    <span>{user.teacher_profile?.name || user.email}</span>
+                    <span>
+                      {user.teacher_profile?.name || user.student_profile?.name || user.email}
+                    </span>
                   </Button>
                 </Link>
                 <Button
                   variant="ghost"
                   size="sm"
-                  onClick={handleLogout}
+                  onClick={() => logout()}
                   className="text-blue-600 hover:text-blue-700"
+                  title={t('common.logout')}
                 >
                   <LogOut className="w-4 h-4" />
                 </Button>
@@ -76,10 +91,12 @@ export function PublicHeader({ showBackButton = false, backHref = '/', backLabel
             ) : (
               <>
                 <Link href="/login">
-                  <Button variant="outline" size="sm">Đăng nhập</Button>
+                  <Button variant="outline" size="sm">
+                    {t('nav.public.login')}
+                  </Button>
                 </Link>
-                <Link href="/register">
-                  <Button size="sm">Đăng ký</Button>
+                <Link href="/register/student">
+                  <Button size="sm">{t('nav.public.registerStudent')}</Button>
                 </Link>
               </>
             )}

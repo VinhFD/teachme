@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { PublicHeader } from '@/components/shared/public-header';
 import { Footer } from '@/components/shared/footer';
 import { BookOpen, ArrowLeft } from 'lucide-react';
+import { useTranslations } from '@/contexts/locale-context';
 
 interface ChildCategory {
   id: string;
@@ -28,6 +29,7 @@ interface Category {
 }
 
 export default function CategoriesPage() {
+  const t = useTranslations();
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -56,34 +58,34 @@ export default function CategoriesPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <PublicHeader showBackButton={true} backHref="/" backLabel="Quay lại trang chủ" />
+      <PublicHeader showBackButton={true} backHref="/" backLabel={t('nav.public.backToHome')} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Back Button */}
         <div className="mb-6">
           <Link href="/" className="inline-flex items-center text-blue-600 hover:text-blue-700">
             <ArrowLeft className="w-4 h-4 mr-2" />
-            <span>Quay lại trang chủ</span>
+            <span>{t('nav.public.backToHome')}</span>
           </Link>
         </div>
 
         {/* Page Title */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-blue-900 mb-2">Danh mục khóa học</h1>
-          <p className="text-blue-600">Chọn danh mục để xem các khóa học liên quan</p>
+          <h1 className="text-3xl font-bold text-blue-900 mb-2">{t('pages.categories.title')}</h1>
+          <p className="text-blue-600">{t('pages.categories.subtitle')}</p>
         </div>
 
         {/* Categories Grid */}
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-blue-600">Đang tải...</p>
+            <p className="mt-4 text-blue-600">{t('common.loading')}</p>
           </div>
         ) : categories.length === 0 ? (
           <div className="text-center py-12">
             <BookOpen className="w-16 h-16 text-blue-400 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold text-blue-900 mb-2">Chưa có danh mục</h3>
-            <p className="text-blue-600">Hiện tại chưa có danh mục khóa học nào</p>
+            <h3 className="text-xl font-semibold text-blue-900 mb-2">{t('pages.categories.emptyTitle')}</h3>
+            <p className="text-blue-600">{t('pages.categories.emptyDescription')}</p>
           </div>
         ) : (
           <div className="space-y-6">
@@ -145,7 +147,7 @@ export default function CategoriesPage() {
                       ))}
                     </div>
                   ) : (
-                    <p className="text-blue-600 text-sm">Chưa có danh mục con</p>
+                    <p className="text-blue-600 text-sm">{t('pages.categories.noChildCategories')}</p>
                   )}
                 </CardContent>
               </Card>

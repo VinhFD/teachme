@@ -4,6 +4,7 @@ import React from 'react';
 import { RichContentBlock } from '@/shared/types';
 import { parseRichContent } from '@/shared/utils/richContent';
 import { normalizeImageUrl } from '@/lib/shared';
+import { useTranslations } from '@/contexts/locale-context';
 
 interface RichContentViewerProps {
   content: RichContentBlock[] | string | any;
@@ -11,6 +12,7 @@ interface RichContentViewerProps {
 }
 
 export function RichContentViewer({ content, className = '' }: RichContentViewerProps) {
+  const t = useTranslations();
   const parseContent = (): RichContentBlock[] => {
     if (!content) {
       return [];
@@ -171,7 +173,7 @@ export function RichContentViewer({ content, className = '' }: RichContentViewer
                     </div>
                     <div className="flex-1">
                       <p className="text-sm font-medium text-blue-900">
-                        {block.metadata?.caption || 'File đính kèm'}
+                        {block.metadata?.caption || t('richContent.attachmentFallback')}
                       </p>
                       <a
                         href={content}
@@ -179,7 +181,7 @@ export function RichContentViewer({ content, className = '' }: RichContentViewer
                         rel="noopener noreferrer"
                         className="text-xs text-blue-600 hover:underline"
                       >
-                        Tải xuống
+                        {t('common.downloadTitle')}
                       </a>
                     </div>
                   </div>

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useRichContentUpload } from '@/shared/hooks/useRichContentUpload';
 import { RichContentBlock } from '@/shared/types';
+import { useTranslations } from '@/contexts/locale-context';
 import {
   Plus,
   Type,
@@ -30,6 +31,7 @@ function TextBlock({ block, onUpdate, onDelete }: {
   onUpdate: (block: RichContentBlock) => void;
   onDelete: () => void;
 }) {
+  const t = useTranslations();
   const [isEditing, setIsEditing] = useState(false);
 
   return (
@@ -63,13 +65,13 @@ function TextBlock({ block, onUpdate, onDelete }: {
           onChange={(e) => onUpdate({ ...block, content: e.target.value })}
           onBlur={() => setIsEditing(false)}
           className="w-full min-h-[100px] border-none outline-none resize-none bg-transparent"
-          placeholder="Nhập nội dung văn bản..."
+          placeholder={t('richContent.textPlaceholder')}
           autoFocus
         />
       ) : (
         <div className="whitespace-pre-wrap cursor-pointer" onClick={() => setIsEditing(true)}>
           {block.content || (
-            <span className="text-blue-400 italic">Nhấp để chỉnh sửa văn bản...</span>
+            <span className="text-blue-400 italic">{t('richContent.clickToEdit')}</span>
           )}
         </div>
       )}
@@ -82,6 +84,7 @@ function ImageBlock({ block, onUpdate, onDelete }: {
   onUpdate: (block: RichContentBlock) => void;
   onDelete: () => void;
 }) {
+  const t = useTranslations();
   const [url, setUrl] = useState(block.content);
   const [alt, setAlt] = useState(block.metadata?.alt || '');
   const [caption, setCaption] = useState(block.metadata?.caption || '');
@@ -143,7 +146,7 @@ function ImageBlock({ block, onUpdate, onDelete }: {
         {/* Upload Section */}
         <div>
           <label className="block text-sm font-medium text-blue-700 mb-2">
-            Upload ảnh hoặc nhập URL
+            {t('richContent.uploadOrUrl')}
           </label>
           <div className="space-y-2">
             <div
@@ -177,13 +180,13 @@ function ImageBlock({ block, onUpdate, onDelete }: {
               {uploading ? (
                 <div className="flex items-center justify-center space-x-2">
                   <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
-                  <span className="text-sm text-blue-600">Đang upload...</span>
+                  <span className="text-sm text-blue-600">{t('fileUpload.uploading')}</span>
                 </div>
               ) : (
                 <>
                   <Image className="w-8 h-8 text-blue-400 mx-auto mb-2" />
-                  <p className="text-sm text-blue-600">Kéo thả ảnh vào đây hoặc click để chọn</p>
-                  <p className="text-xs text-blue-500 mt-1">PNG, JPG, GIF tối đa 10MB</p>
+                  <p className="text-sm text-blue-600">{t('richContent.imageDropHint')}</p>
+                  <p className="text-xs text-blue-500 mt-1">{t('richContent.imageFormats')}</p>
                 </>
               )}
             </div>
@@ -192,7 +195,7 @@ function ImageBlock({ block, onUpdate, onDelete }: {
 
         <div>
           <label className="block text-sm font-medium text-blue-700 mb-1">
-            Hoặc nhập URL hình ảnh
+            {t('richContent.uploadOrUrl')}
           </label>
           <input
             type="text"
@@ -200,13 +203,13 @@ function ImageBlock({ block, onUpdate, onDelete }: {
             onChange={(e) => setUrl(e.target.value)}
             onBlur={handleSave}
             className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="https://example.com/image.jpg hoặc /uploads/image.jpg"
+            placeholder={t('richContent.imageUrlPlaceholder')}
           />
         </div>
 
         <div>
           <label className="block text-sm font-medium text-blue-700 mb-1">
-            Alt text
+            Alt
           </label>
           <input
             type="text"
@@ -214,7 +217,7 @@ function ImageBlock({ block, onUpdate, onDelete }: {
             onChange={(e) => setAlt(e.target.value)}
             onBlur={handleSave}
             className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Mô tả hình ảnh"
+            placeholder={t('richContent.imageAltPlaceholder')}
           />
         </div>
 
@@ -228,7 +231,7 @@ function ImageBlock({ block, onUpdate, onDelete }: {
             onChange={(e) => setCaption(e.target.value)}
             onBlur={handleSave}
             className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Chú thích hình ảnh"
+            placeholder={t('richContent.imageCaptionPlaceholder')}
           />
         </div>
 
@@ -257,6 +260,7 @@ function VideoBlock({ block, onUpdate, onDelete }: {
   onUpdate: (block: RichContentBlock) => void;
   onDelete: () => void;
 }) {
+  const t = useTranslations();
   const [url, setUrl] = useState(block.content);
   const [caption, setCaption] = useState(block.metadata?.caption || '');
 
@@ -308,7 +312,7 @@ function VideoBlock({ block, onUpdate, onDelete }: {
       <div className="space-y-3">
         <div>
           <label className="block text-sm font-medium text-blue-700 mb-1">
-            URL video (YouTube, Vimeo)
+            {t('richContent.uploadOrUrl')}
           </label>
           <input
             type="text"
@@ -330,7 +334,7 @@ function VideoBlock({ block, onUpdate, onDelete }: {
             onChange={(e) => setCaption(e.target.value)}
             onBlur={handleSave}
             className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Chú thích video"
+            placeholder={t('richContent.videoCaptionPlaceholder')}
           />
         </div>
 
@@ -371,6 +375,7 @@ function FileBlock({ block, onUpdate, onDelete }: {
   onUpdate: (block: RichContentBlock) => void;
   onDelete: () => void;
 }) {
+  const t = useTranslations();
   const [url, setUrl] = useState(block.content);
   const [fileName, setFileName] = useState(block.metadata?.caption || '');
   const [uploading, setUploading] = useState(false);
@@ -441,7 +446,7 @@ function FileBlock({ block, onUpdate, onDelete }: {
       <div className="space-y-3">
         <div>
           <label className="block text-sm font-medium text-blue-700 mb-2">
-            Upload file hoặc nhập URL
+            {t('richContent.uploadOrUrl')}
           </label>
           <div
             onDragOver={(e) => {
@@ -473,13 +478,13 @@ function FileBlock({ block, onUpdate, onDelete }: {
             {uploading ? (
               <div className="flex items-center justify-center space-x-2">
                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
-                <span className="text-sm text-blue-600">Đang upload...</span>
+                <span className="text-sm text-blue-600">{t('fileUpload.uploading')}</span>
               </div>
             ) : (
               <>
                 <Paperclip className="w-8 h-8 text-blue-400 mx-auto mb-2" />
-                <p className="text-sm text-blue-600">Kéo thả file vào đây hoặc click để chọn</p>
-                <p className="text-xs text-blue-500 mt-1">PDF, DOC, DOCX, XLS, XLSX tối đa 10MB</p>
+                <p className="text-sm text-blue-600">{t('richContent.fileDropHint')}</p>
+                <p className="text-xs text-blue-500 mt-1">{t('richContent.fileFormats')}</p>
               </>
             )}
           </div>
@@ -487,7 +492,7 @@ function FileBlock({ block, onUpdate, onDelete }: {
 
         <div>
           <label className="block text-sm font-medium text-blue-700 mb-1">
-            Hoặc nhập URL file
+            {t('richContent.uploadOrUrl')}
           </label>
           <input
             type="text"
@@ -501,7 +506,7 @@ function FileBlock({ block, onUpdate, onDelete }: {
 
         <div>
           <label className="block text-sm font-medium text-blue-700 mb-1">
-            Tên file
+            {t('richContent.addFile')}
           </label>
           <input
             type="text"
@@ -509,7 +514,7 @@ function FileBlock({ block, onUpdate, onDelete }: {
             onChange={(e) => setFileName(e.target.value)}
             onBlur={handleSave}
             className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Tên file hiển thị"
+            placeholder={t('richContent.fileNamePlaceholder')}
           />
         </div>
 
@@ -518,7 +523,7 @@ function FileBlock({ block, onUpdate, onDelete }: {
             <div className="flex items-center space-x-2">
               <File className="w-5 h-5 text-blue-600" />
               <div className="flex-1">
-                <p className="text-sm font-medium text-blue-900">{fileName || 'File đính kèm'}</p>
+                <p className="text-sm font-medium text-blue-900">{fileName || t('richContent.attachmentFallback')}</p>
                 <a
                   href={url}
                   target="_blank"
@@ -536,7 +541,14 @@ function FileBlock({ block, onUpdate, onDelete }: {
   );
 }
 
-export function RichContentEditor({ value = [], onChange, placeholder, label = 'Nội dung bài viết' }: RichContentEditorProps) {
+export function RichContentEditor({
+  value = [],
+  onChange,
+  placeholder,
+  label,
+}: RichContentEditorProps) {
+  const t = useTranslations();
+  const resolvedLabel = label ?? t('richContent.defaultLabel');
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
   const addBlock = (type: 'text' | 'image' | 'video' | 'file') => {
@@ -593,7 +605,7 @@ export function RichContentEditor({ value = [], onChange, placeholder, label = '
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <label className="block text-sm font-medium text-blue-700">
-          {label}
+          {resolvedLabel}
         </label>
         <div className="flex space-x-2">
           <Button
@@ -604,7 +616,7 @@ export function RichContentEditor({ value = [], onChange, placeholder, label = '
             className="flex items-center text-blue-600 hover:text-blue-700"
           >
             <Type className="w-4 h-4 mr-1" />
-            Thêm Text
+            {t('richContent.addText')}
           </Button>
           <Button
             type="button"
@@ -614,7 +626,7 @@ export function RichContentEditor({ value = [], onChange, placeholder, label = '
             className="flex items-center text-blue-600 hover:text-blue-700"
           >
             <Image className="w-4 h-4 mr-1" />
-            Thêm Ảnh
+            {t('richContent.addImage')}
           </Button>
           <Button
             type="button"
@@ -624,7 +636,7 @@ export function RichContentEditor({ value = [], onChange, placeholder, label = '
             className="flex items-center text-blue-600 hover:text-blue-700"
           >
             <Video className="w-4 h-4 mr-1" />
-            Thêm Video
+            {t('richContent.addVideo')}
           </Button>
           <Button
             type="button"
@@ -634,7 +646,7 @@ export function RichContentEditor({ value = [], onChange, placeholder, label = '
             className="flex items-center text-blue-600 hover:text-blue-700"
           >
             <Paperclip className="w-4 h-4 mr-1" />
-            Thêm File
+            {t('richContent.addFile')}
           </Button>
         </div>
       </div>
@@ -645,8 +657,8 @@ export function RichContentEditor({ value = [], onChange, placeholder, label = '
             <div className="mb-4">
               <Plus className="w-12 h-12 mx-auto text-blue-400" />
             </div>
-            <p className="text-lg font-medium">Chưa có nội dung</p>
-            <p className="text-sm">Thêm text, hình ảnh, video hoặc file để tạo nội dung chi tiết</p>
+            <p className="text-lg font-medium">{t('richContent.emptyTitle')}</p>
+            <p className="text-sm">{t('richContent.emptyDescription')}</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -694,7 +706,7 @@ export function RichContentEditor({ value = [], onChange, placeholder, label = '
       </div>
 
       <p className="text-xs text-blue-500">
-        Kéo thả để sắp xếp thứ tự các khối nội dung. Mỗi khối có thể chỉnh sửa riêng biệt.
+        {t('richContent.emptyHint')}
       </p>
     </div>
   );

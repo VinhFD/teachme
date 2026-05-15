@@ -9,9 +9,12 @@ import toast from 'react-hot-toast';
 import Link from 'next/link';
 import { Logo } from '@/components/shared/logo';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTranslations } from '@/contexts/locale-context';
+import { getHomePath } from '@/shared/auth-roles';
 
 export default function LoginPage() {
   const router = useRouter();
+  const t = useTranslations();
   const { user, loading: authLoading, checkAuth } = useAuth();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -21,7 +24,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!authLoading && user) {
-      router.push('/dashboard');
+      router.push(getHomePath(user.role));
     }
   }, [user, authLoading, router]);
 
@@ -39,15 +42,14 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Login failed');
+        throw new Error(data.error || t('auth.login.failed'));
       }
 
-      toast.success('Đăng nhập thành công!');
-      // Refresh auth state
+      toast.success(t('auth.login.success'));
       await checkAuth();
-      router.push('/dashboard');
-    } catch (error: any) {
-      toast.error(error.message || 'Đăng nhập thất bại');
+      router.push(getHomePath(data.user?.role || 'teacher'));
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : t('auth.login.failed'));
     } finally {
       setLoading(false);
     }
@@ -58,14 +60,14 @@ export default function LoginPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">Đang tải...</p>
+          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
         </div>
       </div>
     );
   }
 
   if (user) {
-    return null; // Will redirect
+    return null;
   }
 
   return (
@@ -75,16 +77,14 @@ export default function LoginPage() {
           <div className="flex justify-center mb-4">
             <Logo size="lg" showText={false} />
           </div>
-          <CardTitle className="text-2xl">Đăng nhập</CardTitle>
-          <CardDescription>
-            Đăng nhập vào tài khoản của bạn
-          </CardDescription>
+          <CardTitle className="text-2xl">{t('auth.login.title')}</CardTitle>
+          <CardDescription>{t('auth.login.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-blue-700 mb-1">
-                Email
+                {t('common.email')}
               </label>
               <Input
                 id="email"
@@ -92,12 +92,12 @@ export default function LoginPage() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 required
-                placeholder="your@email.com"
+                placeholder={t('auth.login.emailPlaceholder')}
               />
             </div>
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-blue-700 mb-1">
-                Mật khẩu
+                {t('common.password')}
               </label>
               <Input
                 id="password"
@@ -105,22 +105,28 @@ export default function LoginPage() {
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 required
-                placeholder="••••••••"
+                placeholder={t('auth.login.passwordPlaceholder')}
               />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Đang đăng nhập...' : 'Đăng nhập'}
+              {loading ? t('auth.login.submitting') : t('auth.login.submit')}
             </Button>
           </form>
-          <div className="mt-4 text-center text-sm">
-            <span className="text-blue-600">Chưa có tài khoản? </span>
-            <Link href="/register" className="text-blue-600 hover:underline">
-              Đăng ký
-            </Link>
+          <div className="mt-4 text-center text-sm space-y-2">
+            <p>
+              <span className="text-blue-600">{t('auth.login.noAccount')} </span>
+              <Link href="/register/student" className="text-blue-600 hover:underline font-medium">
+                {t('auth.login.registerStudent')}
+              </Link>
+            </p>
+            <p>
+              <Link href="/register" className="text-blue-600 hover:underline">
+                {t('auth.login.registerTeacher')}
+              </Link>
+            </p>
           </div>
         </CardContent>
       </Card>
     </div>
   );
 }
-

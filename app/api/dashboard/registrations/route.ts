@@ -52,6 +52,13 @@ export async function GET() {
             },
           },
         },
+        study_group: {
+          select: {
+            id: true,
+            name: true,
+            location: true,
+          },
+        },
       },
       orderBy: {
         created_at: 'desc',

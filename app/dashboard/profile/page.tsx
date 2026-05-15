@@ -10,6 +10,7 @@ import { FileUploadDragDrop } from '@/components/file-upload-drag-drop';
 import { RichContentEditor } from '@/components/shared/rich-content-editor';
 import { RichContentBlock } from '@/shared/types';
 import { TimeSlotPicker } from '@/components/shared/time-slot-picker';
+import { useTranslations } from '@/contexts/locale-context';
 
 interface TeacherProfile {
   id: string;
@@ -25,6 +26,8 @@ interface TeacherProfile {
 }
 
 export default function ProfilePage() {
+  const t = useTranslations();
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [profile, setProfile] = useState<TeacherProfile | null>(null);
@@ -97,7 +100,7 @@ export default function ProfilePage() {
         setBioBlocks([]);
       }
     } catch (error: any) {
-      toast.error(error.message || 'Failed to load profile');
+      toast.error(error.message || t('dashboard.profile.loadFailed'));
     } finally {
       setLoading(false);
     }
@@ -126,10 +129,10 @@ export default function ProfilePage() {
         throw new Error('Failed to save profile');
       }
 
-      toast.success('Cập nhật hồ sơ thành công!');
+      toast.success(t('dashboard.profile.saveSuccess'));
       fetchProfile();
     } catch (error: any) {
-      toast.error(error.message || 'Failed to save profile');
+      toast.error(error.message || t('dashboard.profile.saveFailed'));
     } finally {
       setSaving(false);
     }
@@ -163,7 +166,7 @@ export default function ProfilePage() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">Đang tải...</p>
+          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -172,8 +175,8 @@ export default function ProfilePage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-3xl font-bold text-blue-900">Hồ sơ giảng viên</h1>
-        <p className="text-blue-600 mt-1">Quản lý thông tin hồ sơ của bạn</p>
+        <h1 className="text-3xl font-bold text-blue-900">{t('dashboard.profile.title')}</h1>
+        <p className="text-blue-600 mt-1">{t('dashboard.profile.subtitle')}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -182,46 +185,46 @@ export default function ProfilePage() {
           {/* Basic Info */}
           <Card>
             <CardHeader>
-              <CardTitle>Thông tin cơ bản</CardTitle>
+              <CardTitle>{t('dashboard.profile.basicInfo')}</CardTitle>
               <CardDescription>
-                Thông tin cá nhân và chuyên môn
+                {t('dashboard.profile.basicDesc')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-blue-700 mb-1">
-                  Họ và tên
+                  {t('common.name')}
                 </label>
                 <Input
                   id="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="VD: Nguyễn Văn A"
+                  placeholder={t('dashboard.profile.namePlaceholder')}
                 />
               </div>
 
               <div>
                 <label htmlFor="nationality" className="block text-sm font-medium text-blue-700 mb-1">
-                  Quốc tịch
+                  {t('dashboard.profile.nationality')}
                 </label>
                 <Input
                   id="nationality"
                   value={formData.nationality}
                   onChange={(e) => setFormData({ ...formData, nationality: e.target.value })}
-                  placeholder="VD: Vietnam"
+                  placeholder={t('dashboard.profile.nationalityPlaceholder')}
                 />
               </div>
 
               <div>
                 <label className="block text-sm font-medium text-blue-700 mb-2">
-                  Ngôn ngữ
+                  {t('dashboard.profile.languages')}
                 </label>
                 <div className="space-y-2">
                   <div className="flex space-x-2">
                     <Input
                       value={newLanguage}
                       onChange={(e) => setNewLanguage(e.target.value)}
-                      placeholder="VD: Vietnamese"
+                      placeholder={t('dashboard.profile.languagePlaceholder')}
                       onKeyPress={(e) => {
                         if (e.key === 'Enter') {
                           e.preventDefault();
@@ -234,7 +237,7 @@ export default function ProfilePage() {
                       onClick={() => addItem('languages', newLanguage)}
                       variant="outline"
                     >
-                      Thêm
+                      {t('common.add')}
                     </Button>
                   </div>
                   {formData.languages.length > 0 && (
@@ -261,14 +264,14 @@ export default function ProfilePage() {
 
               <div>
                 <label className="block text-sm font-medium text-blue-700 mb-2">
-                  Kỹ năng
+                  {t('dashboard.profile.skills')}
                 </label>
                 <div className="space-y-2">
                   <div className="flex space-x-2">
                     <Input
                       value={newSkill}
                       onChange={(e) => setNewSkill(e.target.value)}
-                      placeholder="VD: Math, Physics"
+                      placeholder={t('dashboard.profile.skillPlaceholder')}
                       onKeyPress={(e) => {
                         if (e.key === 'Enter') {
                           e.preventDefault();
@@ -281,7 +284,7 @@ export default function ProfilePage() {
                       onClick={() => addItem('skills', newSkill)}
                       variant="outline"
                     >
-                      Thêm
+                      {t('common.add')}
                     </Button>
                   </div>
                   {formData.skills.length > 0 && (
@@ -310,7 +313,7 @@ export default function ProfilePage() {
                 <RichContentEditor
                   value={bioBlocks}
                   onChange={setBioBlocks}
-                  label="Giới thiệu"
+                  label={t('dashboard.profile.bio')}
                 />
               </div>
             </CardContent>
@@ -319,22 +322,22 @@ export default function ProfilePage() {
           {/* Teaching Info */}
           <Card>
             <CardHeader>
-              <CardTitle>Thông tin giảng dạy</CardTitle>
+              <CardTitle>{t('dashboard.profile.teachingInfo')}</CardTitle>
               <CardDescription>
-                Địa điểm và thời gian có thể dạy
+                {t('dashboard.profile.teachingDesc')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-blue-700 mb-2">
-                  Địa điểm giảng dạy
+                  {t('dashboard.profile.teachingLocations')}
                 </label>
                 <div className="space-y-2">
                   <div className="flex space-x-2">
                     <Input
                       value={newLocation}
                       onChange={(e) => setNewLocation(e.target.value)}
-                      placeholder="VD: Hanoi, Ho Chi Minh City"
+                      placeholder={t('dashboard.profile.locationPlaceholder')}
                       onKeyPress={(e) => {
                         if (e.key === 'Enter') {
                           e.preventDefault();
@@ -347,7 +350,7 @@ export default function ProfilePage() {
                       onClick={() => addItem('teaching_locations', newLocation)}
                       variant="outline"
                     >
-                      Thêm
+                      {t('common.add')}
                     </Button>
                   </div>
                   {formData.teaching_locations.length > 0 && (
@@ -376,7 +379,7 @@ export default function ProfilePage() {
                 <TimeSlotPicker
                   value={formData.available_teaching_slots}
                   onChange={(slots) => setFormData({ ...formData, available_teaching_slots: slots })}
-                  label="Thời gian có thể dạy"
+                  label={t('dashboard.profile.availableTeaching')}
                 />
               </div>
             </CardContent>
@@ -388,7 +391,7 @@ export default function ProfilePage() {
           {/* Avatar */}
           <Card>
             <CardHeader>
-              <CardTitle>Ảnh đại diện</CardTitle>
+              <CardTitle>{t('dashboard.profile.avatar')}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -421,7 +424,7 @@ export default function ProfilePage() {
                 >
                   <div className="flex flex-col items-center justify-center p-4 text-center">
                     <Upload className="w-8 h-8 text-blue-400 mb-2" />
-                    <p className="text-sm text-blue-600">Upload ảnh đại diện</p>
+                    <p className="text-sm text-blue-600">{t('dashboard.profile.uploadAvatar')}</p>
                   </div>
                 </FileUploadDragDrop>
               </div>
@@ -431,16 +434,16 @@ export default function ProfilePage() {
           {/* Intro Video */}
           <Card>
             <CardHeader>
-              <CardTitle>Video giới thiệu</CardTitle>
+              <CardTitle>{t('dashboard.profile.introVideo')}</CardTitle>
               <CardDescription>
-                URL video giới thiệu (YouTube, Vimeo)
+                {t('dashboard.profile.introVideoDesc')}
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Input
                 value={formData.intro_video_url}
                 onChange={(e) => setFormData({ ...formData, intro_video_url: e.target.value })}
-                placeholder="https://www.youtube.com/watch?v=..."
+                placeholder={t('dashboard.profile.introVideoPlaceholder')}
               />
             </CardContent>
           </Card>
@@ -454,7 +457,7 @@ export default function ProfilePage() {
                 disabled={saving}
               >
                 <Save className="w-4 h-4 mr-2" />
-                {saving ? 'Đang lưu...' : 'Lưu hồ sơ'}
+                {saving ? t('common.saving') : t('dashboard.profile.saveProfile')}
               </Button>
             </CardContent>
           </Card>

@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Plus, X, Calendar } from 'lucide-react';
+import { useTranslations } from '@/contexts/locale-context';
 
 interface TimeSlot {
   day: string;
@@ -17,15 +18,25 @@ interface TimeSlotPickerProps {
   label?: string;
 }
 
-const DAYS_OF_WEEK = [
-  { value: 'Monday', label: 'Thứ 2' },
-  { value: 'Tuesday', label: 'Thứ 3' },
-  { value: 'Wednesday', label: 'Thứ 4' },
-  { value: 'Thursday', label: 'Thứ 5' },
-  { value: 'Friday', label: 'Thứ 6' },
-  { value: 'Saturday', label: 'Thứ 7' },
-  { value: 'Sunday', label: 'Chủ nhật' },
-];
+const DAY_KEYS = [
+  { value: 'Monday', key: 'monday' },
+  { value: 'Tuesday', key: 'tuesday' },
+  { value: 'Wednesday', key: 'wednesday' },
+  { value: 'Thursday', key: 'thursday' },
+  { value: 'Friday', key: 'friday' },
+  { value: 'Saturday', key: 'saturday' },
+  { value: 'Sunday', key: 'sunday' },
+] as const;
+
+const VN_DAY_TO_VALUE: Record<string, string> = {
+  'Thứ 2': 'Monday',
+  'Thứ 3': 'Tuesday',
+  'Thứ 4': 'Wednesday',
+  'Thứ 5': 'Thursday',
+  'Thứ 6': 'Friday',
+  'Thứ 7': 'Saturday',
+  'Chủ nhật': 'Sunday',
+};
 
 const TIME_SLOTS = [
   '6:00', '6:30', '7:00', '7:30', '8:00', '8:30', '9:00', '9:30',
@@ -34,7 +45,21 @@ const TIME_SLOTS = [
   '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00'
 ];
 
-export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có thể dạy' }: TimeSlotPickerProps) {
+export function TimeSlotPicker({ value = [], onChange, label }: TimeSlotPickerProps) {
+  const t = useTranslations();
+  const resolvedLabel = label ?? t('timeSlot.defaultLabel');
+  const daysOfWeek = useMemo(
+    () =>
+      DAY_KEYS.map((d) => ({
+        value: d.value,
+        label: t(`timeSlot.days.${d.key}`),
+      })),
+    [t]
+  );
+  const dayLabelByValue = useCallback(
+    (dayValue: string) => daysOfWeek.find((d) => d.value === dayValue)?.label || dayValue,
+    [daysOfWeek]
+  );
   const isInternalUpdate = useRef(false);
   const [slots, setSlots] = useState<TimeSlot[]>(() => {
     // Parse existing value strings to TimeSlot objects
@@ -46,17 +71,8 @@ export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có 
       // Try Vietnamese format first
       const vnMatch = slot.match(/(Thứ \d+|Chủ nhật)\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/);
       if (vnMatch) {
-        const dayMap: Record<string, string> = {
-          'Thứ 2': 'Monday',
-          'Thứ 3': 'Tuesday',
-          'Thứ 4': 'Wednesday',
-          'Thứ 5': 'Thursday',
-          'Thứ 6': 'Friday',
-          'Thứ 7': 'Saturday',
-          'Chủ nhật': 'Sunday',
-        };
         return {
-          day: dayMap[vnMatch[1]] || '',
+          day: VN_DAY_TO_VALUE[vnMatch[1]] || '',
           startTime: vnMatch[2],
           endTime: vnMatch[3],
         };
@@ -86,7 +102,7 @@ export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có 
     const currentFormatted = slots
       .filter(s => s.day && s.startTime && s.endTime)
       .map(s => {
-        const dayLabel = DAYS_OF_WEEK.find(d => d.value === s.day)?.label || s.day;
+        const dayLabel = dayLabelByValue(s.day);
         return `${dayLabel} ${s.startTime}-${s.endTime}`;
       })
       .sort();
@@ -108,17 +124,8 @@ export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có 
       const parsedSlots = value.map(slot => {
         const vnMatch = slot.match(/(Thứ \d+|Chủ nhật)\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/);
         if (vnMatch) {
-          const dayMap: Record<string, string> = {
-            'Thứ 2': 'Monday',
-            'Thứ 3': 'Tuesday',
-            'Thứ 4': 'Wednesday',
-            'Thứ 5': 'Thursday',
-            'Thứ 6': 'Friday',
-            'Thứ 7': 'Saturday',
-            'Chủ nhật': 'Sunday',
-          };
           return {
-            day: dayMap[vnMatch[1]] || '',
+            day: VN_DAY_TO_VALUE[vnMatch[1]] || '',
             startTime: vnMatch[2],
             endTime: vnMatch[3],
           };
@@ -164,7 +171,7 @@ export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có 
     const formattedSlots = slotsToUpdate
       .filter(slot => slot.day && slot.startTime && slot.endTime)
       .map(slot => {
-        const dayLabel = DAYS_OF_WEEK.find(d => d.value === slot.day)?.label || slot.day;
+        const dayLabel = dayLabelByValue(slot.day);
         return `${dayLabel} ${slot.startTime}-${slot.endTime}`;
       });
     isInternalUpdate.current = true;
@@ -174,7 +181,7 @@ export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có 
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium text-blue-700 mb-2">
-        {label}
+        {resolvedLabel}
       </label>
       
       {slots.map((slot, index) => (
@@ -186,8 +193,8 @@ export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có 
               onChange={(e) => updateSlot(index, 'day', e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option value="">Chọn thứ</option>
-              {DAYS_OF_WEEK.map((day) => (
+              <option value="">{t('timeSlot.selectDay')}</option>
+              {daysOfWeek.map((day) => (
                 <option key={day.value} value={day.value}>
                   {day.label}
                 </option>
@@ -200,7 +207,7 @@ export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có 
               onChange={(e) => updateSlot(index, 'startTime', e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option value="">Từ</option>
+              <option value="">{t('timeSlot.from')}</option>
               {TIME_SLOTS.map((time) => (
                 <option key={time} value={time}>
                   {time}
@@ -215,7 +222,7 @@ export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có 
               className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
               disabled={!slot.startTime}
             >
-              <option value="">Đến</option>
+              <option value="">{t('timeSlot.to')}</option>
               {TIME_SLOTS.filter(time => !slot.startTime || time > slot.startTime).map((time) => (
                 <option key={time} value={time}>
                   {time}
@@ -244,7 +251,7 @@ export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có 
         className="w-full"
       >
         <Plus className="w-4 h-4 mr-2" />
-        Thêm khung giờ
+        {t('timeSlot.addSlot')}
       </Button>
 
       {/* Preview */}
@@ -252,7 +259,7 @@ export function TimeSlotPicker({ value = [], onChange, label = 'Thời gian có 
         <div className="mt-2 p-2 bg-white rounded text-sm text-blue-600 border border-gray-200">
           <div className="flex items-center mb-1">
             <Calendar className="w-4 h-4 mr-2" />
-            <span className="font-medium">Đã chọn:</span>
+            <span className="font-medium">{t('timeSlot.selected')}</span>
           </div>
           <div className="space-y-1">
             {value.map((slot, index) => (

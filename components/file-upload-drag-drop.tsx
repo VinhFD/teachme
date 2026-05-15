@@ -3,6 +3,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { Upload, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { useTranslations } from '@/contexts/locale-context';
 
 interface FileUploadDragDropProps {
   uploadType: 'file' | 'image';
@@ -23,54 +24,56 @@ export function FileUploadDragDrop({
   className = '',
   children,
 }: FileUploadDragDropProps) {
+  const t = useTranslations();
   const [isDragging, setIsDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFile = useCallback(async (file: File) => {
-    // Validate file size
-    const maxSizeBytes = maxSizeMB * 1024 * 1024;
-    if (file.size > maxSizeBytes) {
-      const error = `File size exceeds ${maxSizeMB}MB limit`;
-      toast.error(error);
-      onUploadError?.(error);
-      return;
-    }
-
-    // Validate file type
-    if (uploadType === 'image' && !file.type.startsWith('image/')) {
-      const error = 'Please upload an image file';
-      toast.error(error);
-      onUploadError?.(error);
-      return;
-    }
-
-    setUploading(true);
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('type', uploadType);
-
-      const response = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error('Upload failed');
+  const handleFile = useCallback(
+    async (file: File) => {
+      const maxSizeBytes = maxSizeMB * 1024 * 1024;
+      if (file.size > maxSizeBytes) {
+        const error = t('fileUpload.sizeExceeded', { size: maxSizeMB });
+        toast.error(error);
+        onUploadError?.(error);
+        return;
       }
 
-      const data = await response.json();
-      onUploadSuccess(data.url, file.name, file.size, file.type);
-      toast.success('File uploaded successfully');
-    } catch (error: any) {
-      const errorMessage = error.message || 'Failed to upload file';
-      toast.error(errorMessage);
-      onUploadError?.(errorMessage);
-    } finally {
-      setUploading(false);
-    }
-  }, [uploadType, maxSizeMB, onUploadSuccess, onUploadError]);
+      if (uploadType === 'image' && !file.type.startsWith('image/')) {
+        const error = t('fileUpload.imageRequired');
+        toast.error(error);
+        onUploadError?.(error);
+        return;
+      }
+
+      setUploading(true);
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('type', uploadType);
+
+        const response = await fetch('/api/upload', {
+          method: 'POST',
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error(t('fileUpload.failed'));
+        }
+
+        const data = await response.json();
+        onUploadSuccess(data.url, file.name, file.size, file.type);
+        toast.success(t('fileUpload.success'));
+      } catch (error: unknown) {
+        const errorMessage = error instanceof Error ? error.message : t('fileUpload.failed');
+        toast.error(errorMessage);
+        onUploadError?.(errorMessage);
+      } finally {
+        setUploading(false);
+      }
+    },
+    [uploadType, maxSizeMB, onUploadSuccess, onUploadError, t]
+  );
 
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
@@ -84,27 +87,32 @@ export function FileUploadDragDrop({
     setIsDragging(false);
   }, []);
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setIsDragging(false);
+  const handleDrop = useCallback(
+    (e: React.DragEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setIsDragging(false);
 
-    const file = e.dataTransfer.files[0];
-    if (file) {
-      handleFile(file);
-    }
-  }, [handleFile]);
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        handleFile(file);
+      }
+    },
+    [handleFile]
+  );
 
-  const handleFileInput = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      handleFile(file);
-    }
-    // Reset input
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
-  }, [handleFile]);
+  const handleFileInput = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      const file = e.target.files?.[0];
+      if (file) {
+        handleFile(file);
+      }
+      if (fileInputRef.current) {
+        fileInputRef.current.value = '';
+      }
+    },
+    [handleFile]
+  );
 
   const handleClick = useCallback(() => {
     fileInputRef.current?.click();
@@ -130,26 +138,21 @@ export function FileUploadDragDrop({
         onChange={handleFileInput}
         className="hidden"
       />
-      
+
       {uploading ? (
         <div className="flex flex-col items-center justify-center p-6">
           <Loader2 className="w-8 h-8 text-blue-500 animate-spin mb-2" />
-          <p className="text-sm text-gray-600">Uploading...</p>
+          <p className="text-sm text-gray-600">{t('fileUpload.uploading')}</p>
         </div>
       ) : (
         children || (
           <div className="flex flex-col items-center justify-center p-6 text-center">
             <Upload className="w-8 h-8 text-gray-400 mb-2" />
-            <p className="text-sm font-medium text-gray-700">
-              Click to upload or drag and drop
-            </p>
-            <p className="text-xs text-gray-500 mt-1">
-              Max {maxSizeMB}MB
-            </p>
+            <p className="text-sm font-medium text-gray-700">{t('fileUpload.clickOrDrag')}</p>
+            <p className="text-xs text-gray-500 mt-1">{t('fileUpload.maxSize', { size: maxSizeMB })}</p>
           </div>
         )
       )}
     </div>
   );
 }
-

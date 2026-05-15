@@ -7,7 +7,8 @@ import {
   LayoutDashboard, 
   User, 
   BookOpen, 
-  FileText, 
+  FileText,
+  GraduationCap,
   LogOut,
   Plus,
   Menu,
@@ -15,12 +16,15 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Logo } from '@/components/shared/logo';
+import { LocaleSwitcher } from '@/components/shared/locale-switcher';
+import { useTranslations } from '@/contexts/locale-context';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
 }
 
 export default function DashboardLayout({ children }: DashboardLayoutProps) {
+  const t = useTranslations();
   const router = useRouter();
   const pathname = usePathname();
   const [user, setUser] = useState<any>(null);
@@ -39,6 +43,10 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
         return;
       }
       const data = await response.json();
+      if (data.user.role === 'student') {
+        router.push('/student');
+        return;
+      }
       setUser(data.user);
     } catch (error) {
       router.push('/login');
@@ -61,18 +69,19 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Đang tải...</p>
+          <p className="mt-4 text-gray-600">{t('common.loading')}</p>
         </div>
       </div>
     );
   }
 
   const menuItems = [
-    { href: '/dashboard', label: 'Tổng quan', icon: LayoutDashboard },
-    { href: '/dashboard/profile', label: 'Hồ sơ', icon: User },
-    { href: '/dashboard/courses', label: 'Khóa học', icon: BookOpen },
-    { href: '/dashboard/courses/new', label: 'Tạo khóa học', icon: Plus },
-    { href: '/dashboard/registrations', label: 'Đăng ký', icon: FileText },
+    { href: '/dashboard', label: t('nav.dashboard.overview'), icon: LayoutDashboard },
+    { href: '/dashboard/profile', label: t('nav.dashboard.profile'), icon: User },
+    { href: '/dashboard/courses', label: t('nav.dashboard.courses'), icon: BookOpen },
+    { href: '/dashboard/classes', label: t('nav.dashboard.classes'), icon: GraduationCap },
+    { href: '/dashboard/courses/new', label: t('nav.dashboard.createCourse'), icon: Plus },
+    { href: '/dashboard/registrations', label: t('nav.dashboard.registrations'), icon: FileText },
   ];
 
   return (
@@ -87,7 +96,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           {/* Logo */}
           <div className="p-6 border-b border-gray-200">
             <Logo size="md" showText={false} />
-            <p className="text-sm text-blue-500 mt-2">Dashboard</p>
+            <p className="text-sm text-blue-500 mt-2">{t('common.dashboard')}</p>
           </div>
 
           {/* Navigation */}
@@ -126,7 +135,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               className="w-full"
             >
               <LogOut className="w-4 h-4 mr-2" />
-              Đăng xuất
+              {t('common.logout')}
             </Button>
           </div>
         </div>
@@ -148,8 +157,9 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
               )}
             </button>
             <div className="flex items-center space-x-4">
+              <LocaleSwitcher />
               <Link href="/" className="text-sm text-blue-600 hover:text-blue-700">
-                Về trang chủ
+                {t('nav.dashboard.backToHome')}
               </Link>
             </div>
           </div>

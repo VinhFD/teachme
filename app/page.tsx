@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { PublicHeader } from '@/components/shared/public-header';
 import { Footer } from '@/components/shared/footer';
 import { buildDefaultSyllabus, parseSyllabus } from '@/shared/syllabus';
+import { useTranslations } from '@/contexts/locale-context';
 
 interface Course {
   id: string;
@@ -50,6 +51,7 @@ interface Category {
 }
 
 export default function Home() {
+  const t = useTranslations();
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
@@ -61,8 +63,8 @@ export default function Home() {
 
   // Set page title
   useEffect(() => {
-    document.title = 'Khóa học';
-  }, []);
+    document.title = t('course.home.pageTitle');
+  }, [t]);
 
   useEffect(() => {
     fetchCategories();
@@ -146,10 +148,8 @@ export default function Home() {
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-blue-500 to-blue-700 text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-4xl font-bold mb-4">Học tập mọi lúc, mọi nơi</h2>
-          <p className="text-xl text-blue-100 mb-8">
-            Kết nối với giảng viên chất lượng và khóa học phù hợp
-          </p>
+          <h2 className="text-4xl font-bold mb-4">{t('course.home.heroTitle')}</h2>
+          <p className="text-xl text-blue-100 mb-8">{t('course.home.heroSubtitle')}</p>
         </div>
       </section>
 
@@ -160,7 +160,7 @@ export default function Home() {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-400 w-5 h-5" />
             <Input
               type="text"
-              placeholder="Tìm kiếm khóa học..."
+              placeholder={t('course.home.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10"
@@ -178,7 +178,7 @@ export default function Home() {
                 router.push(`${pathname}?${params.toString()}`);
               }}
             >
-              Tất cả
+              {t('common.all')}
             </Button>
             {categories.map((category) => (
               <Button
@@ -202,14 +202,14 @@ export default function Home() {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-blue-600">Đang tải...</p>
+            <p className="mt-4 text-blue-600">{t('common.loading')}</p>
           </div>
         ) : filteredCourses.length === 0 ? (
           <div className="text-center py-12">
             <BookOpen className="w-16 h-16 text-blue-400 mx-auto mb-4" />
-            <p className="text-blue-600 text-lg">Chưa có khóa học nào</p>
+            <p className="text-blue-600 text-lg">{t('course.home.emptyTitle')}</p>
             <p className="text-blue-500 text-sm mt-2">
-              {searchQuery ? 'Thử tìm kiếm với từ khóa khác' : 'Hãy quay lại sau'}
+              {searchQuery ? t('common.tryDifferentSearch') : t('common.comeBackLater')}
             </p>
           </div>
         ) : (
@@ -234,7 +234,7 @@ export default function Home() {
                   <CardTitle className="text-lg line-clamp-2">{course.title}</CardTitle>
                   <CardDescription className="line-clamp-2">
                     {(() => {
-                      if (!course.course_overview) return 'Khóa học chất lượng';
+                      if (!course.course_overview) return t('common.qualityCourseFallback');
                       try {
                         const overviewBlocks = JSON.parse(course.course_overview);
                         if (Array.isArray(overviewBlocks) && overviewBlocks.length > 0) {
@@ -248,7 +248,7 @@ export default function Home() {
                         // If not JSON, treat as plain text
                         return course.course_overview;
                       }
-                      return 'Khóa học chất lượng';
+                      return t('common.qualityCourseFallback');
                     })()}
                   </CardDescription>
                 </CardHeader>
@@ -268,12 +268,12 @@ export default function Home() {
                     )}
                     {course.language && (
                       <div className="text-sm text-blue-600">
-                        Ngôn ngữ: {course.language}
+                        {t('common.languageLabel', { language: course.language })}
                       </div>
                     )}
                   </div>
                   <Link href={`/course/${course.id}`}>
-                    <Button className="w-full">Xem chi tiết</Button>
+                    <Button className="w-full">{t('course.home.viewDetails')}</Button>
                   </Link>
                 </CardContent>
               </Card>

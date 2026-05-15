@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { normalizeSessionCount } from '@/shared/syllabus';
 
 export async function GET() {
   try {
@@ -75,6 +76,7 @@ export async function POST(request: NextRequest) {
       learning_outcomes,
       teaching_method,
       expected_duration,
+      session_count,
       is_published,
       content_blocks,
     } = body;
@@ -112,6 +114,7 @@ export async function POST(request: NextRequest) {
         learning_outcomes: learning_outcomes || null,
         teaching_method: teaching_method || null,
         expected_duration: expected_duration || null,
+        session_count: normalizeSessionCount(session_count),
         is_published: is_published || false,
       },
     });

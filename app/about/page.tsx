@@ -1,22 +1,26 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { PublicHeader } from '@/components/shared/public-header';
 import { Footer } from '@/components/shared/footer';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Globe, Palette, Music, Code, Brush, Users, Target, Award, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Globe, Palette, Music, Code, Users, Target, Award, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useTranslations } from '@/contexts/locale-context';
 
 export default function AboutPage() {
+  const t = useTranslations();
+
   const [currentIndex, setCurrentIndex] = useState(0);
-  const galleryImages = [
-    { src: '/gallery-1.png', alt: 'Lớp học thực tế 1' },
-    { src: '/gallery-2.png', alt: 'Lớp học thực tế 2' },
-    { src: '/gallery-3.png', alt: 'Lớp học thực tế 3' },
-    { src: '/gallery-4.png', alt: 'Lớp học thực tế 4' },
-    { src: '/gallery-5.png', alt: 'Lớp học thực tế 5' },
-  ];
+  const galleryImages = useMemo(
+    () =>
+      [1, 2, 3, 4, 5].map((n) => ({
+        src: `/gallery-${n}.png`,
+        alt: t('pages.about.galleryAlt', { n }),
+      })),
+    [t]
+  );
 
   // Duplicate images for seamless infinite loop
   // We duplicate to allow smooth scrolling in both directions
@@ -46,10 +50,8 @@ export default function AboutPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Hero Section */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold text-blue-900 mb-4">Giới thiệu</h1>
-          <p className="text-xl text-blue-600 max-w-3xl mx-auto">
-            Học tiếng Anh thông qua đam mê của bạn - Kết nối với giáo viên người nước ngoài tài năng
-          </p>
+          <h1 className="text-4xl font-bold text-blue-900 mb-4">{t('pages.about.title')}</h1>
+          <p className="text-xl text-blue-600 max-w-3xl mx-auto">{t('pages.about.subtitle')}</p>
         </div>
 
         {/* Main Concept */}
@@ -57,16 +59,11 @@ export default function AboutPage() {
           <div className="bg-white p-8 rounded-lg shadow-sm">
             <div className="flex items-center mb-6">
               <Globe className="w-10 h-10 text-blue-600 mr-4" />
-              <h2 className="text-2xl font-bold text-blue-900">Phương pháp học tiếng Anh đột phá</h2>
+              <h2 className="text-2xl font-bold text-blue-900">{t('pages.about.methodTitle')}</h2>
             </div>
             <div className="space-y-4 text-blue-700 leading-relaxed">
-              <p>
-                <strong className="text-blue-900">TeachMe Skills</strong> là nền tảng kết nối học viên Việt Nam 
-                với các giáo viên người nước ngoài đang sinh sống và làm việc tại Việt Nam. Điều đặc biệt là 
-                các giáo viên của chúng tôi không chỉ là chuyên gia tiếng Anh, mà còn là những người có nhiều 
-                kỹ năng và kiến thức chuyên sâu trong các lĩnh vực như:
-              </p>
-              
+              <p>{t('pages.about.methodIntro')}</p>
+
               {/* Skills with Images */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
                 {/* Coding */}
@@ -74,14 +71,14 @@ export default function AboutPage() {
                   <div className="relative h-48 rounded-lg overflow-hidden mb-3">
                     <Image
                       src="/about-coding.png"
-                      alt="Lớp học lập trình"
+                      alt={t('pages.about.codingClassAlt')}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                   <div className="flex items-center space-x-2">
                     <Code className="w-6 h-6 text-blue-600" />
-                    <span className="text-sm font-medium text-blue-900">Lập trình</span>
+                    <span className="text-sm font-medium text-blue-900">{t('pages.about.programming')}</span>
                   </div>
                 </div>
 
@@ -90,14 +87,14 @@ export default function AboutPage() {
                   <div className="relative h-48 rounded-lg overflow-hidden mb-3">
                     <Image
                       src="/about-music.png"
-                      alt="Lớp học guitar"
+                      alt={t('pages.about.musicClassAlt')}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                   <div className="flex items-center space-x-2">
                     <Music className="w-6 h-6 text-blue-600" />
-                    <span className="text-sm font-medium text-blue-900">Âm nhạc</span>
+                    <span className="text-sm font-medium text-blue-900">{t('pages.about.music')}</span>
                   </div>
                 </div>
 
@@ -106,61 +103,48 @@ export default function AboutPage() {
                   <div className="relative h-48 rounded-lg overflow-hidden mb-3">
                     <Image
                       src="/about-art.png"
-                      alt="Lớp học hội họa"
+                      alt={t('pages.about.artClassAlt')}
                       fill
                       className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
                   <div className="flex items-center space-x-2">
                     <Palette className="w-6 h-6 text-blue-600" />
-                    <span className="text-sm font-medium text-blue-900">Hội họa</span>
+                    <span className="text-sm font-medium text-blue-900">{t('pages.about.painting')}</span>
                   </div>
                 </div>
               </div>
 
-              <p>
-                Chúng tôi tin rằng việc học tiếng Anh sẽ trở nên hiệu quả và thú vị hơn nhiều khi bạn học 
-                thông qua những gì bạn đam mê. Thay vì học tiếng Anh một cách khô khan, bạn sẽ được học tiếng Anh 
-                trong quá trình khám phá và phát triển kỹ năng mà bạn yêu thích.
-              </p>
+              <p>{t('pages.about.methodOutro')}</p>
             </div>
           </div>
         </section>
 
         {/* Why This Works */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-blue-900 mb-6 text-center">Tại sao phương pháp này hiệu quả?</h2>
+          <h2 className="text-2xl font-bold text-blue-900 mb-6 text-center">{t('pages.about.whyEffective')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white p-6 rounded-lg shadow-sm">
               <Target className="w-10 h-10 text-blue-600 mb-4" />
-              <h3 className="text-lg font-semibold text-blue-900 mb-2">Học qua đam mê</h3>
-              <p className="text-blue-600 text-sm">
-                Khi bạn học tiếng Anh thông qua điều bạn yêu thích, bạn sẽ có động lực và hứng thú hơn, 
-                giúp việc học trở nên tự nhiên và dễ dàng.
-              </p>
+              <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.passionTitle')}</h3>
+              <p className="text-blue-600 text-sm">{t('pages.about.passionDesc')}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm">
               <Users className="w-10 h-10 text-blue-600 mb-4" />
-              <h3 className="text-lg font-semibold text-blue-900 mb-2">Giáo viên đa tài</h3>
-              <p className="text-blue-600 text-sm">
-                Các giáo viên người nước ngoài của chúng tôi vừa là chuyên gia tiếng Anh, vừa có kiến thức 
-                sâu về các lĩnh vực chuyên môn, mang đến trải nghiệm học tập phong phú.
-              </p>
+              <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.talentedTeachers')}</h3>
+              <p className="text-blue-600 text-sm">{t('pages.about.talentedTeachersDesc')}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm">
               <Award className="w-10 h-10 text-blue-600 mb-4" />
-              <h3 className="text-lg font-semibold text-blue-900 mb-2">Kết quả kép</h3>
-              <p className="text-blue-600 text-sm">
-                Bạn không chỉ cải thiện tiếng Anh mà còn phát triển kỹ năng chuyên môn, tạo ra giá trị 
-                kép cho bản thân.
-              </p>
+              <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.dualResults')}</h3>
+              <p className="text-blue-600 text-sm">{t('pages.about.dualResultsDesc')}</p>
             </div>
           </div>
         </section>
 
         {/* How It Works */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-blue-900 mb-6 text-center">Cách thức hoạt động</h2>
+          <h2 className="text-2xl font-bold text-blue-900 mb-6 text-center">{t('pages.about.howItWorks')}</h2>
           <div className="bg-white p-8 rounded-lg shadow-sm">
             <div className="space-y-6">
               <div className="flex items-start space-x-4">
@@ -168,10 +152,8 @@ export default function AboutPage() {
                   1
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-blue-900 mb-2">Chọn kỹ năng bạn yêu thích</h3>
-                  <p className="text-blue-600">
-                    Tìm kiếm khóa học về kỹ năng mà bạn đam mê - từ hội họa, âm nhạc, thiết kế đến lập trình.
-                  </p>
+                  <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.step1Title')}</h3>
+                  <p className="text-blue-600">{t('pages.about.step1Desc')}</p>
                 </div>
               </div>
               <div className="flex items-start space-x-4">
@@ -179,10 +161,8 @@ export default function AboutPage() {
                   2
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-blue-900 mb-2">Học với giáo viên người nước ngoài</h3>
-                  <p className="text-blue-600">
-                    Kết nối với giáo viên có chuyên môn trong lĩnh vực đó, học cả kỹ năng và tiếng Anh cùng lúc.
-                  </p>
+                  <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.step2Title')}</h3>
+                  <p className="text-blue-600">{t('pages.about.step2Desc')}</p>
                 </div>
               </div>
               <div className="flex items-start space-x-4">
@@ -190,11 +170,8 @@ export default function AboutPage() {
                   3
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-blue-900 mb-2">Thực hành và phát triển</h3>
-                  <p className="text-blue-600">
-                    Thông qua các bài tập và dự án thực tế, bạn sẽ vừa nâng cao kỹ năng chuyên môn, 
-                    vừa cải thiện khả năng tiếng Anh một cách tự nhiên.
-                  </p>
+                  <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.step3Title')}</h3>
+                  <p className="text-blue-600">{t('pages.about.step3Desc')}</p>
                 </div>
               </div>
             </div>
@@ -203,42 +180,30 @@ export default function AboutPage() {
 
         {/* Benefits */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-blue-900 mb-6 text-center">Lợi ích khi học với chúng tôi</h2>
+          <h2 className="text-2xl font-bold text-blue-900 mb-6 text-center">{t('pages.about.benefits')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="text-lg font-semibold text-blue-900 mb-3">✓ Học tiếng Anh tự nhiên</h3>
-              <p className="text-blue-600 text-sm">
-                Không còn cảm giác "học tiếng Anh" mà là "sử dụng tiếng Anh" trong quá trình học kỹ năng. 
-                Điều này giúp bạn tiếp thu ngôn ngữ một cách tự nhiên và lâu dài.
-              </p>
+              <h3 className="text-lg font-semibold text-blue-900 mb-3">{t('pages.about.naturalEnglish')}</h3>
+              <p className="text-blue-600 text-sm">{t('pages.about.naturalEnglishDesc')}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="text-lg font-semibold text-blue-900 mb-3">✓ Phát triển kỹ năng chuyên môn</h3>
-              <p className="text-blue-600 text-sm">
-                Bạn không chỉ học tiếng Anh mà còn phát triển kỹ năng thực sự có giá trị như hội họa, 
-                thiết kế, lập trình, âm nhạc...
-              </p>
+              <h3 className="text-lg font-semibold text-blue-900 mb-3">{t('pages.about.professionalSkills')}</h3>
+              <p className="text-blue-600 text-sm">{t('pages.about.professionalSkillsDesc')}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="text-lg font-semibold text-blue-900 mb-3">✓ Giáo viên đa văn hóa</h3>
-              <p className="text-blue-600 text-sm">
-                Học với giáo viên người nước ngoài giúp bạn tiếp xúc với nhiều nền văn hóa khác nhau, 
-                mở rộng tầm nhìn và hiểu biết.
-              </p>
+              <h3 className="text-lg font-semibold text-blue-900 mb-3">{t('pages.about.multicultural')}</h3>
+              <p className="text-blue-600 text-sm">{t('pages.about.multiculturalDesc')}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm">
-              <h3 className="text-lg font-semibold text-blue-900 mb-3">✓ Linh hoạt về thời gian</h3>
-              <p className="text-blue-600 text-sm">
-                Bạn có thể chọn thời gian học phù hợp với lịch trình của mình, học tại nhà hoặc tại 
-                địa điểm thuận tiện.
-              </p>
+              <h3 className="text-lg font-semibold text-blue-900 mb-3">{t('pages.about.flexible')}</h3>
+              <p className="text-blue-600 text-sm">{t('pages.about.flexibleDesc')}</p>
             </div>
           </div>
         </section>
 
         {/* Gallery Section */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-blue-900 mb-6 text-center">Hình ảnh thực tế</h2>
+          <h2 className="text-2xl font-bold text-blue-900 mb-6 text-center">{t('pages.about.gallery')}</h2>
           <div className="relative">
             <div className="flex items-center justify-center space-x-4">
               <Button
@@ -249,17 +214,17 @@ export default function AboutPage() {
               >
                 <ChevronLeft className="w-5 h-5" />
               </Button>
-              
+
               <div className="flex-1 overflow-hidden">
-                <div 
+                <div
                   className="flex transition-transform duration-500 ease-in-out"
                   style={{
-                    transform: `translateX(-${(galleryImages.length + currentIndex) * (100 / 3)}%)`
+                    transform: `translateX(-${(galleryImages.length + currentIndex) * (100 / 3)}%)`,
                   }}
                 >
                   {allImages.map((image, index) => (
-                    <div 
-                      key={index} 
+                    <div
+                      key={index}
                       className="relative group flex-shrink-0"
                       style={{ width: `${100 / 3}%` }}
                     >
@@ -287,7 +252,7 @@ export default function AboutPage() {
                 <ChevronRight className="w-5 h-5" />
               </Button>
             </div>
-            
+
             {/* Pagination Dots */}
             <div className="flex justify-center mt-6 space-x-2">
               {galleryImages.map((_, index) => (
@@ -297,7 +262,7 @@ export default function AboutPage() {
                   className={`w-2 h-2 rounded-full transition-colors ${
                     currentIndex === index ? 'bg-blue-600' : 'bg-blue-300'
                   }`}
-                  aria-label={`Go to image ${index + 1}`}
+                  aria-label={t('pages.about.galleryGoTo', { n: index + 1 })}
                 />
               ))}
             </div>
@@ -306,19 +271,17 @@ export default function AboutPage() {
 
         {/* CTA */}
         <section className="text-center bg-gradient-to-r from-blue-600 to-blue-800 text-white p-12 rounded-lg">
-          <h2 className="text-3xl font-bold mb-4">Sẵn sàng bắt đầu hành trình học tập của bạn?</h2>
-          <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-            Khám phá các khóa học và tìm giáo viên phù hợp với đam mê của bạn
-          </p>
+          <h2 className="text-3xl font-bold mb-4">{t('pages.about.ctaTitle')}</h2>
+          <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">{t('pages.about.ctaSubtitle')}</p>
           <div className="flex justify-center space-x-4">
             <Link href="/">
               <Button size="lg" variant="outline" className="bg-white text-blue-600 hover:bg-blue-50">
-                Xem khóa học
+                {t('pages.about.viewCourses')}
               </Button>
             </Link>
             <Link href="/categories">
               <Button size="lg" variant="outline" className="bg-white text-blue-600 hover:bg-blue-50">
-                Xem danh mục
+                {t('pages.about.viewCategories')}
               </Button>
             </Link>
           </div>

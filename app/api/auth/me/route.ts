@@ -27,6 +27,15 @@ export async function GET() {
             avatar_url: true,
           },
         },
+        student_profile: {
+          select: {
+            id: true,
+            name: true,
+            phone: true,
+            location: true,
+            avatar_url: true,
+          },
+        },
       },
     });
 

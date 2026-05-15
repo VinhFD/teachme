@@ -13,6 +13,13 @@ interface User {
     name?: string;
     avatar_url?: string;
   };
+  student_profile?: {
+    id: string;
+    name?: string;
+    phone?: string;
+    location?: string | null;
+    avatar_url?: string;
+  };
 }
 
 interface AuthContextType {

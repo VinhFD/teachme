@@ -9,9 +9,11 @@ import toast from 'react-hot-toast';
 import Link from 'next/link';
 import { Logo } from '@/components/shared/logo';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTranslations } from '@/contexts/locale-context';
 
 export default function RegisterPage() {
   const router = useRouter();
+  const t = useTranslations();
   const { user, loading: authLoading, checkAuth } = useAuth();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
@@ -31,12 +33,12 @@ export default function RegisterPage() {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
-      toast.error('Mật khẩu không khớp');
+      toast.error(t('auth.registerTeacher.passwordMismatch'));
       return;
     }
 
     if (formData.password.length < 6) {
-      toast.error('Mật khẩu phải có ít nhất 6 ký tự');
+      toast.error(t('auth.registerTeacher.passwordMinLength'));
       return;
     }
 
@@ -56,15 +58,14 @@ export default function RegisterPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || 'Registration failed');
+        throw new Error(data.error || t('auth.registerTeacher.failed'));
       }
 
-      toast.success('Đăng ký thành công!');
-      // Refresh auth state
+      toast.success(t('auth.registerTeacher.success'));
       await checkAuth();
       router.push('/dashboard');
-    } catch (error: any) {
-      toast.error(error.message || 'Đăng ký thất bại');
+    } catch (error: unknown) {
+      toast.error(error instanceof Error ? error.message : t('auth.registerTeacher.failed'));
     } finally {
       setLoading(false);
     }
@@ -75,14 +76,14 @@ export default function RegisterPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">Đang tải...</p>
+          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
         </div>
       </div>
     );
   }
 
   if (user) {
-    return null; // Will redirect
+    return null;
   }
 
   return (
@@ -92,16 +93,14 @@ export default function RegisterPage() {
           <div className="flex justify-center mb-4">
             <Logo size="lg" showText={false} />
           </div>
-          <CardTitle className="text-2xl">Đăng ký dành cho giáo viên</CardTitle>
-          <CardDescription>
-            Tạo tài khoản mới
-          </CardDescription>
+          <CardTitle className="text-2xl">{t('auth.registerTeacher.title')}</CardTitle>
+          <CardDescription>{t('auth.registerTeacher.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-blue-700 mb-1">
-                Email
+                {t('common.email')}
               </label>
               <Input
                 id="email"
@@ -109,12 +108,12 @@ export default function RegisterPage() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 required
-                placeholder="your@email.com"
+                placeholder={t('auth.login.emailPlaceholder')}
               />
             </div>
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-blue-700 mb-1">
-                Mật khẩu
+                {t('common.password')}
               </label>
               <Input
                 id="password"
@@ -122,13 +121,13 @@ export default function RegisterPage() {
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                 required
-                placeholder="••••••••"
+                placeholder={t('auth.login.passwordPlaceholder')}
                 minLength={6}
               />
             </div>
             <div>
               <label htmlFor="confirmPassword" className="block text-sm font-medium text-blue-700 mb-1">
-                Xác nhận mật khẩu
+                {t('common.confirmPassword')}
               </label>
               <Input
                 id="confirmPassword"
@@ -136,23 +135,30 @@ export default function RegisterPage() {
                 value={formData.confirmPassword}
                 onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                 required
-                placeholder="••••••••"
+                placeholder={t('auth.login.passwordPlaceholder')}
                 minLength={6}
               />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Đang đăng ký...' : 'Đăng ký'}
+              {loading ? t('auth.registerTeacher.submitting') : t('auth.registerTeacher.submit')}
             </Button>
           </form>
-          <div className="mt-4 text-center text-sm">
-            <span className="text-blue-600">Đã có tài khoản? </span>
-            <Link href="/login" className="text-blue-600 hover:underline">
-              Đăng nhập
-            </Link>
+          <div className="mt-4 text-center text-sm space-y-2">
+            <p>
+              <span className="text-blue-600">{t('auth.registerTeacher.hasAccount')} </span>
+              <Link href="/login" className="text-blue-600 hover:underline">
+                {t('common.login')}
+              </Link>
+            </p>
+            <p>
+              <span className="text-gray-500">{t('auth.registerTeacher.isStudent')} </span>
+              <Link href="/register/student" className="text-blue-600 hover:underline">
+                {t('auth.registerTeacher.registerStudent')}
+              </Link>
+            </p>
           </div>
         </CardContent>
       </Card>
     </div>
   );
 }
-

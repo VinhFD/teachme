@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
+import { syncSessionLogs } from '@/lib/lms';
 import { prisma } from '@/lib/prisma';
+import { normalizeSessionCount } from '@/shared/syllabus';
 
 export async function GET(
   request: NextRequest,
@@ -99,6 +101,7 @@ export async function PATCH(
       learning_outcomes,
       teaching_method,
       expected_duration,
+      session_count,
       is_published,
       content_blocks,
     } = body;
@@ -141,6 +144,9 @@ export async function PATCH(
     if (learning_outcomes !== undefined) courseUpdateData.learning_outcomes = learning_outcomes;
     if (teaching_method !== undefined) courseUpdateData.teaching_method = teaching_method;
     if (expected_duration !== undefined) courseUpdateData.expected_duration = expected_duration;
+    if (session_count !== undefined) {
+      courseUpdateData.session_count = normalizeSessionCount(session_count);
+    }
     if (is_published !== undefined) courseUpdateData.is_published = is_published;
 
     // Update course
@@ -148,6 +154,17 @@ export async function PATCH(
       where: { id: courseId },
       data: courseUpdateData,
     });
+
+    if (session_count !== undefined) {
+      const count = normalizeSessionCount(session_count);
+      const groups = await prisma.studyGroup.findMany({
+        where: { course_id: courseId },
+        select: { id: true },
+      });
+      for (const group of groups) {
+        await syncSessionLogs(group.id, count);
+      }
+    }
 
     // Handle content blocks if provided
     if (content_blocks !== undefined) {

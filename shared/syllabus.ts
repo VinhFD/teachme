@@ -1,4 +1,13 @@
-export const SYLLABUS_SESSION_COUNT = 24;
+/** Default when course has no session_count set */
+export const DEFAULT_SESSION_COUNT = 24;
+/** @deprecated use DEFAULT_SESSION_COUNT or course.session_count */
+export const SYLLABUS_SESSION_COUNT = DEFAULT_SESSION_COUNT;
+
+export function normalizeSessionCount(value: unknown): number {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 1) return DEFAULT_SESSION_COUNT;
+  return Math.min(Math.floor(n), 96);
+}
 export const VOCAB_WORD_COUNT = 20;
 export const VOCAB_SPECIALIZED_COUNT = 10;
 export const VOCAB_GENERAL_COUNT = 10;
@@ -195,8 +204,8 @@ const TOPIC_PRESETS: TopicPreset[] = [
   },
 ];
 
-const fallbackRows = (): SyllabusRow[] =>
-  Array.from({ length: SYLLABUS_SESSION_COUNT }, (_, index) => ({
+const fallbackRows = (sessionCount: number): SyllabusRow[] =>
+  Array.from({ length: sessionCount }, (_, index) => ({
     buoi: index + 1,
     tuVung: buildSessionVocab(pickAt(DEFAULT_SPECIALIZED_VOCAB, index, ''), index),
     nguPhap: pickAt(DEFAULT_GRAMMAR, index, ''),
@@ -208,9 +217,14 @@ const getPreset = (title: string, categoryName?: string): TopicPreset | null => 
   return TOPIC_PRESETS.find((preset) => preset.keywords.some((keyword) => text.includes(keyword))) || null;
 };
 
-export const buildDefaultSyllabus = (title: string, categoryName?: string): SyllabusRow[] => {
+export const buildDefaultSyllabus = (
+  title: string,
+  categoryName?: string,
+  sessionCount: number = DEFAULT_SESSION_COUNT
+): SyllabusRow[] => {
+  const count = normalizeSessionCount(sessionCount);
   const preset = getPreset(title, categoryName);
-  const rows = fallbackRows();
+  const rows = fallbackRows(count);
 
   return rows.map((row, index) => ({
     ...row,
@@ -219,8 +233,12 @@ export const buildDefaultSyllabus = (title: string, categoryName?: string): Syll
   }));
 };
 
-export const parseSyllabus = (value?: string | null): SyllabusRow[] | null => {
+export const parseSyllabus = (
+  value?: string | null,
+  sessionCount: number = DEFAULT_SESSION_COUNT
+): SyllabusRow[] | null => {
   if (!value) return null;
+  const count = normalizeSessionCount(sessionCount);
   try {
     const parsed = JSON.parse(value);
     if (!Array.isArray(parsed)) return null;
@@ -233,11 +251,11 @@ export const parseSyllabus = (value?: string | null): SyllabusRow[] | null => {
         nguPhap: String(item.nguPhap || ''),
         noiDung: String(item.noiDung || ''),
       }))
-      .slice(0, SYLLABUS_SESSION_COUNT);
+      .slice(0, count);
 
     if (rows.length === 0) return null;
 
-    while (rows.length < SYLLABUS_SESSION_COUNT) {
+    while (rows.length < count) {
       const nextIndex = rows.length;
       rows.push({
         buoi: nextIndex + 1,
@@ -253,12 +271,32 @@ export const parseSyllabus = (value?: string | null): SyllabusRow[] | null => {
   }
 };
 
-export const stringifySyllabus = (rows: SyllabusRow[]): string =>
-  JSON.stringify(
-    rows.slice(0, SYLLABUS_SESSION_COUNT).map((row, index) => ({
+export const resizeSyllabusRows = (
+  rows: SyllabusRow[],
+  sessionCount: number,
+  title = '',
+  categoryName = ''
+): SyllabusRow[] => {
+  const count = normalizeSessionCount(sessionCount);
+  const defaults = buildDefaultSyllabus(title, categoryName, count);
+  const trimmed = rows.slice(0, count).map((row, index) => ({ ...row, buoi: index + 1 }));
+  while (trimmed.length < count) {
+    trimmed.push(defaults[trimmed.length]);
+  }
+  return trimmed;
+};
+
+export const stringifySyllabus = (
+  rows: SyllabusRow[],
+  sessionCount?: number
+): string => {
+  const count = normalizeSessionCount(sessionCount ?? rows.length);
+  return JSON.stringify(
+    rows.slice(0, count).map((row, index) => ({
       buoi: index + 1,
       tuVung: row.tuVung || '',
       nguPhap: row.nguPhap || '',
       noiDung: row.noiDung || '',
     }))
   );
+};

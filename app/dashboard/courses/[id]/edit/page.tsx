@@ -10,7 +10,17 @@ import { ArrowLeft, Save } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { RichContentEditor } from '@/components/shared/rich-content-editor';
 import { RichContentBlock } from '@/shared/types';
-import { SyllabusRow, buildDefaultSyllabus, parseSyllabus, stringifySyllabus } from '@/shared/syllabus';
+import {
+  SyllabusRow,
+  buildDefaultSyllabus,
+  DEFAULT_SESSION_COUNT,
+  normalizeSessionCount,
+  parseSyllabus,
+  resizeSyllabusRows,
+  stringifySyllabus,
+} from '@/shared/syllabus';
+import { StudyGroupsManager } from '@/components/dashboard/study-groups-manager';
+import { useTranslations } from '@/contexts/locale-context';
 
 interface ChildCategory {
   id: string;
@@ -28,6 +38,8 @@ interface Category {
 }
 
 export default function EditCoursePage() {
+  const t = useTranslations();
+
   const router = useRouter();
   const params = useParams();
   const courseId = params.id as string;
@@ -43,11 +55,14 @@ export default function EditCoursePage() {
     learning_outcomes: '',
     teaching_method: '',
     expected_duration: '',
+    session_count: DEFAULT_SESSION_COUNT,
     is_published: false,
   });
   const [courseOverviewBlocks, setCourseOverviewBlocks] = useState<RichContentBlock[]>([]);
   const [contentBlocks, setContentBlocks] = useState<RichContentBlock[]>([]);
-  const [syllabusRows, setSyllabusRows] = useState<SyllabusRow[]>(buildDefaultSyllabus('', ''));
+  const [syllabusRows, setSyllabusRows] = useState<SyllabusRow[]>(
+    buildDefaultSyllabus('', '', DEFAULT_SESSION_COUNT)
+  );
 
   useEffect(() => {
     fetchCategories();
@@ -82,11 +97,14 @@ export default function EditCoursePage() {
         learning_outcomes: course.learning_outcomes || '',
         teaching_method: course.teaching_method || '',
         expected_duration: course.expected_duration || '',
+        session_count: normalizeSessionCount(course.session_count),
         is_published: course.is_published || false,
       });
 
+      const count = normalizeSessionCount(course.session_count);
       setSyllabusRows(
-        parseSyllabus(course.syllabus) || buildDefaultSyllabus(course.title || '', course.category?.name || '')
+        parseSyllabus(course.syllabus, count) ||
+          buildDefaultSyllabus(course.title || '', course.category?.name || '', count)
       );
 
       // Parse course overview
@@ -189,7 +207,8 @@ export default function EditCoursePage() {
         body: JSON.stringify({
           ...formData,
           course_overview: courseOverviewBlocks.length > 0 ? JSON.stringify(courseOverviewBlocks) : null,
-          syllabus: stringifySyllabus(syllabusRows),
+          session_count: normalizeSessionCount(formData.session_count),
+          syllabus: stringifySyllabus(syllabusRows, formData.session_count),
           learning_outcomes: formData.learning_outcomes ? JSON.stringify([{
             type: 'text',
             content: formData.learning_outcomes,
@@ -208,10 +227,10 @@ export default function EditCoursePage() {
         throw new Error(data.error || 'Failed to update course');
       }
 
-      toast.success('Cập nhật khóa học thành công!');
+      toast.success(t('course.form.updateSuccess'));
       router.push('/dashboard/courses');
     } catch (error: any) {
-      toast.error(error.message || 'Cập nhật khóa học thất bại');
+      toast.error(error.message || t('course.form.updateFailed'));
     } finally {
       setLoading(false);
     }
@@ -226,8 +245,16 @@ export default function EditCoursePage() {
     return '';
   })();
 
+  const sessionCount = normalizeSessionCount(formData.session_count);
+
+  const handleSessionCountChange = (value: string) => {
+    const count = normalizeSessionCount(value);
+    setFormData((prev) => ({ ...prev, session_count: count }));
+    setSyllabusRows((prev) => resizeSyllabusRows(prev, count, formData.title, selectedCategoryName));
+  };
+
   const regenerateSyllabus = () => {
-    setSyllabusRows(buildDefaultSyllabus(formData.title, selectedCategoryName));
+    setSyllabusRows(buildDefaultSyllabus(formData.title, selectedCategoryName, sessionCount));
   };
 
   if (loadingCourse) {
@@ -235,7 +262,7 @@ export default function EditCoursePage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">Đang tải...</p>
+          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -249,10 +276,10 @@ export default function EditCoursePage() {
           className="inline-flex items-center text-blue-600 hover:text-blue-700 mb-4"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
-          Quay lại
+          {t('common.back')}
         </Link>
-        <h1 className="text-3xl font-bold text-blue-900">Chỉnh sửa khóa học</h1>
-        <p className="text-blue-600 mt-1">Cập nhật thông tin khóa học</p>
+        <h1 className="text-3xl font-bold text-blue-900">{t('course.form.editTitle')}</h1>
+        <p className="text-blue-600 mt-1">{t('course.form.editSubtitle')}</p>
       </div>
 
       <form onSubmit={handleSubmit}>
@@ -262,28 +289,26 @@ export default function EditCoursePage() {
             {/* Basic Info */}
             <Card>
               <CardHeader>
-                <CardTitle>Thông tin cơ bản</CardTitle>
-                <CardDescription>
-                  Thông tin chính về khóa học
-                </CardDescription>
+                <CardTitle>{t('course.form.basicInfo')}</CardTitle>
+                <CardDescription>{t('course.form.editSubtitle')}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
                   <label htmlFor="title" className="block text-sm font-medium text-blue-700 mb-1">
-                    Tiêu đề khóa học <span className="text-red-500">*</span>
+                    {t('course.dashboard.tableTitle')} <span className="text-red-500">*</span>
                   </label>
                   <Input
                     id="title"
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                     required
-                    placeholder="VD: Toán học cơ bản - Lớp 10"
+                    placeholder={t('course.form.titlePlaceholder')}
                   />
                 </div>
 
                 <div>
                   <label htmlFor="category_id" className="block text-sm font-medium text-blue-700 mb-1">
-                    Danh mục <span className="text-red-500">*</span>
+                    {t('course.dashboard.tableCategory')} <span className="text-red-500">*</span>
                   </label>
                   <select
                     id="category_id"
@@ -292,7 +317,7 @@ export default function EditCoursePage() {
                     required
                     className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
-                    <option value="">Chọn danh mục</option>
+                    <option value="">{t('course.form.selectCategory')}</option>
                     {categories.map((parentCategory) => (
                       parentCategory.children && parentCategory.children.length > 0 ? (
                         <optgroup key={parentCategory.id} label={`${parentCategory.icon || ''} ${parentCategory.name}`}>
@@ -314,32 +339,50 @@ export default function EditCoursePage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="language" className="block text-sm font-medium text-blue-700 mb-1">
-                      Ngôn ngữ
+                      {t('common.language')}
                     </label>
                     <Input
                       id="language"
                       value={formData.language}
                       onChange={(e) => setFormData({ ...formData, language: e.target.value })}
-                      placeholder="VD: Tiếng Việt"
+                      placeholder={t('course.form.languagePlaceholder')}
                     />
                   </div>
 
                   <div>
                     <label htmlFor="expected_duration" className="block text-sm font-medium text-blue-700 mb-1">
-                      Thời lượng
+                      {t('common.duration')}
                     </label>
                     <Input
                       id="expected_duration"
                       value={formData.expected_duration}
                       onChange={(e) => setFormData({ ...formData, expected_duration: e.target.value })}
-                      placeholder="VD: 3 tháng"
+                      placeholder={t('course.form.durationPlaceholder')}
                     />
                   </div>
                 </div>
 
                 <div>
+                  <label htmlFor="session_count" className="block text-sm font-medium text-blue-700 mb-1">
+                    {t('common.sessionCol')} <span className="text-red-500">*</span>
+                  </label>
+                  <Input
+                    id="session_count"
+                    type="number"
+                    min={1}
+                    max={96}
+                    value={formData.session_count}
+                    onChange={(e) => handleSessionCountChange(e.target.value)}
+                    required
+                  />
+                  <p className="text-xs text-gray-500 mt-1">
+                    {t('course.form.sessionCountHint', { count: sessionCount })}
+                  </p>
+                </div>
+
+                <div>
                   <label htmlFor="cover_image_url" className="block text-sm font-medium text-blue-700 mb-1">
-                    URL ảnh bìa
+                    {t('course.form.coverImageUrl')}
                   </label>
                   <Input
                     id="cover_image_url"
@@ -355,16 +398,14 @@ export default function EditCoursePage() {
             {/* Course Overview */}
             <Card>
               <CardHeader>
-                <CardTitle>Giới thiệu khóa học</CardTitle>
-                <CardDescription>
-                  Giới thiệu tổng quan về khóa học với text, hình ảnh, video
-                </CardDescription>
+                <CardTitle>{t('course.form.courseIntro')}</CardTitle>
+                <CardDescription>{t('richContent.emptyDescription')}</CardDescription>
               </CardHeader>
               <CardContent>
                 <RichContentEditor
                   value={courseOverviewBlocks}
                   onChange={setCourseOverviewBlocks}
-                  label="Giới thiệu khóa học"
+                  label={t('course.form.courseIntro')}
                 />
               </CardContent>
             </Card>
@@ -372,10 +413,8 @@ export default function EditCoursePage() {
             {/* Learning Outcomes */}
             <Card>
               <CardHeader>
-                <CardTitle>Mục tiêu học tập</CardTitle>
-                <CardDescription>
-                  Những gì học viên sẽ đạt được sau khóa học
-                </CardDescription>
+                <CardTitle>{t('course.form.learningOutcomes')}</CardTitle>
+                <CardDescription>{t('course.form.learningOutcomes')}</CardDescription>
               </CardHeader>
               <CardContent>
                 <textarea
@@ -383,7 +422,7 @@ export default function EditCoursePage() {
                   onChange={(e) => setFormData({ ...formData, learning_outcomes: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   rows={4}
-                  placeholder="VD: - Nắm vững kiến thức cơ bản&#10;- Giải được các bài toán từ dễ đến khó..."
+                  placeholder={t('course.form.learningOutcomesPlaceholder')}
                 />
               </CardContent>
             </Card>
@@ -391,10 +430,8 @@ export default function EditCoursePage() {
             {/* Teaching Method */}
             <Card>
               <CardHeader>
-                <CardTitle>Phương pháp giảng dạy</CardTitle>
-                <CardDescription>
-                  Cách thức giảng dạy của khóa học
-                </CardDescription>
+                <CardTitle>{t('course.form.teachingMethod')}</CardTitle>
+                <CardDescription>{t('course.form.teachingMethod')}</CardDescription>
               </CardHeader>
               <CardContent>
                 <textarea
@@ -402,7 +439,7 @@ export default function EditCoursePage() {
                   onChange={(e) => setFormData({ ...formData, teaching_method: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   rows={4}
-                  placeholder="VD: Lý thuyết kết hợp thực hành, bài tập về nhà..."
+                  placeholder={t('course.form.teachingMethodPlaceholder')}
                 />
               </CardContent>
             </Card>
@@ -410,42 +447,40 @@ export default function EditCoursePage() {
             {/* Content Blocks */}
             <Card>
               <CardHeader>
-                <CardTitle>Nội dung chi tiết</CardTitle>
-                <CardDescription>
-                  Thêm nội dung chi tiết với text, hình ảnh, video
-                </CardDescription>
+                <CardTitle>{t('course.form.detailedContent')}</CardTitle>
+                <CardDescription>{t('richContent.emptyDescription')}</CardDescription>
               </CardHeader>
               <CardContent>
                 <RichContentEditor
                   value={contentBlocks}
                   onChange={setContentBlocks}
-                  label="Nội dung khóa học"
+                  label={t('course.form.courseContentLabel')}
                 />
               </CardContent>
             </Card>
 
+            <StudyGroupsManager courseId={courseId} />
+
             {/* Syllabus */}
             <Card>
               <CardHeader>
-                <CardTitle>Giáo trình chi tiết (24 buổi)</CardTitle>
-                <CardDescription>
-                  Mỗi buổi gồm nội dung, ngữ pháp và 20 từ vựng (10 chuyên môn + 10 chung).
-                </CardDescription>
+                <CardTitle>{t('course.form.syllabusTitle', { count: sessionCount })}</CardTitle>
+                <CardDescription>{t('common.vocabulary20')}</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="mb-4">
                   <Button type="button" variant="outline" onClick={regenerateSyllabus}>
-                    Tạo lại gợi ý theo tên khóa học
+                    {t('course.form.regenerateSyllabusEdit')}
                   </Button>
                 </div>
                 <div className="overflow-auto">
                   <table className="w-full min-w-[960px] border-collapse">
                     <thead>
                       <tr>
-                        <th className="border-b border-gray-200 px-3 py-2 text-left text-xs font-semibold text-gray-700 w-14">Buổi</th>
-                        <th className="border-b border-gray-200 px-3 py-2 text-left text-xs font-semibold text-gray-700">Nội dung</th>
-                        <th className="border-b border-gray-200 px-3 py-2 text-left text-xs font-semibold text-gray-700 w-48">Ngữ pháp</th>
-                        <th className="border-b border-gray-200 px-3 py-2 text-left text-xs font-semibold text-gray-700 min-w-[280px]">Từ vựng (20 từ)</th>
+                        <th className="border-b border-gray-200 px-3 py-2 text-left text-xs font-semibold text-gray-700 w-14">{t('common.sessionCol')}</th>
+                        <th className="border-b border-gray-200 px-3 py-2 text-left text-xs font-semibold text-gray-700">{t('common.content')}</th>
+                        <th className="border-b border-gray-200 px-3 py-2 text-left text-xs font-semibold text-gray-700 w-48">{t('common.grammarCol')}</th>
+                        <th className="border-b border-gray-200 px-3 py-2 text-left text-xs font-semibold text-gray-700 min-w-[280px]">{t('common.vocabulary20')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -461,7 +496,7 @@ export default function EditCoursePage() {
                                 )
                               }
                               className="w-full min-h-[72px] px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                              placeholder="Nội dung buổi học"
+                              placeholder={t('course.form.sessionContentPlaceholder')}
                             />
                           </td>
                           <td className="border-b border-gray-100 px-3 py-2">
@@ -472,7 +507,7 @@ export default function EditCoursePage() {
                                   prev.map((item, i) => (i === index ? { ...item, nguPhap: e.target.value } : item))
                                 )
                               }
-                              placeholder="Điểm ngữ pháp"
+                              placeholder={t('course.form.grammarPlaceholder')}
                             />
                           </td>
                           <td className="border-b border-gray-100 px-3 py-2">
@@ -484,7 +519,7 @@ export default function EditCoursePage() {
                                 )
                               }
                               className="w-full min-h-[96px] px-3 py-2 border border-gray-300 rounded-md text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                              placeholder="10 từ chuyên môn, 10 từ chung (cách nhau bởi dấu phẩy)"
+                              placeholder={t('course.form.vocabPlaceholder')}
                             />
                           </td>
                         </tr>
@@ -500,7 +535,7 @@ export default function EditCoursePage() {
           <div className="lg:col-span-1">
             <Card className="sticky top-4">
               <CardHeader>
-                <CardTitle>Cài đặt</CardTitle>
+                <CardTitle>{t('course.form.settings')}</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center space-x-2">
@@ -512,21 +547,21 @@ export default function EditCoursePage() {
                     className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
                   />
                   <label htmlFor="is_published" className="text-sm font-medium text-blue-700">
-                    Xuất bản ngay
+                    {t('course.form.publishNow')}
                   </label>
                 </div>
                 <p className="text-xs text-blue-500">
-                  Nếu không chọn, khóa học sẽ được lưu dưới dạng bản nháp
+                  {t('course.form.draftHint')}
                 </p>
 
                 <div className="pt-4 border-t space-y-2">
                   <Button type="submit" className="w-full" disabled={loading}>
                     <Save className="w-4 h-4 mr-2" />
-                    {loading ? 'Đang lưu...' : 'Lưu thay đổi'}
+                    {loading ? t('common.saving') : t('lms.classDetail.saveChanges')}
                   </Button>
                   <Link href="/dashboard/courses">
                     <Button type="button" variant="outline" className="w-full">
-                      Hủy
+                      {t('common.cancel')}
                     </Button>
                   </Link>
                 </div>

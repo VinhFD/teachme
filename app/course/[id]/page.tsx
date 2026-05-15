@@ -12,7 +12,24 @@ import { RichContentViewer } from '@/components/shared/rich-content-viewer';
 import { TimeSlotPicker } from '@/components/shared/time-slot-picker';
 import { PublicHeader } from '@/components/shared/public-header';
 import { Footer } from '@/components/shared/footer';
-import { buildDefaultSyllabus, formatVocabDisplay, parseSyllabus } from '@/shared/syllabus';
+import {
+  buildDefaultSyllabus,
+  formatVocabDisplay,
+  normalizeSessionCount,
+  parseSyllabus,
+} from '@/shared/syllabus';
+import { parseScheduleSlots } from '@/shared/study-group';
+import { useAuth } from '@/contexts/AuthContext';
+import { useTranslations } from '@/contexts/locale-context';
+
+interface StudyGroupOption {
+  id: string;
+  name: string;
+  location: string;
+  schedule_slots: string | null;
+  max_students: number | null;
+  _count?: { registrations: number };
+}
 
 interface Course {
   id: string;
@@ -24,6 +41,7 @@ interface Course {
   learning_outcomes?: string;
   teaching_method?: string;
   expected_duration?: string;
+  session_count?: number;
   is_published: boolean;
   category: {
     id: string;
@@ -113,7 +131,13 @@ const getGoogleByDayFromTimeSlots = (timeSlots: string[]): string | null => {
   return byDays.length > 0 ? byDays.join(',') : null;
 };
 
-const buildGoogleCalendarUrl = (course: Course, selectedTimeSlots: string[]) => {
+type TranslateFn = (key: string, params?: Record<string, string | number>) => string;
+
+const buildGoogleCalendarUrl = (
+  course: Course,
+  selectedTimeSlots: string[],
+  t: TranslateFn
+) => {
   const now = new Date();
   // Default event time: tomorrow, 09:00 - 10:00 local time.
   const defaultStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 9, 0, 0);
@@ -124,22 +148,28 @@ const buildGoogleCalendarUrl = (course: Course, selectedTimeSlots: string[]) => 
 
   const formatGoogleDate = (date: Date) => date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 
-  const eventTitle = `Khóa học: ${course.title}`;
+  const eventTitle = t('common.eventTitle', { title: course.title });
   const location = course.teacher.nationality
-    ? `Học trực tiếp tại: ${course.teacher.nationality}`
-    : 'Online (Google Meet/Zoom)';
+    ? t('common.inPersonAt', { location: course.teacher.nationality })
+    : t('common.onlineMeet');
   const onlineLink =
     typeof window !== 'undefined' ? window.location.href : `https://localhost:3000/course/${course.id}`;
   const description = [
-    `Giảng viên: ${course.teacher.name || 'TeachMe Teacher'}`,
-    course.expected_duration ? `Thời lượng khóa học: ${course.expected_duration}` : null,
-    course.language ? `Ngôn ngữ: ${course.language}` : null,
-    selectedTimeSlots.length > 0 ? `Thời gian có thể học: ${selectedTimeSlots.join(', ')}` : null,
+    t('common.teacherLabel', {
+      name: course.teacher.name || t('common.teachMeTeacher'),
+    }),
+    course.expected_duration
+      ? t('common.courseDuration', { duration: course.expected_duration })
+      : null,
+    course.language ? t('common.languageLabel', { language: course.language }) : null,
+    selectedTimeSlots.length > 0
+      ? t('common.availableTime', { slots: selectedTimeSlots.join(', ') })
+      : null,
     '',
-    'Link khoá học:',
+    t('common.courseLink'),
     onlineLink,
     '',
-    'Ghi chú: Bạn có thể chỉnh lại ngày giờ, địa điểm và link phòng học trước khi lưu trên Google Calendar.',
+    t('common.calendarNote'),
   ]
     .filter(Boolean)
     .join('\n');
@@ -161,18 +191,25 @@ const buildGoogleCalendarUrl = (course: Course, selectedTimeSlots: string[]) => 
 };
 
 export default function CourseDetailPage() {
+  const t = useTranslations();
+
   const params = useParams();
   const router = useRouter();
   const courseId = params.id as string;
+  const { user } = useAuth();
+  const isStudent = user?.role === 'student';
   
   const [course, setCourse] = useState<Course | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [learnUrl, setLearnUrl] = useState<string | null>(null);
   const [submittedTimeSlots, setSubmittedTimeSlots] = useState<string[]>([]);
   const [showSyllabusModal, setShowSyllabusModal] = useState(false);
+  const [studyGroups, setStudyGroups] = useState<StudyGroupOption[]>([]);
   
   const [formData, setFormData] = useState({
+    study_group_id: '',
     student_name: '',
     phone: '',
     student_location: '',
@@ -184,6 +221,17 @@ export default function CourseDetailPage() {
     fetchCourse();
   }, [courseId]);
 
+  useEffect(() => {
+    if (user?.role === 'student' && user.student_profile) {
+      setFormData((prev) => ({
+        ...prev,
+        student_name: user.student_profile?.name || prev.student_name,
+        phone: user.student_profile?.phone || prev.phone,
+        student_location: user.student_profile?.location || prev.student_location,
+      }));
+    }
+  }, [user]);
+
   const fetchCourse = async () => {
     try {
       const response = await fetch(`/api/courses/${courseId}`);
@@ -192,6 +240,11 @@ export default function CourseDetailPage() {
       }
       const data = await response.json();
       setCourse(data);
+
+      const groupsRes = await fetch(`/api/courses/${courseId}/study-groups`);
+      if (groupsRes.ok) {
+        setStudyGroups(await groupsRes.json());
+      }
     } catch (error: any) {
       toast.error(error.message || 'Failed to load course');
       router.push('/');
@@ -207,17 +260,22 @@ export default function CourseDetailPage() {
     try {
       // Validate required fields
       if (!formData.student_name.trim()) {
-        toast.error('Vui lòng nhập họ và tên');
+        toast.error(t('course.detail.errName'));
         setSubmitting(false);
         return;
       }
       if (!formData.phone.trim()) {
-        toast.error('Vui lòng nhập số điện thoại');
+        toast.error(t('course.detail.errPhone'));
         setSubmitting(false);
         return;
       }
       if (!formData.student_location.trim()) {
-        toast.error('Vui lòng nhập địa chỉ');
+        toast.error(t('course.detail.errLocation'));
+        setSubmitting(false);
+        return;
+      }
+      if (studyGroups.length > 0 && !formData.study_group_id) {
+        toast.error(t('course.detail.errGroup'));
         setSubmitting(false);
         return;
       }
@@ -227,7 +285,7 @@ export default function CourseDetailPage() {
       
       // Validate phone format
       if (!/^[0-9]{10,11}$/.test(cleanPhone)) {
-        toast.error('Số điện thoại không hợp lệ. Vui lòng nhập 10-11 chữ số');
+        toast.error(t('course.detail.errPhoneInvalid'));
         setSubmitting(false);
         return;
       }
@@ -237,6 +295,7 @@ export default function CourseDetailPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           course_id: courseId,
+          study_group_id: formData.study_group_id || null,
           student_name: formData.student_name.trim(),
           phone: cleanPhone,
           student_location: formData.student_location.trim(),
@@ -251,10 +310,12 @@ export default function CourseDetailPage() {
         throw new Error(data.error || 'Registration failed');
       }
 
-      toast.success('Đăng ký thành công!');
+      toast.success(t('course.detail.registerSuccess'));
       setShowSuccess(true);
+      setLearnUrl(data.registration?.learn_url || null);
       setSubmittedTimeSlots(formData.available_time_slots);
       setFormData({
+        study_group_id: '',
         student_name: '',
         phone: '',
         student_location: '',
@@ -262,7 +323,7 @@ export default function CourseDetailPage() {
         available_time_slots: [],
       });
     } catch (error: any) {
-      toast.error(error.message || 'Đăng ký thất bại');
+      toast.error(error.message || t('course.detail.registerFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -273,7 +334,7 @@ export default function CourseDetailPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">Đang tải...</p>
+          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -283,12 +344,14 @@ export default function CourseDetailPage() {
     return null;
   }
 
+  const sessionCount = normalizeSessionCount(course.session_count);
   const syllabusRows =
-    parseSyllabus(course.syllabus) || buildDefaultSyllabus(course.title, course.category.name);
+    parseSyllabus(course.syllabus, sessionCount) ||
+    buildDefaultSyllabus(course.title, course.category.name, sessionCount);
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <PublicHeader showBackButton={true} backHref="/" backLabel="Quay lại" />
+      <PublicHeader showBackButton={true} backHref="/" backLabel={t('course.detail.back')} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -339,7 +402,7 @@ export default function CourseDetailPage() {
                 )}
                 {course.learning_outcomes && (
                   <div>
-                    <h3 className="font-semibold text-lg mb-2 text-blue-900">Mục tiêu học tập</h3>
+                    <h3 className="font-semibold text-lg mb-2 text-blue-900">{t('course.detail.learningOutcomes')}</h3>
                     {(() => {
                       try {
                         const outcomesBlocks = JSON.parse(course.learning_outcomes);
@@ -361,7 +424,7 @@ export default function CourseDetailPage() {
 
                 {course.teaching_method && (
                   <div>
-                    <h3 className="font-semibold text-lg mb-2 text-blue-900">Phương pháp giảng dạy</h3>
+                    <h3 className="font-semibold text-lg mb-2 text-blue-900">{t('course.detail.teachingMethod')}</h3>
                     {(() => {
                       try {
                         const methodBlocks = JSON.parse(course.teaching_method);
@@ -387,14 +450,14 @@ export default function CourseDetailPage() {
                     onClick={() => setShowSyllabusModal(true)}
                     className="rounded-md border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-100 transition-colors"
                   >
-                    Xem nội dung khóa học
+                    {t('course.detail.viewSyllabus')}
                   </button>
                 </div>
 
                 {/* Content Blocks */}
                 {course.content_blocks && course.content_blocks.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-lg text-blue-900 mb-4">Nội dung chi tiết</h3>
+                    <h3 className="font-semibold text-lg text-blue-900 mb-4">{t('course.detail.detailedContent')}</h3>
                     <RichContentViewer content={course.content_blocks} />
                   </div>
                 )}
@@ -406,7 +469,7 @@ export default function CourseDetailPage() {
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <User className="w-5 h-5 mr-2" />
-                  Giảng viên
+                  {t('course.detail.teacherSection')}
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -423,7 +486,7 @@ export default function CourseDetailPage() {
                     </div>
                   )}
                   <div>
-                    <h4 className="font-semibold text-lg text-blue-900">{course.teacher.name || 'Giảng viên'}</h4>
+                    <h4 className="font-semibold text-lg text-blue-900">{course.teacher.name || t('common.defaultTeacherName')}</h4>
                     {course.teacher.bio && (
                       <div className="text-blue-600 mt-1">
                         {(() => {
@@ -460,52 +523,129 @@ export default function CourseDetailPage() {
           <div className="lg:col-span-1">
             <Card className="sticky top-4">
               <CardHeader>
-                <CardTitle>Đăng ký khóa học</CardTitle>
+                <CardTitle>{t('course.detail.registerTitle')}</CardTitle>
                 <CardDescription>
-                  Điền thông tin để đăng ký khóa học này
+                  {isStudent
+                    ? t('course.detail.registerDescStudent')
+                    : t('course.detail.registerDescGuest')}
                 </CardDescription>
+                {isStudent && (
+                  <p className="text-sm text-blue-600 mt-2">
+                    <Link href="/student" className="underline font-medium">
+                      {t('course.detail.viewMyCourses')}
+                    </Link>
+                  </p>
+                )}
               </CardHeader>
               <CardContent>
                 {showSuccess ? (
                   <div className="text-center py-8">
                     <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" />
-                    <h3 className="font-semibold text-lg mb-2">Đăng ký thành công!</h3>
+                    <h3 className="font-semibold text-lg mb-2">{t('course.detail.successTitle')}</h3>
                     <p className="text-blue-600 text-sm mb-4">
-                      Chúng tôi sẽ liên hệ với bạn sớm nhất có thể.
+                      {t('course.detail.successMessage')}
                     </p>
                     <div className="space-y-3">
-                      <Button onClick={() => setShowSuccess(false)} variant="outline">
-                        Đăng ký khác
+                      {learnUrl && (
+                        <Link
+                          href={learnUrl}
+                          className="w-full inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 transition-colors"
+                        >
+                          <BookOpen className="w-4 h-4 mr-2" />
+                          {t('course.detail.enterLearningPage')}
+                        </Link>
+                      )}
+                      <Button
+                        onClick={() => {
+                          setShowSuccess(false);
+                          setLearnUrl(null);
+                        }}
+                        variant="outline"
+                      >
+                        {t('course.detail.registerAnother')}
                       </Button>
                       <a
-                        href={buildGoogleCalendarUrl(course, submittedTimeSlots)}
+                        href={buildGoogleCalendarUrl(course, submittedTimeSlots, t)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full inline-flex items-center justify-center rounded-md border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700 hover:bg-blue-100 transition-colors"
                       >
                         <Calendar className="w-4 h-4 mr-2" />
-                        Thêm vào Google Calendar
+                        {t('common.addToCalendar')}
                       </a>
                     </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    {studyGroups.length > 0 && (
+                      <div>
+                        <label className="block text-sm font-medium text-blue-700 mb-2">
+                          {t('course.detail.selectGroup')} <span className="text-red-500">*</span>
+                        </label>
+                        <div className="space-y-2 max-h-48 overflow-y-auto">
+                          {studyGroups.map((group) => {
+                            const slots = parseScheduleSlots(group.schedule_slots);
+                            const enrolled = group._count?.registrations ?? 0;
+                            const full =
+                              group.max_students != null && enrolled >= group.max_students;
+                            return (
+                              <label
+                                key={group.id}
+                                className={`block border rounded-lg p-3 cursor-pointer transition-colors ${
+                                  formData.study_group_id === group.id
+                                    ? 'border-blue-500 bg-blue-50'
+                                    : 'border-gray-200 hover:border-blue-300'
+                                } ${full ? 'opacity-50 cursor-not-allowed' : ''}`}
+                              >
+                                <input
+                                  type="radio"
+                                  name="study_group"
+                                  className="sr-only"
+                                  disabled={full}
+                                  checked={formData.study_group_id === group.id}
+                                  onChange={() =>
+                                    setFormData({
+                                      ...formData,
+                                      study_group_id: group.id,
+                                      student_location: group.location,
+                                      available_time_slots: slots,
+                                    })
+                                  }
+                                />
+                                <p className="font-medium text-sm text-gray-900">{group.name}</p>
+                                <p className="text-xs text-gray-600 mt-1 flex items-center gap-1">
+                                  <MapPin className="w-3 h-3" />
+                                  {group.location}
+                                </p>
+                                {slots.length > 0 && (
+                                  <p className="text-xs text-gray-500 mt-1">{slots.join(' · ')}</p>
+                                )}
+                                {full && (
+                                  <p className="text-xs text-red-600 mt-1">{t('course.detail.groupFull')}</p>
+                                )}
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
                     <div>
                       <label htmlFor="student_name" className="block text-sm font-medium text-blue-700 mb-1">
-                        Họ và tên <span className="text-red-500">*</span>
+                        {t('common.name')} <span className="text-red-500">*</span>
                       </label>
                       <Input
                         id="student_name"
                         value={formData.student_name}
                         onChange={(e) => setFormData({ ...formData, student_name: e.target.value })}
                         required
-                        placeholder="Nguyễn Văn A"
+                        placeholder={t('course.detail.namePlaceholder')}
                       />
                     </div>
 
                     <div>
                       <label htmlFor="phone" className="block text-sm font-medium text-blue-700 mb-1">
-                        Số điện thoại <span className="text-red-500">*</span>
+                        {t('common.phone')} <span className="text-red-500">*</span>
                       </label>
                       <Input
                         id="phone"
@@ -513,26 +653,26 @@ export default function CourseDetailPage() {
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         required
-                        placeholder="0901234567"
+                        placeholder={t('course.detail.phonePlaceholder')}
                       />
                     </div>
 
                     <div>
                       <label htmlFor="student_location" className="block text-sm font-medium text-blue-700 mb-1">
-                        Địa chỉ <span className="text-red-500">*</span>
+                        {t('common.address')} <span className="text-red-500">*</span>
                       </label>
                       <Input
                         id="student_location"
                         value={formData.student_location}
                         onChange={(e) => setFormData({ ...formData, student_location: e.target.value })}
                         required
-                        placeholder="Hà Nội"
+                        placeholder={t('course.detail.locationPlaceholder')}
                       />
                     </div>
 
                     <div>
                       <label htmlFor="note" className="block text-sm font-medium text-blue-700 mb-1">
-                        Ghi chú
+                        {t('common.note')}
                       </label>
                       <textarea
                         id="note"
@@ -540,7 +680,7 @@ export default function CourseDetailPage() {
                         onChange={(e) => setFormData({ ...formData, note: e.target.value })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md text-gray-900 bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         rows={3}
-                        placeholder="Thông tin thêm về bạn..."
+                        placeholder={t('course.detail.notePlaceholder')}
                       />
                     </div>
 
@@ -548,7 +688,7 @@ export default function CourseDetailPage() {
                       <TimeSlotPicker
                         value={formData.available_time_slots}
                         onChange={(slots) => setFormData({ ...formData, available_time_slots: slots })}
-                        label="Thời gian có thể học"
+                        label={t('course.detail.availableTime')}
                       />
                     </div>
 
@@ -557,18 +697,18 @@ export default function CourseDetailPage() {
                         {course.expected_duration && (
                           <div className="flex items-center">
                             <Clock className="w-4 h-4 mr-2" />
-                            Thời lượng: {course.expected_duration}
+                            {t('course.detail.durationLabel')} {course.expected_duration}
                           </div>
                         )}
                         {course.language && (
                           <div className="flex items-center">
                             <BookOpen className="w-4 h-4 mr-2" />
-                            Ngôn ngữ: {course.language}
+                            {t('common.languageLabel', { language: course.language })}
                           </div>
                         )}
                       </div>
                       <Button type="submit" className="w-full" disabled={submitting}>
-                        {submitting ? 'Đang xử lý...' : 'Đăng ký ngay'}
+                        {submitting ? t('course.detail.submitting') : t('course.detail.registerNow')}
                       </Button>
                     </div>
                   </form>
@@ -592,9 +732,11 @@ export default function CourseDetailPage() {
           >
             <div className="flex items-start justify-between gap-4 border-b border-blue-100 px-4 py-4 sm:px-6">
               <div>
-                <h3 className="text-lg sm:text-xl font-semibold text-blue-900">Giáo trình chi tiết 24 buổi</h3>
+                <h3 className="text-lg sm:text-xl font-semibold text-blue-900">
+                  {t('course.detail.syllabusModalTitle', { count: sessionCount })}
+                </h3>
                 <p className="text-sm text-blue-600 mt-1">
-                  Khóa học: <span className="font-medium">{course.title}</span>
+                  {t('course.detail.syllabusModalCourse')} <span className="font-medium">{course.title}</span>
                 </p>
               </div>
               <button
@@ -602,7 +744,7 @@ export default function CourseDetailPage() {
                 onClick={() => setShowSyllabusModal(false)}
                 className="rounded-md border border-blue-200 px-3 py-1.5 text-sm text-blue-700 hover:bg-blue-50 transition-colors"
               >
-                Đóng
+                {t('course.detail.close')}
               </button>
             </div>
 
@@ -610,10 +752,10 @@ export default function CourseDetailPage() {
               <table className="w-full min-w-[960px] border-collapse">
                 <thead className="sticky top-0 bg-blue-50 z-10">
                   <tr>
-                    <th className="border-b border-blue-100 px-4 py-3 text-left text-sm font-semibold text-blue-900 w-14">Buổi</th>
-                    <th className="border-b border-blue-100 px-4 py-3 text-left text-sm font-semibold text-blue-900">Nội dung</th>
-                    <th className="border-b border-blue-100 px-4 py-3 text-left text-sm font-semibold text-blue-900 w-48">Ngữ pháp</th>
-                    <th className="border-b border-blue-100 px-4 py-3 text-left text-sm font-semibold text-blue-900 min-w-[280px]">Từ vựng (20 từ)</th>
+                    <th className="border-b border-blue-100 px-4 py-3 text-left text-sm font-semibold text-blue-900 w-14">{t('common.sessionCol')}</th>
+                    <th className="border-b border-blue-100 px-4 py-3 text-left text-sm font-semibold text-blue-900">{t('common.content')}</th>
+                    <th className="border-b border-blue-100 px-4 py-3 text-left text-sm font-semibold text-blue-900 w-48">{t('common.grammarCol')}</th>
+                    <th className="border-b border-blue-100 px-4 py-3 text-left text-sm font-semibold text-blue-900 min-w-[280px]">{t('common.vocabulary20')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -625,8 +767,8 @@ export default function CourseDetailPage() {
                       <td className="border-b border-blue-100 px-4 py-3 align-top text-sm text-blue-800">{row.noiDung}</td>
                       <td className="border-b border-blue-100 px-4 py-3 align-top text-sm text-blue-800">{row.nguPhap}</td>
                       <td className="border-b border-blue-100 px-4 py-3 align-top text-sm text-blue-800 space-y-2">
-                        <p><span className="font-medium text-blue-900">Chuyên môn:</span> {vocab.specialized || '—'}</p>
-                        <p><span className="font-medium text-blue-900">Chung:</span> {vocab.general || '—'}</p>
+                        <p><span className="font-medium text-blue-900">{t('common.specialized')}</span> {vocab.specialized || t('common.dash')}</p>
+                        <p><span className="font-medium text-blue-900">{t('common.general')}</span> {vocab.general || t('common.dash')}</p>
                       </td>
                     </tr>
                     );
