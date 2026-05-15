@@ -1,0 +1,121 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  password_hash String
+  role          String    // "teacher" | "admin"
+  is_active     Boolean   @default(true)
+  created_at    DateTime  @default(now())
+  
+  teacher_profile TeacherProfile?
+  
+  @@map("users")
+}
+
+model TeacherProfile {
+  id                      String   @id @default(uuid())
+  user_id                 String   @unique
+  user                    User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  name                    String?
+  nationality             String?
+  languages               String?   // JSON string: Array of languages
+  skills                  String?   // JSON string: Array of skills
+  bio                     String?
+  avatar_url              String?
+  intro_video_url         String?
+  teaching_locations          String?   // JSON string: Array of locations
+  available_teaching_slots   String?   // JSON string: Array of time slots
+  created_at              DateTime @default(now())
+  updated_at              DateTime @updatedAt
+  
+  courses                 Course[]
+  
+  @@map("teacher_profiles")
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  icon        String?
+  description String?
+  parent_id   String?  // Self-referential relation
+  parent      Category? @relation("CategoryChildren", fields: [parent_id], references: [id], onDelete: Cascade)
+  children    Category[] @relation("CategoryChildren")
+  is_active   Boolean  @default(true)
+  created_at  DateTime @default(now())
+  
+  courses     Course[]
+  
+  @@map("categories")
+}
+
+model Course {
+  id                String   @id @default(uuid())
+  teacher_id        String
+  teacher           TeacherProfile @relation(fields: [teacher_id], references: [id], onDelete: Cascade)
+  category_id       String
+  category          Category @relation(fields: [category_id], references: [id], onDelete: Cascade)
+  title             String
+  language          String?
+  cover_image_url   String?
+  course_overview   String?
+  syllabus          String?  // JSON string: Array<{buoi, tuVung, nguPhap, noiDung}>
+  learning_outcomes String?
+  teaching_method   String?
+  expected_duration String?
+  is_published      Boolean  @default(false)
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+  
+  registrations     Registration[]
+  content_blocks    ContentBlock[] @relation("CourseContentBlocks")
+  
+  @@map("courses")
+}
+
+model Registration {
+  id                   String   @id @default(uuid())
+  course_id             String
+  course                Course   @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  student_name          String
+  phone                 String
+  student_location      String
+  note                  String?
+  available_time_slots  String?    // JSON string: Array of time slots
+  created_at            DateTime @default(now())
+  
+  @@map("registrations")
+}
+
+model ContentBlock {
+  id           String   @id @default(uuid())
+  owner_type   String   // "teacher" | "course" | "landing" | "platform_about"
+  owner_id     String
+  block_type   String   // "text" | "image" | "youtube" | "file"
+  content_text String?
+  content_url  String?
+  file_name    String?
+  order_index  Int      @default(0)
+  is_visible   Boolean  @default(true)
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+  
+  // Optional relation to Course (only when owner_type is "course")
+  course       Course?  @relation("CourseContentBlocks", fields: [owner_id], references: [id], onDelete: Cascade)
+  
+  @@index([owner_type, owner_id])
+  @@map("content_blocks")
+}
+

@@ -1,0 +1,148 @@
+TÓM TẮT DỰ ÁN
+1.	Ý tưởng chính của dự án
+Teach Me Skills là dự án xây dựng nền tảng học tập giúp học sinh Việt Nam rèn luyện các kỹ năng thiết yếu của thế kỷ 21 thông qua tiếng Anh, biến tiếng Anh thành công cụ sử dụng tự nhiên trong học tập và đời sống thay vì chỉ là môn học lý thuyết trên lớp.
+2.	Mô tả sản phẩm/dịch vụ và giá trị của dự án
+Teach Me Skills cung cấp một nền tảng số kết nối giáo viên và học sinh trong các lớp học kỹ năng bằng tiếng Anh theo mô hình nhóm nhỏ, kết hợp giữa học trực tuyến và học trực tiếp. Thông qua việc học các kỹ năng như giao tiếp, tư duy sáng tạo, công nghệ, nghệ thuật, học sinh được tiếp cận tiếng Anh trong bối cảnh thực tế, từ đó nâng cao khả năng sử dụng ngôn ngữ một cách tự nhiên, hiệu quả. Dự án góp phần đổi mới phương pháp giáo dục, giảm áp lực học tiếng Anh truyền thống, đồng thời hỗ trợ học sinh phát triển toàn diện cả về năng lực, tư duy và sự tự tin hội nhập quốc tế.
+Về phương pháp tiếp cận bài toán, dự án triển khai theo hướng phát triển lặp, ưu tiên hoàn thiện các chức năng cốt lõi trước, sau đó mở rộng dần sang quản trị và tối ưu trải nghiệm người dùng. Trong quá trình triển khai, nhóm ghi nhận và xử lý một số vấn đề thực tế như tổ chức nội dung khóa học đa định dạng, quản lý luồng đăng ký học, đồng bộ thông tin lịch học theo cách đơn giản cho người dùng và tách rõ khu vực công khai với khu vực quản trị để tăng tính rõ ràng trong vận hành. Website phát triển sản phẩm hiện được chạy trong môi trường thử nghiệm nội bộ. Khi triển khai chính thức, hệ thống sẽ được đưa lên tên miền riêng của dự án.
+ 
+ Trang danh sách khóa học hiển thị các khóa học kỹ năng bằng tiếng Anh, được phân loại theo từng nhóm kỹ năng giúp học sinh dễ dàng tìm kiếm và lựa chọn khóa học phù hợp.
+
+ Trang chi tiết khóa học kèm đăng ký học cung cấp mục tiêu học tập, phương pháp giảng dạy, thông tin giáo viên và biểu mẫu đăng ký, giúp học sinh và phụ huynh hiểu rõ trước khi tham gia khóa học.
+ Trang tạo khoá học của giáo viên cho phép tạo và chỉnh sửa khóa học với đầy đủ thông tin (tiêu đề, danh mục, ngôn ngữ, thời lượng, ảnh bìa) và nội dung giảng dạy đa phương tiện gồm giới thiệu, mục tiêu, phương pháp và nội dung chi tiết.
+
+ 
+Trang quản lý của giảng viên để theo dõi danh sách học viên và khóa học đã đăng ký, bao gồm thông tin liên hệ, thời gian học, ngày đăng ký và ghi chú, giúp quản lý lớp học và học viên hiệu quả.
+I. TỔNG QUAN ĐỀ ÁN
+(Trình bày theo mô hình Business Model Canvas)
+1.	Giải pháp giá trị 
+•	Teach Me Skills mang lại giải pháp học tập tích hợp giữa kỹ năng và tiếng Anh, giúp học sinh sử dụng tiếng Anh như một công cụ giao tiếp trong quá trình học thay vì học rời rạc theo phương pháp truyền thống.
+•	Mô hình học theo nhóm nhỏ giúp tăng mức độ tương tác giữa giáo viên và học sinh, tạo điều kiện cá nhân hóa quá trình học và phát huy tối đa khả năng của từng học viên.
+•	Dự án giúp giảm áp lực học ngoại ngữ, tạo môi trường học tập thân thiện, thực tế, từ đó nâng cao sự tự tin và khả năng phản xạ ngôn ngữ của học sinh.
+2.	Phân khúc khách hàng
+•	Khách hàng chính của dự án là học sinh THCS và THPT có nhu cầu rèn luyện kỹ năng và nâng cao khả năng sử dụng tiếng Anh trong bối cảnh thực tế.
+•	Phụ huynh quan tâm đến giáo dục toàn diện cho con em mình là nhóm khách hàng quan trọng, đóng vai trò quyết định trong việc lựa chọn khóa học.
+•	Giáo viên và giảng viên mong muốn có nền tảng linh hoạt để tổ chức lớp học cũng là nhóm người dùng trực tiếp của dự án.
+3.	Kênh thông tin và phân phối
+•	Dự án tiếp cận khách hàng thông qua website chính thức, các nền tảng mạng xã hội và cộng đồng phụ huynh – giáo viên.
+•	Các hoạt động trải nghiệm lớp học thử và hình thức giới thiệu truyền miệng giúp tăng mức độ tin cậy và lan tỏa dự án trong cộng đồng.
+4.	Quan hệ khách hàng 
+•	Dự án xây dựng mối quan hệ lâu dài với khách hàng thông qua nền tảng số cho phép học sinh và phụ huynh chủ động đăng ký, theo dõi và đánh giá quá trình học tập.
+•	Teach Me Skills duy trì hoạt động hỗ trợ trực tuyến để giải đáp thắc mắc, tiếp nhận phản hồi và cải thiện chất lượng dịch vụ.
+•	Việc hình thành cộng đồng học tập và các câu lạc bộ kỹ năng giúp tăng sự gắn kết giữa học sinh, giáo viên và dự án.
+
+5.	 Hoạt động chính
+•	Hoạt động cốt lõi của dự án là nghiên cứu, phát triển và liên tục cải tiến nền tảng Teach Me Skills nhằm đáp ứng nhu cầu học tập ngày càng đa dạng của học sinh.
+•	Dự án tổ chức tuyển chọn, hỗ trợ và hướng dẫn giáo viên xây dựng nội dung khóa học kỹ năng bằng tiếng Anh theo định hướng thực tiễn, phù hợp với độ tuổi học sinh THCS và THPT.
+•	Teach Me Skills đảm nhiệm việc kết nối học sinh với các khóa học phù hợp, quản lý lớp học, lịch học, học viên và theo dõi quá trình học tập để đảm bảo chất lượng đào tạo.
+•	Hoạt động truyền thông, quảng bá và tuyển sinh được triển khai nhằm giúp giáo viên tiếp cận học viên dễ dàng hơn và giúp phụ huynh, học sinh hiểu rõ giá trị của mô hình học tập mới.
+6.	 Tài nguyên chính 
+•	Nền tảng phần mềm Teach Me Skills là tài nguyên cốt lõi, đóng vai trò trung tâm trong việc kết nối và quản lý toàn bộ hoạt động học tập.
+•	Đội ngũ sáng lập, phát triển và vận hành dự án đảm bảo sự ổn định và định hướng phát triển lâu dài.
+•	Hệ thống nội dung khóa học và cộng đồng giáo viên – học sinh tạo nên giá trị bền vững cho dự án.
+7.	 Đối tác chính
+•	Dự án Teach Me Skills hợp tác với đội ngũ giáo viên tiếng Anh và giáo viên giảng dạy kỹ năng, trong đó ưu tiên các giáo viên nước ngoài hoặc giáo viên có khả năng giảng dạy bằng tiếng Anh, nhằm đảm bảo môi trường học tập sử dụng ngoại ngữ một cách tự nhiên và chuẩn xác.
+•	Các trung tâm giáo dục kỹ năng, câu lạc bộ ngoại khóa, không gian sáng tạo dành cho học sinh là những đối tác quan trọng, hỗ trợ tổ chức các lớp học trực tiếp và mở rộng phạm vi triển khai dự án trong thực tế.
+•	Phụ huynh và nhà trường đóng vai trò đối tác đồng hành, hỗ trợ định hướng học tập, tạo điều kiện để học sinh tham gia các hoạt động rèn luyện kỹ năng thông qua nền tảng.
+•	Các đối tác công nghệ và hạ tầng số giúp dự án đảm bảo khả năng vận hành ổn định, an toàn dữ liệu và sẵn sàng mở rộng khi số lượng người dùng tăng lên.
+
+8.	 Dòng doanh thu
+•	Doanh thu của Teach Me Skills đến từ học phí các khóa học kỹ năng bằng tiếng Anh do giáo viên tổ chức trên nền tảng.
+
+•	Dự án áp dụng mô hình chia sẻ doanh thu với giáo viên, tạo động lực cho giáo viên tham gia và phát triển nội dung chất lượng cao.
+9.	 Cấu trúc chi phí 
+•	Chi phí chủ yếu bao gồm chi phí tên miền, dịch vụ lưu trữ website, bảo trì và nâng cấp hệ thống, thiết kế giao diện, marketing và truyền thông, công cụ hỗ trợ phần mềm, cùng các khoản dự phòng phát sinh. Việc phân bổ ngân sách được tối ưu hóa nhằm phù hợp với quy mô của một dự án học sinh nhưng vẫn đảm bảo hiệu quả vận hành và khả năng mở rộng trong tương lai.
+
+•	Bảng dưới đây trình bày dự toán chi phí vận hành của dự án:
+Hạng mục	Chi phí dự kiến (VNĐ/năm)
+Tên miền website	300.000
+Dịch vụ lưu trữ web (Hosting)	1.500.000
+Bảo trì và nâng cấp hệ thống	2.000.000
+Thiết kế giao diện và cải tiến UX/UI	1.000.000
+Marketing và truyền thông	2.000.000
+Công cụ và phần mềm hỗ trợ	700.000
+Dự phòng và chi phí phát sinh	500.000
+Tổng cộng:	9.500.000
+
+•	Tổng chi phí dự kiến là 9.500.000 VNĐ/năm, phù hợp với quy mô của dự án và đảm bảo tính khả thi trong quá trình triển khai. Một số hạng mục như bảo trì hệ thống và thiết kế giao diện do tác giả trực tiếp thực hiện nhằm tối ưu chi phí vận hành.
+
+II. MÔ TẢ THÊM VỀ SẢN PHẨM, DỊCH VỤ
+1.	Tính cần thiết của sản phẩm, dịch vụ
+•	Về hiện trạng sản phẩm:
+Dự án Teach Me Skills hiện đã có nền tảng ở giai đoạn triển khai ban đầu, bao gồm hệ thống giới thiệu khóa học và mô hình lớp học kỹ năng bằng tiếng Anh. Mỗi khóa học được xây dựng với giáo trình chi tiết theo từng buổi, tích hợp từ vựng, ngữ pháp và kỹ năng thực hành, đảm bảo tính chuyên môn và hiệu quả học tập. Giáo trình được hiển thị trực tiếp trên trang chi tiết khóa học để học sinh và phụ huynh tham khảo trước khi đăng ký.
+
+•	Về mục tiêu, giá trị và tầm nhìn:
+ Mục tiêu của Teach Me Skills là tạo ra một môi trường học tập hiện đại, nơi học sinh được rèn luyện các kỹ năng thiết yếu của thế kỷ 21 thông qua việc sử dụng tiếng Anh một cách tự nhiên. Giá trị cốt lõi của sản phẩm là kết hợp giữa học kỹ năng và học ngoại ngữ trong cùng một quá trình, giúp học sinh vừa phát triển năng lực cá nhân, vừa nâng cao khả năng hội nhập quốc tế. Tầm nhìn của dự án là trở thành nền tảng học kỹ năng bằng tiếng Anh uy tín dành cho học sinh Việt Nam.
+
+•	Về đối tượng tạo ra giá trị:
+ Sản phẩm tạo ra giá trị trực tiếp cho học sinh thông qua việc nâng cao kỹ năng và khả năng sử dụng tiếng Anh; tạo giá trị cho phụ huynh thông qua một giải pháp học tập hiệu quả, tiết kiệm thời gian; đồng thời tạo điều kiện cho giáo viên tổ chức lớp học linh hoạt và sáng tạo hơn.
+
+•	Về đối tượng khách hàng quan trọng nhất:
+ Đối tượng khách hàng trọng tâm của dự án là học sinh THCS và THPT có nhu cầu phát triển kỹ năng và sử dụng tiếng Anh trong môi trường thực tế; bên cạnh đó là phụ huynh học sinh – những người đóng vai trò quyết định trong việc lựa chọn hình thức học tập cho con em mình.
+2.	 Tính khả thi
+•	Về khả năng sản xuất và cung cấp dịch vụ:
+ Teach Me Skills là sản phẩm dịch vụ dựa trên nền tảng số nên không yêu cầu dây chuyền sản xuất phức tạp. Việc triển khai chủ yếu dựa vào hạ tầng công nghệ và đội ngũ giáo viên, do đó hoàn toàn khả thi trong điều kiện hiện nay.
+
+
+•	Về cơ cấu chi phí và giá thành:
+ Chi phí chính của dự án bao gồm chi phí phát triển và duy trì nền tảng công nghệ, chi phí vận hành và truyền thông. Nhờ mô hình số hóa và học theo nhóm nhỏ, chi phí trên mỗi học viên được tối ưu, giúp giá thành dịch vụ phù hợp với khả năng chi trả của nhiều gia đình.
+•	Về thuận lợi và khó khăn:
+ Thuận lợi lớn nhất của dự án là nhu cầu học kỹ năng và tiếng Anh của học sinh ngày càng tăng, cùng với sự phát triển mạnh mẽ của công nghệ giáo dục. Khó khăn chủ yếu nằm ở việc xây dựng niềm tin ban đầu và cạnh tranh với các mô hình học truyền thống. Tuy nhiên, với định hướng rõ ràng và giá trị khác biệt, các khó khăn này có thể từng bước được khắc phục.
+•	Về tính cạnh tranh:
+ Teach Me Skills có khả năng cạnh tranh nhờ mô hình tích hợp kỹ năng và tiếng Anh, học theo nhóm nhỏ và tập trung vào trải nghiệm thực tế – những yếu tố mà nhiều mô hình hiện nay chưa chú trọng đầy đủ.
+
+3. Tính độc đáo và sáng tạo
+Teach Me Skills có tính độc đáo ở việc kết hợp học kỹ năng với tiếng Anh trong cùng một trải nghiệm, trong đó tiếng Anh được sử dụng như công cụ thực hành thay vì chỉ là mục tiêu học riêng biệt. Hệ thống tổ chức theo mô hình lớp học nhóm nhỏ, kết hợp quản trị khóa học, hồ sơ giảng viên, nội dung học và đăng ký trực tuyến trên cùng một nền tảng, giúp quá trình dạy và học liền mạch hơn. Theo định hướng phát triển, sản phẩm có thể mở rộng tích hợp Google Meet và tăng cường Google Calendar để hỗ trợ quản lý lịch học trực tuyến thuận tiện, phù hợp xu hướng học tập số và hệ sinh thái Smart Home.
+
+III. NỀN TẢNG PHÁT TRIỂN VÀ TRIỂN KHAI
+1. Nền tảng phát triển phần mềm
+- Ứng dụng được phát triển theo nền tảng web với Next.js 14 (full-stack) và React 18.
+- Ngôn ngữ và công nghệ chính gồm TypeScript, JavaScript cấu hình, CSS, Prisma ORM và SQLite.
+- Giao diện dùng Tailwind CSS; bảo mật người dùng dùng jsonwebtoken và bcryptjs.
+- Công cụ phát triển gồm Node.js, npm, ESLint, TypeScript và Prisma CLI.
+- Hệ thống hỗ trợ Google Calendar theo cơ chế liên kết điền sẵn và hiển thị liên kết YouTube trong nội dung khóa học.
+
+2. Yêu cầu cơ sở hạ tầng
+- Đối với hệ thống: cần môi trường Node.js, npm, kết nối Internet ổn định và hạ tầng hosting/cloud phù hợp.
+- Dữ liệu dùng SQLite theo cấu hình hiện tại; cần dung lượng lưu trữ cho dữ liệu và tệp tải lên.
+- Đối với người dùng: truy cập bằng máy tính, máy tính bảng hoặc điện thoại trên Windows/macOS/Android/iOS.
+- Trình duyệt đề xuất gồm Chrome, Edge, Safari hoặc Firefox bản cập nhật.
+- Người dùng cần tài khoản Google nếu sử dụng tính năng thêm lịch học vào Google Calendar.
+
+3. Thời gian phát triển
+- Tổng thời gian phát triển: 4 tháng (từ 01/2026 đến 04/2026).
+- Tháng 1: nghiên cứu ý tưởng, xác định bài toán và thiết kế tổng thể.
+- Tháng 2: phát triển giao diện và chức năng cốt lõi.
+- Tháng 3: hoàn thiện cơ sở dữ liệu và kết nối hệ thống.
+- Tháng 4: kiểm thử, tinh chỉnh trải nghiệm và chuẩn bị triển khai.
+
+4. Hướng dẫn sử dụng sản phẩm
+- Truy cập hệ thống tại `http://localhost:3000` để xem danh sách khóa học.
+- Tìm kiếm theo từ khóa, lọc theo danh mục và chọn "Xem chi tiết" để xem thông tin khóa học.
+- Điền biểu mẫu đăng ký học (họ tên, số điện thoại, địa chỉ) và gửi đăng ký.
+- Sau khi đăng ký thành công, người dùng có thể thêm lịch học qua liên kết Google Calendar.
+- Giáo viên đăng nhập khu vực quản trị để tạo/sửa khóa học và theo dõi danh sách đăng ký.
+
+IV. ĐÁNH GIÁ SẢN PHẨM
+1. Tiềm năng ứng dụng
+- Phù hợp triển khai cho mô hình lớp kỹ năng trực tuyến hoặc kết hợp trực tiếp, quy mô nhỏ đến trung bình.
+- Có thể áp dụng cho bối cảnh tổ chức lớp theo giáo viên, khóa học và danh mục kỹ năng.
+- Có khả năng mở rộng theo số lượng khóa học/người dùng khi nâng cấp hạ tầng và dữ liệu.
+- Hiện đang ở giai đoạn vận hành thử nghiệm nội bộ.
+
+2. Hiệu quả đem lại khi ứng dụng sản phẩm
+- Hệ thống số hóa quy trình từ giới thiệu khóa học đến đăng ký và quản trị học viên, giảm thao tác thủ công.
+- So với vận hành thủ công, sản phẩm cải thiện rõ ở 3 tiêu chí: tốc độ xử lý, tính nhất quán dữ liệu và khả năng theo dõi đăng ký.
+- Về kinh tế: chi phí triển khai/bảo trì ban đầu thấp nhờ mô hình web và cấu hình dữ liệu hiện tại.
+- Về xã hội: tăng khả năng tiếp cận mô hình học kỹ năng gắn với tiếng Anh theo cách linh hoạt hơn.
+
+3. Tự đánh giá ưu điểm và nhược điểm của sản phẩm
+- Ưu điểm: kiến trúc web hiện đại, giao diện dễ dùng, quy trình rõ ràng, chi phí triển khai ban đầu thấp.
+- Ưu điểm: nội dung khóa học và thông tin giảng dạy có thể cập nhật linh hoạt, thuận tiện cho mở rộng về sau.
+- Nhược điểm: hiện chưa học trực tiếp được trên chính nền tảng.
+- Nhược điểm: SQLite và lưu trữ tệp cục bộ chưa tối ưu cho quy mô lớn; chưa có thanh toán trực tuyến.
+
+V. YÊU CẦU HẠ TẦNG PHỤC VỤ TRIỂN KHAI VÀ CHẤM THI
+Để triển khai và chạy thử sản phẩm ổn định phục vụ chấm thi, cấu hình tối thiểu đề xuất gồm CPU 2 nhân, RAM 8 GB, dung lượng trống tối thiểu 10 GB và kết nối Internet ổn định. Môi trường phần mềm yêu cầu Node.js LTS phiên bản khuyến nghị 20.x, npm đi kèm Node.js, cùng bộ phụ thuộc cài bằng npm install; ứng dụng được khởi chạy bằng npm run dev. Hệ điều hành có thể sử dụng Windows hoặc macOS; trình duyệt đề xuất gồm Google Chrome, Microsoft Edge, Safari hoặc Firefox bản cập nhật mới. Hệ thống cần dung lượng lưu trữ bổ sung cho dữ liệu cục bộ và tệp tải lên trong public/uploads. Cơ sở dữ liệu sử dụng SQLite theo cấu hình hiện tại của dự án.
+
+VI. KẾT LUẬN
+Teach Me Skills đã xây dựng được một nền tảng học kỹ năng bằng tiếng Anh có thể vận hành thực tế ở giai đoạn đầu, đáp ứng các chức năng cốt lõi cho cả người học và giáo viên. Sản phẩm cho thấy tính khả thi về công nghệ, hiệu quả tổ chức vận hành và khả năng mở rộng theo từng bước khi nâng cấp hạ tầng phù hợp. Dù vẫn còn một số giới hạn như chưa học trực tiếp ngay trên nền tảng và chưa tích hợp đầy đủ các dịch vụ trực tuyến nâng cao, dự án vẫn có tiềm năng phát triển thành một giải pháp giáo dục số hữu ích, phù hợp bối cảnh chuyển đổi số giáo dục tại Việt Nam.

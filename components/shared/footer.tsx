@@ -1,0 +1,203 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { Logo } from './logo';
+import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from 'lucide-react';
+
+interface Category {
+  id: string;
+  name: string;
+  slug: string;
+  courseCount: number;
+}
+
+export function Footer() {
+  const currentYear = new Date().getFullYear();
+  const [popularCategories, setPopularCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const response = await fetch('/api/categories');
+        const data = await response.json();
+        // Get top 4 child categories with most courses
+        const allChildren: Category[] = [];
+        data.forEach((parent: any) => {
+          if (parent.children && parent.children.length > 0) {
+            parent.children.forEach((child: any) => {
+              if (child.courseCount && child.courseCount > 0) {
+                allChildren.push({
+                  id: child.id,
+                  name: child.name,
+                  slug: child.slug,
+                  courseCount: child.courseCount,
+                });
+              }
+            });
+          }
+        });
+        // Sort by courseCount and take top 4
+        const sorted = allChildren.sort((a, b) => b.courseCount - a.courseCount).slice(0, 4);
+        setPopularCategories(sorted);
+      } catch (error) {
+        console.error('Error fetching categories:', error);
+      }
+    };
+    fetchCategories();
+  }, []);
+
+  return (
+    <footer className="bg-white border-t border-gray-200 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Company Info */}
+          <div className="space-y-4">
+            <Logo size="md" showText={false} />
+            <p className="text-blue-600 text-sm leading-relaxed">
+              Nền tảng kết nối học viên Việt Nam với các giáo viên người nước ngoài tài năng, 
+              học tiếng Anh thông qua đam mê và kỹ năng chuyên môn.
+            </p>
+            <div className="flex space-x-4">
+              <a
+                href="#"
+                className="text-blue-500 hover:text-blue-700 transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a
+                href="#"
+                className="text-blue-500 hover:text-blue-700 transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a
+                href="#"
+                className="text-blue-500 hover:text-blue-700 transition-colors"
+                aria-label="Youtube"
+              >
+                <Youtube className="w-5 h-5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-blue-900 font-semibold mb-4">Liên kết nhanh</h3>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/about" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                  Giới thiệu
+                </Link>
+              </li>
+              <li>
+                <Link href="/" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                  Khóa học
+                </Link>
+              </li>
+              <li>
+                <Link href="/categories" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                  Danh mục
+                </Link>
+              </li>
+              <li>
+                <Link href="/about-us" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                  Về chúng tôi
+                </Link>
+              </li>
+              <li>
+                <Link href="/login" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                  Đăng nhập
+                </Link>
+              </li>
+              <li>
+                <Link href="/register" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                  Đăng ký
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Categories */}
+          <div>
+            <h3 className="text-blue-900 font-semibold mb-4">Danh mục phổ biến</h3>
+            <ul className="space-y-2">
+              {popularCategories.length > 0 ? (
+                <>
+                  {popularCategories.map((category) => (
+                    <li key={category.id}>
+                      <Link 
+                        href={`/?categoryId=${category.id}`} 
+                        className="text-blue-600 hover:text-blue-700 text-sm transition-colors"
+                      >
+                        {category.name}
+                      </Link>
+                    </li>
+                  ))}
+                  <li>
+                    <Link href="/categories" className="text-blue-600 hover:text-blue-700 text-sm transition-colors font-medium">
+                      Xem tất cả danh mục →
+                    </Link>
+                  </li>
+                </>
+              ) : (
+                <li>
+                  <Link href="/categories" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                    Xem tất cả danh mục
+                  </Link>
+                </li>
+              )}
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h3 className="text-blue-900 font-semibold mb-4">Liên hệ</h3>
+            <ul className="space-y-3">
+              <li className="flex items-start space-x-3">
+                <Mail className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                <a href="mailto:contact@teachme.com" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                  contact@teachme.com
+                </a>
+              </li>
+              <li className="flex items-start space-x-3">
+                <Phone className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                <a href="tel:+84123456789" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                  +84 123 456 789
+                </a>
+              </li>
+              <li className="flex items-start space-x-3">
+                <MapPin className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                <span className="text-blue-600 text-sm">
+                  Hà Nội, Việt Nam
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="mt-8 pt-8 border-t border-gray-200">
+          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <p className="text-blue-600 text-sm">
+              © {currentYear} TeachMe Skills. Tất cả quyền được bảo lưu.
+            </p>
+            <div className="flex space-x-6 text-sm">
+              <Link href="#" className="text-blue-600 hover:text-blue-700 transition-colors">
+                Chính sách bảo mật
+              </Link>
+              <Link href="#" className="text-blue-600 hover:text-blue-700 transition-colors">
+                Điều khoản sử dụng
+              </Link>
+              <Link href="#" className="text-blue-600 hover:text-blue-700 transition-colors">
+                FAQ
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,288 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useSearchParams, usePathname, useRouter } from 'next/navigation';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { BookOpen, User, Clock, Search } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { PublicHeader } from '@/components/shared/public-header';
+import { Footer } from '@/components/shared/footer';
+import { buildDefaultSyllabus, parseSyllabus } from '@/shared/syllabus';
+
+interface Course {
+  id: string;
+  title: string;
+  syllabus?: string;
+  language?: string;
+  cover_image_url?: string;
+  course_overview?: string;
+  expected_duration?: string;
+  is_published: boolean;
+  category: {
+    id: string;
+    name: string;
+    slug: string;
+    icon?: string;
+  };
+  teacher: {
+    id: string;
+    name?: string;
+    avatar_url?: string;
+  };
+}
+
+interface ChildCategory {
+  id: string;
+  name: string;
+  slug: string;
+  icon?: string;
+  courseCount?: number;
+}
+
+interface Category {
+  id: string;
+  name: string;
+  slug: string;
+  icon?: string;
+  children?: ChildCategory[];
+}
+
+export default function Home() {
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [loading, setLoading] = useState(true);
+
+  // Set page title
+  useEffect(() => {
+    document.title = 'Khóa học';
+  }, []);
+
+  useEffect(() => {
+    fetchCategories();
+  }, []);
+
+  const fetchCourses = async (categoryId: string | null = null) => {
+    try {
+      setLoading(true);
+      const url = categoryId
+        ? `/api/courses?categoryId=${categoryId}&published=true`
+        : '/api/courses?published=true';
+      console.log('Fetching courses with URL:', url, 'categoryId:', categoryId);
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error('Failed to fetch courses');
+      }
+      const data = await response.json();
+      console.log('Fetched courses:', data.length, 'courses');
+      setCourses(data || []);
+    } catch (error) {
+      console.error('Error fetching courses:', error);
+      setCourses([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Read categoryId from URL and fetch courses when URL changes
+  useEffect(() => {
+    const categoryId = searchParams.get('categoryId');
+    const newSelectedCategory = categoryId || null;
+    
+    // Update selected category
+    setSelectedCategory(newSelectedCategory);
+    
+    // Fetch courses immediately when URL changes
+    fetchCourses(newSelectedCategory);
+  }, [searchParams]);
+
+  const fetchCategories = async () => {
+    try {
+      const response = await fetch('/api/categories');
+      const data = await response.json();
+      // Flatten to get all child categories with courses
+      const allChildCategories: Category[] = [];
+      data.forEach((parent: any) => {
+        if (parent.children && parent.children.length > 0) {
+          parent.children.forEach((child: any) => {
+            if (child.courseCount && child.courseCount > 0) {
+              allChildCategories.push({
+                id: child.id,
+                name: child.name,
+                slug: child.slug,
+                icon: child.icon,
+              });
+            }
+          });
+        }
+      });
+      setCategories(allChildCategories);
+    } catch (error) {
+      console.error('Error fetching categories:', error);
+    }
+  };
+
+  const filteredCourses = courses.filter((course) => {
+    if (!searchQuery) return true;
+    const query = searchQuery.toLowerCase();
+    return (
+      course.title.toLowerCase().includes(query) ||
+      course.course_overview?.toLowerCase().includes(query) ||
+      course.category.name.toLowerCase().includes(query) ||
+      course.teacher.name?.toLowerCase().includes(query)
+    );
+  });
+
+  return (
+    <main className="min-h-screen bg-gray-50">
+      <PublicHeader />
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-r from-blue-500 to-blue-700 text-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-4xl font-bold mb-4">Học tập mọi lúc, mọi nơi</h2>
+          <p className="text-xl text-blue-100 mb-8">
+            Kết nối với giảng viên chất lượng và khóa học phù hợp
+          </p>
+        </div>
+      </section>
+
+      {/* Search and Filter */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="mb-6">
+          <div className="relative mb-4">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-400 w-5 h-5" />
+            <Input
+              type="text"
+              placeholder="Tìm kiếm khóa học..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10"
+            />
+          </div>
+
+          {/* Category Filter */}
+          <div className="flex flex-wrap gap-2">
+            <Button
+              variant={selectedCategory === null ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => {
+                const params = new URLSearchParams(searchParams.toString());
+                params.delete('categoryId');
+                router.push(`${pathname}?${params.toString()}`);
+              }}
+            >
+              Tất cả
+            </Button>
+            {categories.map((category) => (
+              <Button
+                key={category.id}
+                variant={selectedCategory === category.id ? 'default' : 'outline'}
+                size="sm"
+                onClick={() => {
+                  const params = new URLSearchParams(searchParams.toString());
+                  params.set('categoryId', category.id);
+                  router.push(`${pathname}?${params.toString()}`);
+                }}
+              >
+                {category.icon && <span className="mr-1">{category.icon}</span>}
+                {category.name}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {/* Courses Grid */}
+        {loading ? (
+          <div className="text-center py-12">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+            <p className="mt-4 text-blue-600">Đang tải...</p>
+          </div>
+        ) : filteredCourses.length === 0 ? (
+          <div className="text-center py-12">
+            <BookOpen className="w-16 h-16 text-blue-400 mx-auto mb-4" />
+            <p className="text-blue-600 text-lg">Chưa có khóa học nào</p>
+            <p className="text-blue-500 text-sm mt-2">
+              {searchQuery ? 'Thử tìm kiếm với từ khóa khác' : 'Hãy quay lại sau'}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredCourses.map((course) => (
+              <Card key={course.id} className="hover:shadow-lg transition-shadow">
+                {course.cover_image_url && (
+                  <div className="h-48 bg-gray-200 rounded-t-lg overflow-hidden">
+                    <img
+                      src={course.cover_image_url}
+                      alt={course.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+                <CardHeader>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded">
+                      {course.category.icon} {course.category.name}
+                    </span>
+                  </div>
+                  <CardTitle className="text-lg line-clamp-2">{course.title}</CardTitle>
+                  <CardDescription className="line-clamp-2">
+                    {(() => {
+                      if (!course.course_overview) return 'Khóa học chất lượng';
+                      try {
+                        const overviewBlocks = JSON.parse(course.course_overview);
+                        if (Array.isArray(overviewBlocks) && overviewBlocks.length > 0) {
+                          // Get first text block for preview
+                          const firstTextBlock = overviewBlocks.find((b: any) => b.type === 'text');
+                          if (firstTextBlock && firstTextBlock.content) {
+                            return firstTextBlock.content.substring(0, 100) + (firstTextBlock.content.length > 100 ? '...' : '');
+                          }
+                        }
+                      } catch {
+                        // If not JSON, treat as plain text
+                        return course.course_overview;
+                      }
+                      return 'Khóa học chất lượng';
+                    })()}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2 mb-4">
+                    {course.teacher.name && (
+                      <div className="flex items-center text-sm text-blue-600">
+                        <User className="w-4 h-4 mr-2" />
+                        {course.teacher.name}
+                      </div>
+                    )}
+                    {course.expected_duration && (
+                      <div className="flex items-center text-sm text-blue-600">
+                        <Clock className="w-4 h-4 mr-2" />
+                        {course.expected_duration}
+                      </div>
+                    )}
+                    {course.language && (
+                      <div className="text-sm text-blue-600">
+                        Ngôn ngữ: {course.language}
+                      </div>
+                    )}
+                  </div>
+                  <Link href={`/course/${course.id}`}>
+                    <Button className="w-full">Xem chi tiết</Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <Footer />
+    </main>
+  );
+}
