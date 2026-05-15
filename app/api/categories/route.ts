@@ -1,18 +1,30 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import {
+  applyCategoryTreeLocale,
+  isOtherCategorySlug,
+} from '@/lib/category-translations/apply-locale';
+import { parseLocaleParam } from '@/lib/course-translations/apply-locale';
+import { defaultLocale } from '@/lib/i18n/types';
 import { prisma } from '@/lib/prisma';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
-    // Get parent categories (parent_id is null)
+    const locale =
+      parseLocaleParam(request.nextUrl.searchParams.get('locale')) ?? defaultLocale;
+
     const parentCategories = await prisma.category.findMany({
       where: {
         is_active: true,
         parent_id: null,
       },
       include: {
+        translations: true,
         children: {
           where: {
             is_active: true,
+          },
+          include: {
+            translations: true,
           },
           orderBy: {
             name: 'asc',
@@ -24,10 +36,11 @@ export async function GET() {
       },
     });
 
-    // Get course counts for all child categories only (courses are assigned to child categories, not parent)
-    const allChildCategoryIds = parentCategories.flatMap(p => p.children.map(c => c.id)).filter(Boolean);
+    const allChildCategoryIds = parentCategories
+      .flatMap((p) => p.children.map((c) => c.id))
+      .filter(Boolean);
 
-    let courseCounts: any[] = [];
+    let courseCounts: { category_id: string; _count: { id: number } }[] = [];
     if (allChildCategoryIds.length > 0) {
       courseCounts = await prisma.course.groupBy({
         by: ['category_id'],
@@ -41,16 +54,12 @@ export async function GET() {
       });
     }
 
-    // Create a map of category_id -> count
     const countMap = new Map(
-      courseCounts.map(item => [item.category_id, item._count.id])
+      courseCounts.map((item) => [item.category_id, item._count.id])
     );
 
-    // Map to include course count and children
-    // Only show categories and subcategories that have courses
     const categoriesWithChildren = parentCategories
       .map((parent) => {
-        // Only include children that have courses
         const children = parent.children
           .map((child) => ({
             id: child.id,
@@ -58,22 +67,21 @@ export async function GET() {
             slug: child.slug,
             icon: child.icon,
             description: child.description,
+            source_locale: child.source_locale,
+            translations: child.translations,
             courseCount: countMap.get(child.id) || 0,
           }))
-          .filter((child) => child.courseCount > 0) // Only show children with courses
+          .filter((child) => child.courseCount > 0)
           .sort((a, b) => {
-            // Sort "Khác" to the end
-            if (a.name === 'Khác' && b.name !== 'Khác') return 1;
-            if (a.name !== 'Khác' && b.name === 'Khác') return -1;
-            return a.name.localeCompare(b.name, 'vi');
+            if (isOtherCategorySlug(a.slug) && !isOtherCategorySlug(b.slug)) return 1;
+            if (!isOtherCategorySlug(a.slug) && isOtherCategorySlug(b.slug)) return -1;
+            return a.name.localeCompare(b.name, locale === 'vi' ? 'vi' : 'en');
           });
 
-        // Only include parent if it has children with courses
         if (children.length === 0) {
           return null;
         }
 
-        // Calculate parent count as sum of all children counts
         const parentCourseCount = children.reduce((sum, child) => sum + child.courseCount, 0);
 
         return {
@@ -82,24 +90,23 @@ export async function GET() {
           slug: parent.slug,
           icon: parent.icon,
           description: parent.description,
+          source_locale: parent.source_locale,
+          translations: parent.translations,
           courseCount: parentCourseCount,
           children,
         };
       })
-      .filter(Boolean) // Remove null entries
+      .filter((item): item is NonNullable<typeof item> => item !== null)
       .sort((a, b) => {
-        // Sort parent "Khác" to the end
-        if (a.name === 'Khác' && b.name !== 'Khác') return 1;
-        if (a.name !== 'Khác' && b.name === 'Khác') return -1;
-        return a.name.localeCompare(b.name, 'vi');
+        if (isOtherCategorySlug(a.slug) && !isOtherCategorySlug(b.slug)) return 1;
+        if (!isOtherCategorySlug(a.slug) && isOtherCategorySlug(b.slug)) return -1;
+        return a.name.localeCompare(b.name, locale === 'vi' ? 'vi' : 'en');
       });
 
-    return NextResponse.json(categoriesWithChildren);
-  } catch (error: any) {
+    return NextResponse.json(applyCategoryTreeLocale(categoriesWithChildren, locale));
+  } catch (error: unknown) {
     console.error('Get categories error:', error);
-    return NextResponse.json(
-      { error: error.message || 'Failed to fetch categories' },
-      { status: 500 }
-    );
+    const message = error instanceof Error ? error.message : 'Failed to fetch categories';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

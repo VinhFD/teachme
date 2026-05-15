@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { syncSessionLogs } from '@/lib/lms';
 import { prisma } from '@/lib/prisma';
+import { syncCourseTranslations } from '@/lib/course-translations/sync';
 import { normalizeSessionCount } from '@/shared/syllabus';
 
 export async function GET(
@@ -149,6 +150,8 @@ export async function PATCH(
     }
     if (is_published !== undefined) courseUpdateData.is_published = is_published;
 
+    const becamePublished = is_published === true && !course.is_published;
+
     // Update course
     const updatedCourse = await prisma.course.update({
       where: { id: courseId },
@@ -208,7 +211,24 @@ export async function PATCH(
       }
     }
 
-    return NextResponse.json(updatedCourse);
+    const contentTouched =
+      title !== undefined ||
+      course_overview !== undefined ||
+      syllabus !== undefined ||
+      learning_outcomes !== undefined ||
+      teaching_method !== undefined ||
+      expected_duration !== undefined ||
+      content_blocks !== undefined;
+
+    let translationSync = null;
+    if (updatedCourse.is_published && (becamePublished || contentTouched)) {
+      translationSync = await syncCourseTranslations(courseId);
+    }
+
+    return NextResponse.json({
+      ...updatedCourse,
+      translation_sync: translationSync,
+    });
   } catch (error: any) {
     console.error('Update course error:', error);
     return NextResponse.json(

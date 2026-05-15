@@ -316,6 +316,11 @@ export const vi = {
       regenerateSyllabus: 'Tạo gợi ý theo tên khóa học',
       regenerateSyllabusEdit: 'Tạo lại gợi ý theo tên khóa học',
       coverImageUrl: 'URL ảnh bìa',
+      bilingualHint:
+        'Khi xuất bản, hệ thống tự tạo bản tiếng Anh (hoặc tiếng Việt nếu bạn nhập bằng tiếng Anh) để học viên đổi ngôn ngữ trên trang khóa học.',
+      translatingOnPublish: 'Đang tạo bản dịch song ngữ...',
+      bilingualReady: 'Đã xuất bản và tạo bản dịch ({locale}).',
+      translationFailed: 'Đã xuất bản nhưng tạo bản dịch thất bại: {error}',
     },
   },
   dashboard: {

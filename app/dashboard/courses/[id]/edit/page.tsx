@@ -20,7 +20,8 @@ import {
   stringifySyllabus,
 } from '@/shared/syllabus';
 import { StudyGroupsManager } from '@/components/dashboard/study-groups-manager';
-import { useTranslations } from '@/contexts/locale-context';
+import { toastTranslationSync } from '@/lib/course-translations/toast-sync';
+import { useLocale, useTranslations } from '@/contexts/locale-context';
 
 interface ChildCategory {
   id: string;
@@ -39,6 +40,7 @@ interface Category {
 
 export default function EditCoursePage() {
   const t = useTranslations();
+  const { locale } = useLocale();
 
   const router = useRouter();
   const params = useParams();
@@ -66,12 +68,15 @@ export default function EditCoursePage() {
 
   useEffect(() => {
     fetchCategories();
+  }, [locale]);
+
+  useEffect(() => {
     fetchCourse();
   }, [courseId]);
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('/api/categories');
+      const response = await fetch(`/api/categories?locale=${locale}`);
       const data = await response.json();
       setCategories(data);
     } catch (error) {
@@ -227,7 +232,11 @@ export default function EditCoursePage() {
         throw new Error(data.error || 'Failed to update course');
       }
 
-      toast.success(t('course.form.updateSuccess'));
+      if (formData.is_published && data.translation_sync) {
+        toastTranslationSync(t, toast, data.translation_sync, 'course.form.updateSuccess');
+      } else {
+        toast.success(t('course.form.updateSuccess'));
+      }
       router.push('/dashboard/courses');
     } catch (error: any) {
       toast.error(error.message || t('course.form.updateFailed'));
@@ -553,6 +562,9 @@ export default function EditCoursePage() {
                 <p className="text-xs text-blue-500">
                   {t('course.form.draftHint')}
                 </p>
+                {formData.is_published && (
+                  <p className="text-xs text-green-700">{t('course.form.bilingualHint')}</p>
+                )}
 
                 <div className="pt-4 border-t space-y-2">
                   <Button type="submit" className="w-full" disabled={loading}>

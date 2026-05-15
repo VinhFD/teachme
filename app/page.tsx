@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { PublicHeader } from '@/components/shared/public-header';
 import { Footer } from '@/components/shared/footer';
 import { buildDefaultSyllabus, parseSyllabus } from '@/shared/syllabus';
-import { useTranslations } from '@/contexts/locale-context';
+import { useLocale, useTranslations } from '@/contexts/locale-context';
 
 interface Course {
   id: string;
@@ -52,6 +52,7 @@ interface Category {
 
 export default function Home() {
   const t = useTranslations();
+  const { locale } = useLocale();
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
@@ -68,14 +69,15 @@ export default function Home() {
 
   useEffect(() => {
     fetchCategories();
-  }, []);
+  }, [locale]);
 
   const fetchCourses = async (categoryId: string | null = null) => {
     try {
       setLoading(true);
-      const url = categoryId
+      const base = categoryId
         ? `/api/courses?categoryId=${categoryId}&published=true`
         : '/api/courses?published=true';
+      const url = `${base}&locale=${locale}`;
       console.log('Fetching courses with URL:', url, 'categoryId:', categoryId);
       const response = await fetch(url);
       if (!response.ok) {
@@ -102,11 +104,11 @@ export default function Home() {
     
     // Fetch courses immediately when URL changes
     fetchCourses(newSelectedCategory);
-  }, [searchParams]);
+  }, [searchParams, locale]);
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('/api/categories');
+      const response = await fetch(`/api/categories?locale=${locale}`);
       const data = await response.json();
       // Flatten to get all child categories with courses
       const allChildCategories: Category[] = [];

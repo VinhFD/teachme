@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { PublicHeader } from '@/components/shared/public-header';
 import { Footer } from '@/components/shared/footer';
 import { BookOpen, ArrowLeft } from 'lucide-react';
-import { useTranslations } from '@/contexts/locale-context';
+import { useLocale, useTranslations } from '@/contexts/locale-context';
 
 interface ChildCategory {
   id: string;
@@ -30,17 +30,18 @@ interface Category {
 
 export default function CategoriesPage() {
   const t = useTranslations();
+  const { locale } = useLocale();
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchCategories();
-  }, []);
+  }, [locale]);
 
   const fetchCategories = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/categories');
+      const response = await fetch(`/api/categories?locale=${locale}`);
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(errorData.error || 'Failed to fetch categories');

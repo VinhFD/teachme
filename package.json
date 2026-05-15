@@ -11,6 +11,7 @@
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
+    "db:sync-category-translations": "tsx scripts/sync-category-translations.ts",
     "dev:e2e": "sh -c 'lsof -ti:3000 | xargs kill -9 2>/dev/null || true; npm run dev'",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",

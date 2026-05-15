@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Logo } from './logo';
 import { Facebook, Instagram, Youtube, Mail, Phone, MapPin } from 'lucide-react';
-import { useTranslations } from '@/contexts/locale-context';
+import { useLocale, useTranslations } from '@/contexts/locale-context';
 
 interface Category {
   id: string;
@@ -15,13 +15,14 @@ interface Category {
 
 export function Footer() {
   const t = useTranslations();
+  const { locale } = useLocale();
   const currentYear = new Date().getFullYear();
   const [popularCategories, setPopularCategories] = useState<Category[]>([]);
 
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const response = await fetch('/api/categories');
+        const response = await fetch(`/api/categories?locale=${locale}`);
         const data = await response.json();
         // Get top 4 child categories with most courses
         const allChildren: Category[] = [];
@@ -47,7 +48,7 @@ export function Footer() {
       }
     };
     fetchCategories();
-  }, []);
+  }, [locale]);
 
   return (
     <footer className="bg-white border-t border-gray-200 mt-auto">

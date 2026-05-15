@@ -471,6 +471,15 @@ async function main() {
   console.log(`   - Categories: ${await prisma.category.count()}`);
   console.log(`   - Courses: ${await prisma.course.count()}`);
   console.log(`   - Registrations: ${await prisma.registration.count()}`);
+
+  const { syncAllCategoryTranslations } = await import(
+    '../lib/category-translations/sync'
+  );
+  console.log('🌐 Syncing category translations (vi → en)...');
+  const catSync = await syncAllCategoryTranslations();
+  console.log(
+    `✅ Category translations: ${catSync.succeeded}/${catSync.total} (${catSync.failed} failed)`
+  );
 }
 
 main()

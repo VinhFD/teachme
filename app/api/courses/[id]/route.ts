@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { applyCourseLocale, parseLocaleParam } from '@/lib/course-translations/apply-locale';
+import { defaultLocale } from '@/lib/i18n/types';
 import { prisma } from '@/lib/prisma';
 
 export async function GET(
@@ -7,6 +9,7 @@ export async function GET(
 ) {
   try {
     const courseId = params.id;
+    const locale = parseLocaleParam(request.nextUrl.searchParams.get('locale')) ?? defaultLocale;
 
     const course = await prisma.course.findUnique({
       where: { id: courseId },
@@ -18,6 +21,8 @@ export async function GET(
             slug: true,
             icon: true,
             description: true,
+            source_locale: true,
+            translations: true,
           },
         },
         teacher: {
@@ -38,7 +43,11 @@ export async function GET(
           orderBy: {
             order_index: 'asc',
           },
+          include: {
+            translations: true,
+          },
         },
+        translations: true,
         registrations: {
           select: {
             id: true,
@@ -55,12 +64,10 @@ export async function GET(
       );
     }
 
-    return NextResponse.json(course);
-  } catch (error: any) {
+    return NextResponse.json(applyCourseLocale(course, locale));
+  } catch (error: unknown) {
     console.error('Get course error:', error);
-    return NextResponse.json(
-      { error: error.message || 'Failed to fetch course' },
-      { status: 500 }
-    );
+    const message = error instanceof Error ? error.message : 'Failed to fetch course';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

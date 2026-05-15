@@ -8,6 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { DataTableControls } from '@/components/dashboard/data-table-controls';
 import { BookOpen, Plus, Edit, Eye, Trash2, CheckCircle2, XCircle, GraduationCap } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { toastTranslationSync } from '@/lib/course-translations/toast-sync';
 import { useTranslations } from '@/contexts/locale-context';
 
 interface Course {
@@ -166,7 +167,14 @@ export default function CoursesPage() {
         throw new Error('Failed to update course');
       }
 
-      toast.success(currentStatus ? t('course.dashboard.hideSuccess') : t('course.dashboard.publishSuccess'));
+      const data = await response.json();
+      if (!currentStatus && data.translation_sync) {
+        toastTranslationSync(t, toast, data.translation_sync, 'course.dashboard.publishSuccess');
+      } else {
+        toast.success(
+          currentStatus ? t('course.dashboard.hideSuccess') : t('course.dashboard.publishSuccess')
+        );
+      }
       fetchCourses();
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : 'Failed to update course';

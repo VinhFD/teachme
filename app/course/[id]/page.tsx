@@ -20,7 +20,7 @@ import {
 } from '@/shared/syllabus';
 import { parseScheduleSlots } from '@/shared/study-group';
 import { useAuth } from '@/contexts/AuthContext';
-import { useTranslations } from '@/contexts/locale-context';
+import { useLocale, useTranslations } from '@/contexts/locale-context';
 
 interface StudyGroupOption {
   id: string;
@@ -192,6 +192,7 @@ const buildGoogleCalendarUrl = (
 
 export default function CourseDetailPage() {
   const t = useTranslations();
+  const { locale } = useLocale();
 
   const params = useParams();
   const router = useRouter();
@@ -219,7 +220,7 @@ export default function CourseDetailPage() {
 
   useEffect(() => {
     fetchCourse();
-  }, [courseId]);
+  }, [courseId, locale]);
 
   useEffect(() => {
     if (user?.role === 'student' && user.student_profile) {
@@ -234,7 +235,7 @@ export default function CourseDetailPage() {
 
   const fetchCourse = async () => {
     try {
-      const response = await fetch(`/api/courses/${courseId}`);
+      const response = await fetch(`/api/courses/${courseId}?locale=${locale}`);
       if (!response.ok) {
         throw new Error('Course not found');
       }

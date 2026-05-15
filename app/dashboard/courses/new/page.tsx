@@ -10,7 +10,8 @@ import { ArrowLeft, Save } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { RichContentEditor } from '@/components/shared/rich-content-editor';
 import { RichContentBlock } from '@/shared/types';
-import { useTranslations } from '@/contexts/locale-context';
+import { toastTranslationSync } from '@/lib/course-translations/toast-sync';
+import { useLocale, useTranslations } from '@/contexts/locale-context';
 import {
   SyllabusRow,
   buildDefaultSyllabus,
@@ -37,6 +38,7 @@ interface Category {
 
 export default function NewCoursePage() {
   const t = useTranslations();
+  const { locale } = useLocale();
 
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -60,11 +62,11 @@ export default function NewCoursePage() {
 
   useEffect(() => {
     fetchCategories();
-  }, []);
+  }, [locale]);
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('/api/categories');
+      const response = await fetch(`/api/categories?locale=${locale}`);
       const data = await response.json();
       setCategories(data);
     } catch (error) {
@@ -95,7 +97,11 @@ export default function NewCoursePage() {
         throw new Error(data.error || 'Failed to create course');
       }
 
-      toast.success(t('course.form.createSuccess'));
+      if (formData.is_published) {
+        toastTranslationSync(t, toast, data.translation_sync, 'course.form.createSuccess');
+      } else {
+        toast.success(t('course.form.createSuccess'));
+      }
       router.push('/dashboard/courses');
     } catch (error: any) {
       toast.error(error.message || t('course.form.createFailed'));
@@ -408,6 +414,9 @@ export default function NewCoursePage() {
                 <p className="text-xs text-blue-500">
                   {t('course.form.draftHint')}
                 </p>
+                {formData.is_published && (
+                  <p className="text-xs text-green-700">{t('course.form.bilingualHint')}</p>
+                )}
 
                 <div className="pt-4 border-t space-y-2">
                   <Button type="submit" className="w-full" disabled={loading}>

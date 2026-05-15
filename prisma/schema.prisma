@@ -61,20 +61,37 @@ model TeacherProfile {
 }
 
 model Category {
-  id          String   @id @default(uuid())
-  name        String
-  slug        String   @unique
-  icon        String?
-  description String?
-  parent_id   String?  // Self-referential relation
-  parent      Category? @relation("CategoryChildren", fields: [parent_id], references: [id], onDelete: Cascade)
-  children    Category[] @relation("CategoryChildren")
-  is_active   Boolean  @default(true)
-  created_at  DateTime @default(now())
+  id            String   @id @default(uuid())
+  name          String
+  source_locale String   @default("vi")
+  slug          String   @unique
+  icon          String?
+  description   String?
+  parent_id     String?  // Self-referential relation
+  parent        Category? @relation("CategoryChildren", fields: [parent_id], references: [id], onDelete: Cascade)
+  children      Category[] @relation("CategoryChildren")
+  is_active     Boolean  @default(true)
+  created_at    DateTime @default(now())
   
-  courses     Course[]
+  courses       Course[]
+  translations  CategoryTranslation[]
   
   @@map("categories")
+}
+
+model CategoryTranslation {
+  id          String   @id @default(uuid())
+  category_id String
+  category    Category @relation(fields: [category_id], references: [id], onDelete: Cascade)
+  locale      String   // "en" | "vi"
+  name        String
+  description String?
+  auto_generated Boolean @default(true)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  @@unique([category_id, locale])
+  @@map("category_translations")
 }
 
 model Course {
@@ -84,6 +101,7 @@ model Course {
   category_id       String
   category          Category @relation(fields: [category_id], references: [id], onDelete: Cascade)
   title             String
+  source_locale     String   @default("vi") // ngôn ngữ gốc giáo viên nhập
   language          String?
   cover_image_url   String?
   course_overview   String?
@@ -99,8 +117,28 @@ model Course {
   registrations     Registration[]
   study_groups      StudyGroup[]
   content_blocks    ContentBlock[] @relation("CourseContentBlocks")
+  translations      CourseTranslation[]
   
   @@map("courses")
+}
+
+model CourseTranslation {
+  id                String   @id @default(uuid())
+  course_id         String
+  course            Course   @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  locale            String   // "en" | "vi" — bản dịch (khác source_locale)
+  title             String
+  course_overview   String?
+  syllabus          String?
+  learning_outcomes String?
+  teaching_method   String?
+  expected_duration String?
+  auto_generated    Boolean  @default(true)
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  @@unique([course_id, locale])
+  @@map("course_translations")
 }
 
 model StudyGroup {
@@ -273,8 +311,23 @@ model ContentBlock {
   
   // Optional relation to Course (only when owner_type is "course")
   course       Course?  @relation("CourseContentBlocks", fields: [owner_id], references: [id], onDelete: Cascade)
+  translations ContentBlockTranslation[]
   
   @@index([owner_type, owner_id])
   @@map("content_blocks")
+}
+
+model ContentBlockTranslation {
+  id               String       @id @default(uuid())
+  content_block_id String
+  content_block    ContentBlock @relation(fields: [content_block_id], references: [id], onDelete: Cascade)
+  locale           String
+  content_text     String?
+  file_name        String?
+  created_at       DateTime     @default(now())
+  updated_at       DateTime     @updatedAt
+
+  @@unique([content_block_id, locale])
+  @@map("content_block_translations")
 }
 

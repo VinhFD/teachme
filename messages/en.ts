@@ -316,6 +316,11 @@ export const en = {
       regenerateSyllabus: 'Generate suggestions from course title',
       regenerateSyllabusEdit: 'Regenerate suggestions from course title',
       coverImageUrl: 'Cover image URL',
+      bilingualHint:
+        'When you publish, the system auto-generates an English version (or Vietnamese if you wrote in English) so learners can switch language on the course page.',
+      translatingOnPublish: 'Generating bilingual translation...',
+      bilingualReady: 'Published with translation ({locale}).',
+      translationFailed: 'Published, but translation failed: {error}',
     },
   },
   dashboard: {

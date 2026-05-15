@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
+import { syncCourseTranslations } from '@/lib/course-translations/sync';
 import { normalizeSessionCount } from '@/shared/syllabus';
 
 export async function GET() {
@@ -150,7 +151,12 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    return NextResponse.json(course);
+    let translationSync = null;
+    if (course.is_published) {
+      translationSync = await syncCourseTranslations(course.id);
+    }
+
+    return NextResponse.json({ ...course, translation_sync: translationSync });
   } catch (error: any) {
     console.error('Create course error:', error);
     return NextResponse.json(
