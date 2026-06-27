@@ -10,6 +10,7 @@ import { ArrowLeft, BookOpen, User, Clock, MapPin, Phone, Calendar, CheckCircle2
 import toast from 'react-hot-toast';
 import { RichContentViewer } from '@/components/shared/rich-content-viewer';
 import { TimeSlotPicker } from '@/components/shared/time-slot-picker';
+import { CourseCover } from '@/components/shared/course-cover';
 import { PublicHeader } from '@/components/shared/public-header';
 import { Footer } from '@/components/shared/footer';
 import {
@@ -358,16 +359,12 @@ export default function CourseDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Course Cover */}
-            {course.cover_image_url && (
-              <div className="h-64 bg-gray-200 rounded-lg overflow-hidden">
-                <img
-                  src={course.cover_image_url}
-                  alt={course.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            )}
+            <CourseCover
+              title={course.title}
+              coverImageUrl={course.cover_image_url}
+              categoryIcon={course.category.icon}
+              variant="hero"
+            />
 
             {/* Course Info */}
             <Card>
@@ -475,19 +472,25 @@ export default function CourseDetailPage() {
               </CardHeader>
               <CardContent>
                 <div className="flex items-start space-x-4">
-                  {course.teacher.avatar_url ? (
-                    <img
-                      src={course.teacher.avatar_url}
-                      alt={course.teacher.name}
-                      className="w-16 h-16 rounded-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center">
-                      <User className="w-8 h-8 text-blue-600" />
-                    </div>
-                  )}
+                  <Link href={`/teacher/${course.teacher.id}`} className="shrink-0">
+                    {course.teacher.avatar_url ? (
+                      <img
+                        src={course.teacher.avatar_url}
+                        alt={course.teacher.name}
+                        className="w-16 h-16 rounded-full object-cover hover:opacity-90 transition-opacity"
+                      />
+                    ) : (
+                      <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center hover:bg-blue-200 transition-colors">
+                        <User className="w-8 h-8 text-blue-600" />
+                      </div>
+                    )}
+                  </Link>
                   <div>
-                    <h4 className="font-semibold text-lg text-blue-900">{course.teacher.name || t('common.defaultTeacherName')}</h4>
+                    <Link href={`/teacher/${course.teacher.id}`}>
+                      <h4 className="font-semibold text-lg text-blue-900 hover:text-blue-700 transition-colors">
+                        {course.teacher.name || t('common.defaultTeacherName')}
+                      </h4>
+                    </Link>
                     {course.teacher.bio && (
                       <div className="text-blue-600 mt-1">
                         {(() => {

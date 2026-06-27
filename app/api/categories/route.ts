@@ -40,19 +40,19 @@ export async function GET(request: NextRequest) {
       .flatMap((p) => p.children.map((c) => c.id))
       .filter(Boolean);
 
-    let courseCounts: { category_id: string; _count: { id: number } }[] = [];
-    if (allChildCategoryIds.length > 0) {
-      courseCounts = await prisma.course.groupBy({
-        by: ['category_id'],
-        where: {
-          category_id: { in: allChildCategoryIds },
-          is_published: true,
-        },
-        _count: {
-          id: true,
-        },
-      });
-    }
+    const courseCounts =
+      allChildCategoryIds.length === 0
+        ? []
+        : await prisma.course.groupBy({
+            by: ['category_id'],
+            where: {
+              category_id: { in: allChildCategoryIds },
+              is_published: true,
+            },
+            _count: {
+              id: true,
+            },
+          });
 
     const countMap = new Map(
       courseCounts.map((item) => [item.category_id, item._count.id])

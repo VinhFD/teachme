@@ -28,6 +28,7 @@ type CourseWithRelations = {
   translations?: CourseTranslationRow[];
   category?: {
     name: string;
+    slug: string;
     description?: string | null;
     source_locale?: string | null;
     translations?: Array<{ locale: string; name: string; description: string | null }>;

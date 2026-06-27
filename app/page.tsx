@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams, usePathname, useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { BookOpen, User, Clock, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
+import { CourseCover } from '@/components/shared/course-cover';
 import { PublicHeader } from '@/components/shared/public-header';
 import { Footer } from '@/components/shared/footer';
 import { buildDefaultSyllabus, parseSyllabus } from '@/shared/syllabus';
@@ -50,7 +51,7 @@ interface Category {
   children?: ChildCategory[];
 }
 
-export default function Home() {
+function HomeContent() {
   const t = useTranslations();
   const { locale } = useLocale();
   const searchParams = useSearchParams();
@@ -217,16 +218,19 @@ export default function Home() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredCourses.map((course) => (
-              <Card key={course.id} className="hover:shadow-lg transition-shadow">
-                {course.cover_image_url && (
-                  <div className="h-48 bg-gray-200 rounded-t-lg overflow-hidden">
-                    <img
-                      src={course.cover_image_url}
-                      alt={course.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                )}
+              <Card key={course.id} className="relative hover:shadow-lg transition-shadow overflow-hidden cursor-pointer">
+                <Link
+                  href={`/course/${course.id}`}
+                  className="absolute inset-0 z-0"
+                  aria-label={course.title}
+                />
+                <div className="relative z-10 pointer-events-none">
+                <CourseCover
+                  title={course.title}
+                  coverImageUrl={course.cover_image_url}
+                  categoryIcon={course.category.icon}
+                  variant="card"
+                />
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded">
@@ -255,13 +259,26 @@ export default function Home() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-2 mb-4">
-                    {course.teacher.name && (
-                      <div className="flex items-center text-sm text-blue-600">
-                        <User className="w-4 h-4 mr-2" />
-                        {course.teacher.name}
-                      </div>
-                    )}
+                  <div className="space-y-2">
+                    <Link
+                      href={`/teacher/${course.teacher.id}`}
+                      className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 w-fit group pointer-events-auto"
+                    >
+                      {course.teacher.avatar_url ? (
+                        <img
+                          src={course.teacher.avatar_url}
+                          alt={course.teacher.name}
+                          className="w-8 h-8 rounded-full object-cover group-hover:opacity-90 transition-opacity"
+                        />
+                      ) : (
+                        <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
+                          <User className="w-4 h-4 text-blue-600" />
+                        </div>
+                      )}
+                      <span className="group-hover:underline">
+                        {course.teacher.name || t('common.defaultTeacherName')}
+                      </span>
+                    </Link>
                     {course.expected_duration && (
                       <div className="flex items-center text-sm text-blue-600">
                         <Clock className="w-4 h-4 mr-2" />
@@ -274,10 +291,8 @@ export default function Home() {
                       </div>
                     )}
                   </div>
-                  <Link href={`/course/${course.id}`}>
-                    <Button className="w-full">{t('course.home.viewDetails')}</Button>
-                  </Link>
                 </CardContent>
+                </div>
               </Card>
             ))}
           </div>
@@ -286,5 +301,19 @@ export default function Home() {
 
       <Footer />
     </main>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
+          <span className="text-slate-500">Loading…</span>
+        </div>
+      }
+    >
+      <HomeContent />
+    </Suspense>
   );
 }

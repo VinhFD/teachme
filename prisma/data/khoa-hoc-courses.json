@@ -1,0 +1,1202 @@
+[
+  {
+    "title": "Lập trình Roblox cơ bản",
+    "sessionCount": 24,
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Làm quen với Roblox Studio",
+        "noiDung": "Giới thiệu Roblox và nghề lập trình game. Cài đặt Roblox Studio. Làm quen giao diện: Explorer, Properties, Toolbox, Workspace. Học cách di chuyển camera, zoom, xoay góc nhìn. Tạo project đầu tiên và chạy thử game.",
+        "tuVung": "Roblox, Studio, Workspace, Explorer, Properties, Toolbox, Part, Camera, Move, Rotate, Scale, Play, Stop, Baseplate, Tool, Asset, Object, Save, Game, Creator"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Xây dựng thế giới đầu tiên",
+        "noiDung": "Học cách tạo block, thay đổi kích thước, màu sắc và vật liệu. Tạo nhà đơn giản bằng các Part. Giới thiệu Snap/Grid để xây dựng chính xác. Làm quen với Terrain và địa hình.",
+        "tuVung": "Material, Brick, Terrain, Resize, Duplicate, Position, Surface, Texture, Transparency, Model, Group, Align, Snap, Grid, Lighting, Decoration, Folder, Asset, Building, Environment"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Điều khiển nhân vật",
+        "noiDung": "Tìm hiểu Character và Humanoid. Điều chỉnh tốc độ chạy, độ cao nhảy. Tạo SpawnLocation và checkpoint. Giới thiệu camera góc nhìn thứ nhất/thứ ba.",
+        "tuVung": "Character, Humanoid, WalkSpeed, JumpPower, SpawnLocation, Avatar, Animation, Player, Respawn, Physics, Gravity, Velocity, CameraMode, Direction, NPC, Input, Control, Health, Rig, Movement"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Làm quen với Lua Script",
+        "noiDung": "Giới thiệu lập trình bằng Lua. Tạo script đầu tiên với print(). Khái niệm biến, dữ liệu số và chữ. Viết các câu lệnh đơn giản và đọc Output Window.",
+        "tuVung": "Lua, Variable, String, Number, Boolean, Print, Output, Script, LocalScript, ServerScript, Value, Nil, Operator, Expression, Code, Syntax, Error, Debug, Function, Comment"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Biến và tính toán",
+        "noiDung": "Sử dụng biến để lưu điểm số và trạng thái game. Học phép cộng, trừ, nhân, chia. Tạo hệ thống cộng điểm đơn giản khi người chơi hoàn thành nhiệm vụ.",
+        "tuVung": "Addition, Subtraction, Multiply, Divide, Condition, Compare, Equal, Greater, Less, Score, Integer, Float, Formula, Logic, Leaderboard, Counter, Math, Update, Data, Tracking"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Sự kiện và tương tác",
+        "noiDung": "Tìm hiểu event trong Roblox. Dùng Touched để tạo block gây sát thương hoặc cộng điểm. Tạo nút bấm và cửa mở khi chạm vào.",
+        "tuVung": "Event, Touched, ClickDetector, Trigger, Callback, Interaction, MouseClick, Connect, Signal, Activate, Fire, Delay, Wait, Execute, Instance, Parent, Child, Action, Listener, Function"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Tạo game Obby cơ bản",
+        "noiDung": "Thiết kế mini game parkour. Tạo lava gây chết, checkpoint lưu vị trí, moving platform và jump pad. Học cách thiết kế độ khó tăng dần.",
+        "tuVung": "Obby, Checkpoint, Lava, Respawn, Platform, Trap, Stage, Timer, JumpPad, Conveyor, Obstacle, Balance, Course, Difficulty, Progress, Finish, Restart, Win, Fail, Parkour"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Thiết kế map đẹp hơn",
+        "noiDung": "Học cách phối màu và chọn theme cho map. Thêm cây cối, ánh sáng, hiệu ứng trời mây. Giới thiệu Lighting Service và Particle cơ bản.",
+        "tuVung": "Lighting, Shadow, Skybox, Fog, Brightness, Ambient, Effect, Decoration, Theme, DayNight, Atmosphere, Reflection, Neon, Particle, Water, Grass, Detail, Visual, Style, Environment"
+      },
+      {
+        "buoi": 9,
+        "tieuDe": "Tạo hệ thống điểm số",
+        "noiDung": "Dùng Leaderstats để hiển thị điểm. Tạo coin để nhặt và cộng điểm. Hiển thị bảng xếp hạng cơ bản trong game.",
+        "tuVung": "Leaderstats, Scoreboard, Coins, Reward, Increment, Currency, Achievement, Progression, Rank, Tracking, Collectible, Bonus, SaveData, Display, Counter, ValueObject, Data, Update, Stat, GUI"
+      },
+      {
+        "buoi": 10,
+        "tieuDe": "Làm giao diện GUI",
+        "noiDung": "Tạo menu chính, nút Play và bảng điểm. Học ScreenGui, TextLabel và TextButton. Thiết kế HUD hiển thị máu và điểm số.",
+        "tuVung": "GUI, ScreenGui, Frame, TextLabel, TextButton, ImageLabel, HUD, Interface, Layout, Menu, Font, Position, Scale, Offset, Visible, Click, Inventory, Display, AnchorPoint, UI"
+      },
+      {
+        "buoi": 11,
+        "tieuDe": "Âm thanh trong game",
+        "noiDung": "Chèn nhạc nền và hiệu ứng âm thanh. Tạo âm thanh khi nhặt coin hoặc va chạm. Điều chỉnh volume và loop nhạc.",
+        "tuVung": "Sound, Music, Volume, Loop, Audio, Playback, BackgroundMusic, AssetID, PlaySound, Pause, StopSound, Speaker, Noise, Effect, ThemeSong, TriggerSound, AmbientSound, Voice, SoundEffect, SoundService"
+      },
+      {
+        "buoi": 12,
+        "tieuDe": "Tạo vật phẩm và inventory",
+        "noiDung": "Tạo item nhặt được như kiếm hoặc coin. Giới thiệu Tool và Backpack. Tạo power-up tăng tốc hoặc tăng điểm.",
+        "tuVung": "Item, Pickup, Collect, Inventory, Tool, Equip, Backpack, Consumable, PowerUp, Boost, Coin, Gem, Storage, Rarity, ItemDrop, Reward, Unlock, EquipTool, Asset, Spawner"
+      },
+      {
+        "buoi": 13,
+        "tieuDe": "NPC và AI cơ bản",
+        "noiDung": "Tạo NPC di chuyển tuần tra. Làm enemy đơn giản đuổi theo người chơi. Giới thiệu PathfindingService.",
+        "tuVung": "NPC, ArtificialIntelligence, Pathfinding, Patrol, Chase, Enemy, Bot, Target, Follow, Attack, Behavior, Detection, Radius, Path, Navigation, Waypoint, Wander, Reaction, Vision, Scripted"
+      },
+      {
+        "buoi": 14,
+        "tieuDe": "Cửa, chìa khoá và puzzle",
+        "noiDung": "Tạo cửa mở bằng chìa khoá hoặc nút bấm. Thiết kế puzzle đơn giản trong map. Học cách kiểm tra điều kiện trong script.",
+        "tuVung": "Door, Key, Unlock, Lock, Requirement, Access, TriggerZone, Security, Puzzle, Permission, Gate, Barrier, Passcode, Sensor, Switch, Mechanism, OpenClose, Animation, Condition, Hinge"
+      },
+      {
+        "buoi": 15,
+        "tieuDe": "Mini game sinh tồn",
+        "noiDung": "Tạo hệ thống máu, năng lượng và tài nguyên. Người chơi phải nhặt đồ để sống sót. Giới thiệu crafting đơn giản.",
+        "tuVung": "Survival, Hunger, Resource, Craft, Damage, Heal, HealthBar, Energy, Collect, Build, Shelter, InventorySystem, ResourceNode, Farming, Crafting, SurvivalMode, DayCycle, Night, Danger, Toolset"
+      },
+      {
+        "buoi": 16,
+        "tieuDe": "Multiplayer cơ bản",
+        "noiDung": "Giải thích khái niệm server và client. Tìm hiểu RemoteEvent để gửi dữ liệu giữa người chơi và server.",
+        "tuVung": "Server, Client, Replication, RemoteEvent, RemoteFunction, Multiplayer, Synchronize, Network, Latency, Host, Session, Matchmaking, SharedWorld, Connection, Broadcast, Communication, Online, DataTransfer, Instance, PlayerList"
+      },
+      {
+        "buoi": 17,
+        "tieuDe": "Tạo game đua xe",
+        "noiDung": "Tạo xe đơn giản và đường đua. Thiết kế checkpoint, vòng đua và hệ thống tính thời gian hoàn thành.",
+        "tuVung": "Vehicle, Car, Race, Lap, Speed, Nitro, Steering, DriverSeat, Track, FinishLine, Checkpoint, Racing, Acceleration, Brake, Drift, Competition, TimerSystem, Garage, Boost, Leaderboard"
+      },
+      {
+        "buoi": 18,
+        "tieuDe": "Hiệu ứng đặc biệt",
+        "noiDung": "Tạo explosion, particle và tween animation. Làm hiệu ứng khi thắng hoặc game over.",
+        "tuVung": "ParticleEmitter, Explosion, Sparkle, Trail, Fire, Smoke, AnimationTrack, Tween, EffectSystem, Motion, Glow, Blast, Transition, Flash, Dynamic, TweenService, Animate, Effect, VisualFX, ExplosionRadius"
+      },
+      {
+        "buoi": 19,
+        "tieuDe": "Lưu dữ liệu người chơi",
+        "noiDung": "Dùng DataStore để lưu coin và level. Học cách save/load dữ liệu khi người chơi vào lại game.",
+        "tuVung": "DataStore, Save, Load, Persistence, Cloud, PlayerData, SessionData, Backup, StorageService, KeyValue, Serialization, Database, Autosave, API, JSON, Retry, Security, ErrorHandling, Cache, Request"
+      },
+      {
+        "buoi": 20,
+        "tieuDe": "Tối ưu game Roblox",
+        "noiDung": "Giảm lag bằng cách giảm object dư thừa. Tối ưu script và ánh sáng. Hiểu FPS và performance cơ bản.",
+        "tuVung": "Optimization, Performance, Lag, FPS, Memory, Render, Streaming, Efficient, Cleanup, Debris, Compression, Limit, ScriptOptimization, ResourceManagement, Benchmark, Testing, NetworkUsage, InstanceCount, LowPoly, FrameRate"
+      },
+      {
+        "buoi": 21,
+        "tieuDe": "Thiết kế gameplay hấp dẫn",
+        "noiDung": "Học cách giữ người chơi hứng thú bằng phần thưởng, nhiệm vụ và level progression.",
+        "tuVung": "Gameplay, Challenge, RewardLoop, Motivation, Mission, Objective, DifficultyCurve, Engagement, Tutorial, ProgressionSystem, Unlockable, Replayability, LevelDesign, UserExperience, Balance, Incentive, Competition, Goal, FunFactor, Achievement"
+      },
+      {
+        "buoi": 22,
+        "tieuDe": "Kiểm thử và sửa lỗi",
+        "noiDung": "Học cách đọc lỗi trong Output Window. Tìm bug, sửa script và kiểm tra gameplay.",
+        "tuVung": "Bug, Debugging, ErrorMessage, Testing, QA, Fix, Issue, Console, Breakpoint, Crash, Reproduce, Patch, Stability, Validation, ScriptError, Diagnose, Monitor, Troubleshoot, Update, OutputWindow"
+      },
+      {
+        "buoi": 23,
+        "tieuDe": "Đăng game Roblox",
+        "noiDung": "Publish game lên Roblox. Thiết kế icon, thumbnail và mô tả game hấp dẫn. Giới thiệu Game Pass và kiếm Robux cơ bản.",
+        "tuVung": "Publish, Thumbnail, Description, Visibility, PublicGame, PrivateGame, Community, Rating, Monetization, GamePass, DeveloperProduct, Icon, Promotion, Creator, Upload, Share, Access, Audience, Platform, UpdateLog"
+      },
+      {
+        "buoi": 24,
+        "tieuDe": "Dự án cuối khoá",
+        "noiDung": "Học sinh tự xây dựng mini game hoàn chỉnh theo nhóm hoặc cá nhân. Thuyết trình sản phẩm và chơi thử game của nhau.",
+        "tuVung": "Project, Presentation, Portfolio, Demo, Feedback, Prototype, Collaboration, Creativity, Innovation, FinalBuild, PublishVersion, Teamwork, Planning, Documentation, TestingPhase, Revision, Showcase, Evaluation, Completion, Certificate"
+      }
+    ]
+  },
+  {
+    "title": "Lập trình kéo thả Scratch",
+    "sessionCount": 24,
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Làm quen với Scratch",
+        "noiDung": "Giới thiệu Scratch, giao diện, sprite, sân khấu, chạy chương trình đầu tiên",
+        "tuVung": "Scratch, Sprite, Stage, Block, Motion, Event, Costume, Sound, Script, Backdrop, Code, Drag, Drop, GreenFlag, Workspace, Project, Animation, Character, Program, Save"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Di chuyển nhân vật",
+        "noiDung": "Sử dụng block chuyển động, điều khiển sprite bằng bàn phím",
+        "tuVung": "Move, Turn, Glide, Direction, Keyboard, ArrowKey, Position, Coordinate, Rotate, Point, Step, MotionBlock, Control, Speed, XPosition, YPosition, Bounce, Edge, Animation, Player"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Âm thanh và lời nói",
+        "noiDung": "Thêm âm thanh, hiệu ứng nói chuyện cho nhân vật",
+        "tuVung": "Sound, Voice, Audio, Speak, Bubble, Volume, Record, Effect, Music, Narration, Dialogue, PlaySound, StopSound, BackgroundMusic, CharacterVoice, SoundEffect, Noise, Instrument, Tune, Speech"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Trang phục và hoạt ảnh",
+        "noiDung": "Đổi costume, tạo hoạt ảnh đơn giản",
+        "tuVung": "Costume, Animation, Frame, SwitchCostume, Paint, Draw, Edit, Character, Sequence, Appearance, Design, MotionEffect, Cartoon, Graphic, Brush, Duplicate, Layer, Vector, Bitmap, Transition"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Sự kiện trong Scratch",
+        "noiDung": "Khi nhấn cờ xanh, nhấn phím, click chuột",
+        "tuVung": "Event, GreenFlag, Broadcast, Message, Trigger, Click, KeyPress, Start, Stop, Interaction, Wait, Forever, Repeat, Action, Sequence, Run, Execute, Listener, Control, Signal"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Vòng lặp",
+        "noiDung": "Dùng repeat và forever để tạo chuyển động lặp",
+        "tuVung": "Loop, Repeat, Forever, Iteration, Counter, Cycle, Continuous, Motion, Automation, Process, Infinite, Timing, Delay, Execute, ProgramFlow, ActionLoop, RepeatUntil, Efficiency, Sequence, Logic"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Điều kiện If/Else",
+        "noiDung": "Tạo quyết định cho nhân vật",
+        "tuVung": "If, Else, Condition, Compare, Decision, Boolean, True, False, Operator, Logic, Equal, Greater, Less, Detect, Branch, ProgramFlow, Rule, Check, Choice, Evaluate"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Biến trong Scratch",
+        "noiDung": "Tạo điểm số và bộ đếm",
+        "tuVung": "Variable, Score, Counter, Data, Value, Increase, Decrease, Set, Change, Number, Display, Leaderboard, Tracking, Storage, Input, Output, Points, GameData, Update, Statistics"
+      },
+      {
+        "buoi": 9,
+        "tieuDe": "Trò chơi bắt vật thể",
+        "noiDung": "Tạo mini game bắt táo/rơi vật phẩm",
+        "tuVung": "CatchGame, FallingObject, Basket, Collision, ScoreSystem, Spawn, Random, Collect, Speed, Challenge, ObjectClone, Timer, PlayerControl, Arcade, Reward, Miss, GameOver, Item, Target, Reaction"
+      },
+      {
+        "buoi": 10,
+        "tieuDe": "Cảm biến và va chạm",
+        "noiDung": "Nhận biết chạm vật thể hoặc màu sắc",
+        "tuVung": "Sensor, Collision, Touching, Detect, MousePointer, EdgeDetection, ColorDetect, Contact, Hitbox, TriggerZone, Interaction, EventCheck, Proximity, CollisionBox, Signal, Scan, Feedback, Overlap, Input, Response"
+      },
+      {
+        "buoi": 11,
+        "tieuDe": "Tạo game mê cung",
+        "noiDung": "Thiết kế maze và điều khiển nhân vật vượt mê cung",
+        "tuVung": "Maze, Path, Wall, Escape, Puzzle, Navigation, Obstacle, Direction, Exit, Trap, Challenge, Map, Collision, Goal, Route, Movement, Level, MazeGame, Barrier, Adventure"
+      },
+      {
+        "buoi": 12,
+        "tieuDe": "Tạo nhân vật đối thủ",
+        "noiDung": "NPC đơn giản và di chuyển tự động",
+        "tuVung": "NPC, Enemy, AI, Opponent, Patrol, Chase, RandomMove, Obstacle, Bot, Reaction, CharacterAI, Follow, Attack, Detect, Difficulty, ComputerControl, Strategy, MovementPattern, Rival, Behavior"
+      },
+      {
+        "buoi": 13,
+        "tieuDe": "Broadcast và nhiều nhân vật",
+        "noiDung": "Giao tiếp giữa các sprite",
+        "tuVung": "Broadcast, Message, Receiver, Sender, Synchronize, EventSystem, Trigger, MultipleSprites, Communication, Coordination, Response, SharedAction, Signal, Workflow, Interaction, Teamwork, ChainAction, Notification, Link, EventDriven"
+      },
+      {
+        "buoi": 14,
+        "tieuDe": "Tạo quiz tương tác",
+        "noiDung": "Làm game hỏi đáp kiến thức",
+        "tuVung": "Quiz, Question, Answer, Correct, Incorrect, Choice, Knowledge, Interactive, Challenge, LearningGame, MultipleChoice, Input, Scoreboard, Education, Prompt, UserAnswer, Feedback, Result, Trivia, Competition"
+      },
+      {
+        "buoi": 15,
+        "tieuDe": "Vẽ bằng Scratch",
+        "noiDung": "Dùng pen extension để vẽ hình",
+        "tuVung": "Pen, Draw, Line, Shape, Color, Thickness, Pattern, Extension, Canvas, Sketch, Geometry, Circle, Square, Triangle, Coordinate, Graphic, Art, Design, Visual, Creative"
+      },
+      {
+        "buoi": 16,
+        "tieuDe": "Tạo hoạt hình kể chuyện",
+        "noiDung": "Xây dựng animation và cốt truyện",
+        "tuVung": "Storytelling, Scene, Dialogue, Animation, Character, Timeline, Transition, Plot, Narrator, Sequence, Emotion, Expression, Background, Acting, Cartoon, Storyboard, Frame, Script, Movie, Performance"
+      },
+      {
+        "buoi": 17,
+        "tieuDe": "Clone trong Scratch",
+        "noiDung": "Tạo nhiều đối tượng bằng clone",
+        "tuVung": "Clone, Duplicate, Instance, Spawn, Copy, Object, Reuse, MultipleObjects, Dynamic, Generate, CreateClone, DeleteClone, Parallel, Efficient, System, Simulation, Crowd, Repetition, Automation, Programming"
+      },
+      {
+        "buoi": 18,
+        "tieuDe": "Tạo game bắn súng đơn giản",
+        "noiDung": "Đạn, điểm số, đối thủ",
+        "tuVung": "Shooter, Bullet, Target, Fire, Enemy, Score, Ammo, Collision, Hit, GameOver, Weapon, ArcadeGame, Aim, PlayerControl, SpawnEnemy, Timer, Attack, Defense, Survival, Challenge"
+      },
+      {
+        "buoi": 19,
+        "tieuDe": "Tạo game platformer",
+        "noiDung": "Game kiểu Mario đơn giản",
+        "tuVung": "Platformer, Jump, Gravity, Platform, Coin, Enemy, SideScroll, LevelDesign, Movement, Physics, Obstacle, CharacterControl, AdventureGame, Terrain, DoubleJump, Checkpoint, WinCondition, Trap, Gameplay, SideView"
+      },
+      {
+        "buoi": 20,
+        "tieuDe": "Thêm âm nhạc và hiệu ứng",
+        "noiDung": "Hoàn thiện trải nghiệm game",
+        "tuVung": "BackgroundMusic, Soundtrack, Effect, VisualEffect, Particle, Animation, Transition, UI, Experience, AudioDesign, GameFeel, Interaction, DynamicSound, Enhance, Feedback, Presentation, Theme, Style, Atmosphere, Polish"
+      },
+      {
+        "buoi": 21,
+        "tieuDe": "Thiết kế game hoàn chỉnh",
+        "noiDung": "Lên ý tưởng và xây dựng gameplay",
+        "tuVung": "Concept, Gameplay, Prototype, Objective, Mechanic, Level, Challenge, Creativity, Planning, UserExperience, Balance, Reward, Storyline, DesignThinking, Fun, Innovation, Structure, Testing, Revision, Project"
+      },
+      {
+        "buoi": 22,
+        "tieuDe": "Kiểm thử và sửa lỗi",
+        "noiDung": "Tìm bug và tối ưu chương trình",
+        "tuVung": "Bug, Debugging, Error, Fix, Testing, Console, LogicError, Crash, Diagnose, Stability, Performance, Monitor, Output, Issue, Validation, Correction, ScriptCheck, Troubleshoot, Patch, Improvement"
+      },
+      {
+        "buoi": 23,
+        "tieuDe": "Chia sẻ dự án Scratch",
+        "noiDung": "Đăng và giới thiệu project lên Scratch Community",
+        "tuVung": "Publish, Community, Share, Feedback, Comment, Remix, Creator, Audience, Presentation, Thumbnail, Description, Collaboration, Online, Upload, PublicProject, Creative, Inspiration, Review, Showcase, Portfolio"
+      },
+      {
+        "buoi": 24,
+        "tieuDe": "Dự án cuối khoá",
+        "noiDung": "Học sinh tự làm game hoặc hoạt hình hoàn chỉnh",
+        "tuVung": "FinalProject, Portfolio, Demo, Presentation, Teamwork, Creativity, Showcase, Prototype, Revision, Completion, Certificate, Collaboration, Innovation, Build, Publish, Evaluate, Achievement, Learning, Design, Coding"
+      }
+    ]
+  },
+  {
+    "title": "Làm một Website bằng Cursor AI",
+    "sessionCount": 24,
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Website cuối khoá là gì?",
+        "noiDung": "Giới thiệu sản phẩm sẽ làm trong 24 buổi: một website hoàn chỉnh. Học sinh xem mẫu website cá nhân, website lớp học, website shop nhỏ. Chọn chủ đề website của mình.",
+        "tuVung": "Website, Project, Portfolio, Homepage, Page, Section, Design, User, Browser, Internet, URL, Layout, Content, Image, Button, Menu, Product, Profile, Showcase, Goal"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Làm quen với Cursor",
+        "noiDung": "Cài Cursor, mở giao diện, tạo folder dự án. Hiểu Cursor khác gì trình soạn thảo code thông thường. Làm quen khung chat AI, file explorer và terminal.",
+        "tuVung": "Cursor, Editor, AI, Chat, Folder, File, Terminal, Project, Workspace, Code, Prompt, Command, Interface, Sidebar, Explorer, Setup, Install, Open, Save, Preview"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Tạo website đầu tiên",
+        "noiDung": "Dùng Cursor tạo website HTML/CSS đơn giản. Chạy website trên trình duyệt. Hiểu file index.html, style.css và cách chúng kết nối với nhau.",
+        "tuVung": "HTML, CSS, Index, Style, Browser, Preview, Link, Tag, Element, Heading, Paragraph, Image, Button, Background, Color, Font, FilePath, Save, Refresh, Structure"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Viết prompt cho Cursor",
+        "noiDung": "Học cách yêu cầu Cursor tạo website đúng ý: mô tả vai trò, mục tiêu, phong cách, màu sắc, bố cục. Thực hành prompt tạo homepage.",
+        "tuVung": "Prompt, Instruction, Context, Requirement, Style, Layout, Objective, Detail, Generate, Modify, Rewrite, Explain, Fix, Improve, Component, Section, Theme, Reference, Output, Iteration"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Xây dựng trang chủ",
+        "noiDung": "Dùng Cursor tạo homepage gồm hero section, tiêu đề, mô tả ngắn, ảnh minh hoạ và nút kêu gọi hành động. Học cách chỉnh chữ và hình ảnh.",
+        "tuVung": "Homepage, HeroSection, Title, Subtitle, Description, CallToAction, Button, Banner, Image, Header, Section, Visual, Text, Alignment, Spacing, Typography, Background, Content, Intro, Design"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Menu và cấu trúc website",
+        "noiDung": "Tạo thanh menu, logo, các mục điều hướng. Hiểu cấu trúc website một trang: Home, About, Services/Projects, Gallery, Contact.",
+        "tuVung": "Navigation, Menu, Logo, Header, Footer, Link, Anchor, Section, Scroll, Navbar, Home, About, Services, Gallery, Contact, Structure, UserFlow, Sitemap, Route, Page"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Thiết kế giao diện đẹp hơn",
+        "noiDung": "Dùng Cursor chỉnh màu, font, spacing, border, shadow. Học nguyên tắc giao diện sạch, dễ đọc, không quá nhiều màu.",
+        "tuVung": "UI, Design, ColorPalette, Font, Spacing, Border, Shadow, Card, RoundedCorner, Contrast, Alignment, WhiteSpace, VisualHierarchy, CleanDesign, Theme, Style, Modern, Readability, Balance, Aesthetic"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Responsive trên điện thoại",
+        "noiDung": "Dùng Cursor làm website hiển thị đẹp trên mobile, tablet và desktop. Kiểm tra giao diện bằng chế độ responsive của trình duyệt.",
+        "tuVung": "Responsive, Mobile, Tablet, Desktop, ScreenSize, Breakpoint, Viewport, MediaQuery, Flexible, Grid, Flexbox, Scaling, MobileFriendly, Layout, Device, Adaptive, Resize, Test, Preview, Optimization"
+      },
+      {
+        "buoi": 9,
+        "tieuDe": "Trang giới thiệu bản thân/sản phẩm",
+        "noiDung": "Tạo phần About: câu chuyện cá nhân, kỹ năng, sở thích hoặc mô tả sản phẩm/dịch vụ. Dùng AI viết nội dung ngắn gọn, hấp dẫn.",
+        "tuVung": "About, Biography, Profile, Story, Skill, Interest, Product, Service, Description, Feature, Benefit, Value, Audience, Brand, Introduction, Identity, ContentWriting, Summary, Personality, Message"
+      },
+      {
+        "buoi": 10,
+        "tieuDe": "Card giới thiệu nội dung",
+        "noiDung": "Tạo các card cho kỹ năng, dự án, sản phẩm hoặc dịch vụ. Học cách bố cục 3 cột/2 cột và dùng icon đơn giản.",
+        "tuVung": "Card, Grid, Column, Row, Icon, Feature, Project, Service, ProductCard, Title, Description, Image, Badge, List, Layout, Component, Reusable, Section, Showcase, Highlight"
+      },
+      {
+        "buoi": 11,
+        "tieuDe": "Thêm ảnh và thư viện ảnh",
+        "noiDung": "Chèn ảnh thật hoặc ảnh AI vào website. Tạo gallery đơn giản. Tối ưu kích thước ảnh để website không bị nặng.",
+        "tuVung": "Image, Gallery, Photo, Asset, Upload, FileName, Folder, AltText, Thumbnail, Resolution, Size, Optimize, Compress, Visual, Banner, BackgroundImage, Illustration, Media, Display, Quality"
+      },
+      {
+        "buoi": 12,
+        "tieuDe": "Form liên hệ",
+        "noiDung": "Tạo form gồm tên, email, số điện thoại và nội dung nhắn. Học input, button, validation cơ bản và giao diện form đẹp.",
+        "tuVung": "Form, Input, Textbox, Email, Phone, Message, Submit, Placeholder, Validation, Required, Label, Field, Contact, Button, Feedback, Error, Success, UserData, Interaction, Interface"
+      },
+      {
+        "buoi": 13,
+        "tieuDe": "Hiệu ứng tương tác",
+        "noiDung": "Thêm hover effect, animation nhẹ, scroll smooth, nút đổi màu khi rê chuột. Học cách yêu cầu Cursor thêm hiệu ứng không làm rối giao diện.",
+        "tuVung": "Hover, Animation, Transition, SmoothScroll, Interaction, Effect, Motion, Fade, Slide, Transform, Opacity, Timing, Dynamic, UserExperience, Click, Active, VisualEffect, Enhance, Movement, Feedback"
+      },
+      {
+        "buoi": 14,
+        "tieuDe": "Tạo nội dung bằng AI",
+        "noiDung": "Dùng Cursor/ChatGPT viết lại tiêu đề, mô tả, slogan, giới thiệu bản thân/sản phẩm. Học cách yêu cầu AI viết ngắn, đúng đối tượng.",
+        "tuVung": "Content, Copywriting, Slogan, Headline, Description, Rewrite, Tone, Audience, Message, Branding, ValueProposition, Summary, CallToAction, ContentBlock, Draft, Edit, Refine, Friendly, Professional, Clear"
+      },
+      {
+        "buoi": 15,
+        "tieuDe": "Sửa lỗi bằng Cursor",
+        "noiDung": "Cố tình tạo một số lỗi nhỏ rồi dùng Cursor giải thích và sửa. Học đọc lỗi, kiểm tra file bị sai và thử lại sau khi sửa.",
+        "tuVung": "Debug, Error, Bug, Fix, Explain, Console, Issue, Warning, Syntax, Missing, Broken, Inspect, Problem, Solution, Test, Retry, Correction, Diagnose, Troubleshoot, Validate"
+      },
+      {
+        "buoi": 16,
+        "tieuDe": "Tổ chức file dự án",
+        "noiDung": "Sắp xếp folder images, css, js. Đặt tên file rõ ràng. Dọn code thừa và thêm comment đơn giản để dễ hiểu.",
+        "tuVung": "FolderStructure, Assets, Images, CSSFile, JavaScriptFile, Naming, CleanCode, Comment, Organize, Refactor, Delete, Duplicate, Path, Directory, Maintain, ProjectFile, Structure, Version, Backup, Manage"
+      },
+      {
+        "buoi": 17,
+        "tieuDe": "Thêm JavaScript nhỏ",
+        "noiDung": "Dùng Cursor thêm chức năng mở/đóng menu mobile, nút back-to-top hoặc popup thông báo. Hiểu vai trò JavaScript ở mức cơ bản.",
+        "tuVung": "JavaScript, Function, Event, Click, Toggle, Popup, BackToTop, MobileMenu, Script, Variable, Listener, Interaction, Dynamic, Open, Close, State, Action, Logic, Execute, Feature"
+      },
+      {
+        "buoi": 18,
+        "tieuDe": "Kiểm tra trải nghiệm người dùng",
+        "noiDung": "Kiểm tra website như người dùng thật: dễ đọc không, nút có hoạt động không, mobile có lỗi không. Lập checklist sửa lỗi.",
+        "tuVung": "UserExperience, UX, Checklist, Review, Test, Navigation, Readability, Accessibility, Button, Link, MobileTest, Feedback, Usability, Flow, Clarity, ErrorCheck, Improve, Visitor, Behavior, Quality"
+      },
+      {
+        "buoi": 19,
+        "tieuDe": "Hoàn thiện giao diện",
+        "noiDung": "Chỉnh lại màu sắc, khoảng cách, hình ảnh, font chữ. Đảm bảo website thống nhất phong cách từ đầu đến cuối.",
+        "tuVung": "Polish, FinalDesign, Consistency, Theme, Color, Font, Spacing, Alignment, Balance, VisualStyle, Detail, Refinement, Improve, Layout, Graphic, Section, Modern, Clean, Professional, Finish"
+      },
+      {
+        "buoi": 20,
+        "tieuDe": "Chuẩn bị đưa website lên mạng",
+        "noiDung": "Giới thiệu GitHub, Vercel/Netlify ở mức đơn giản. Kiểm tra file trước khi publish. Hiểu khái niệm website local và website online.",
+        "tuVung": "GitHub, Deploy, Publish, Hosting, Vercel, Netlify, Repository, Upload, Online, Local, Production, Build, URL, LiveWebsite, Configuration, Internet, Version, Commit, Launch, Public"
+      },
+      {
+        "buoi": 21,
+        "tieuDe": "Publish website",
+        "noiDung": "Đưa website lên mạng bằng Vercel hoặc Netlify. Lấy link website và kiểm tra trên điện thoại. Sửa lỗi sau khi publish nếu có.",
+        "tuVung": "Deployment, Live, WebsiteLink, Domain, HostingPlatform, Upload, BuildError, PublicURL, PreviewURL, Production, OnlineTest, MobileCheck, Share, Publish, Launch, Update, Redeploy, Access, Browser, Release"
+      },
+      {
+        "buoi": 22,
+        "tieuDe": "Nâng cấp website",
+        "noiDung": "Thêm một tính năng nhỏ theo lựa chọn: dark mode, FAQ, testimonials, bảng giá, hoặc blog section. Dùng Cursor triển khai theo prompt.",
+        "tuVung": "Upgrade, Feature, DarkMode, FAQ, Testimonial, Pricing, Blog, Section, Enhancement, Customization, Option, Requirement, Implementation, Prompt, Component, Add, Modify, Improve, Version, Interactive"
+      },
+      {
+        "buoi": 23,
+        "tieuDe": "Hoàn thiện dự án cuối khoá",
+        "noiDung": "Rà soát toàn bộ website, sửa lỗi cuối, tối ưu nội dung và chuẩn bị phần thuyết trình. Mỗi học sinh có website hoàn chỉnh.",
+        "tuVung": "FinalProject, Review, Revision, QualityControl, Optimization, ContentCheck, BugFix, Presentation, Demo, Showcase, Portfolio, Complete, Publish, Feedback, Improvement, FinalVersion, Product, WebsiteReview, Confidence, Delivery"
+      },
+      {
+        "buoi": 24,
+        "tieuDe": "Demo & thuyết trình website",
+        "noiDung": "Học sinh trình bày website, giới thiệu ý tưởng, các phần đã làm và cách đã dùng Cursor. Cả lớp góp ý và bình chọn sản phẩm nổi bật.",
+        "tuVung": "Demo, Presentation, Showcase, PublicSpeaking, Portfolio, Feedback, Confidence, Audience, ProjectDisplay, Explanation, Process, Result, Achievement, Reflection, WebsiteTour, Evaluation, Communication, Success, Certificate, Creator"
+      }
+    ]
+  },
+  {
+    "title": "Guitar cơ bản",
+    "sessionCount": 24,
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Làm quen với guitar",
+        "noiDung": "Giới thiệu các loại guitar, cấu tạo đàn, cách cầm đàn và tư thế ngồi đúng. Học tên các dây đàn.",
+        "tuVung": "Guitar, Acoustic, Classical, String, Neck, Body, Fret, Pick, Fingerstyle, Chord, Tuning, Headstock, Bridge, Soundhole, Fingerboard, Strap, Posture, Rhythm, Melody, Instrument"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Tuning và bấm nốt đầu tiên",
+        "noiDung": "Học chỉnh dây bằng app tuner. Làm quen tay trái và tay phải. Bấm các nốt cơ bản trên dây 1 và dây 2.",
+        "tuVung": "Tuning, Tuner, Note, Finger, Press, Pick, OpenString, Sound, Practice, HandPosition, Accuracy, Tone, Scale, FingerTip, Position, Tune, Exercise, Technique, Music, Timing"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Đọc tab guitar",
+        "noiDung": "Giới thiệu guitar tab và cách đọc số trên dây đàn. Chơi giai điệu đơn giản bằng tab.",
+        "tuVung": "Tab, StringNumber, FretNumber, Melody, Reading, PracticeSong, FingerExercise, Sequence, Rhythm, Timing, Play, MusicSheet, Notation, Sound, Tune, GuitarTab, Position, Beginner, Coordination, Pattern"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Hợp âm đầu tiên",
+        "noiDung": "Học các hợp âm cơ bản: Em, Am, C. Luyện chuyển hợp âm chậm và đúng tay.",
+        "tuVung": "Chord, Em, Am, CChord, FingerPlacement, Transition, Practice, Rhythm, SoundQuality, Fingering, Progression, Position, MusicTheory, Strumming, ChordChart, FingerStrength, Tempo, Coordination, Harmony, Repetition"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Quạt chả cơ bản",
+        "noiDung": "Học tiết tấu quạt xuống và quạt lên. Chơi vòng hợp âm đơn giản với nhịp đều.",
+        "tuVung": "Strumming, Downstroke, Upstroke, Rhythm, Beat, Tempo, Pattern, Timing, Groove, Practice, ChordProgression, Motion, Coordination, Dynamics, Metronome, MusicFlow, Acoustic, Pulse, Sound, Performance"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Chơi bài hát đầu tiên",
+        "noiDung": "Áp dụng hợp âm và quạt chả để chơi bài hát đơn giản.",
+        "tuVung": "Song, Verse, Chorus, Intro, PracticeSong, ChordProgression, RhythmPattern, Lyrics, Melody, Performance, Repetition, AcousticMusic, MusicFlow, Coordination, Timing, Confidence, Playing, BeginnerSong, Tempo, Practice"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Hợp âm G, D, E",
+        "noiDung": "Học thêm các hợp âm phổ biến và luyện chuyển hợp âm nhanh hơn.",
+        "tuVung": "GChord, DChord, EChord, Transition, Fingering, PracticeRoutine, Accuracy, ChordShape, FingerStretch, Harmony, Sound, Rhythm, Pattern, Tempo, Progression, Exercise, Technique, Position, Coordination, PracticeSession"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Nhịp và metronome",
+        "noiDung": "Học đếm nhịp 2/4, 4/4 và luyện chơi theo metronome.",
+        "tuVung": "Beat, Metronome, Tempo, Timing, Rhythm, Count, Measure, Pulse, MusicTheory, Coordination, Practice, Groove, Speed, Accuracy, TimingControl, Pattern, Dynamics, Consistency, Sound, Flow"
+      },
+      {
+        "buoi": 9,
+        "tieuDe": "Fingerstyle cơ bản",
+        "noiDung": "Làm quen chơi guitar bằng ngón tay thay vì pick.",
+        "tuVung": "Fingerstyle, Thumb, IndexFinger, MiddleFinger, RingFinger, Plucking, Arpeggio, FingerPattern, Coordination, Melody, BassNote, Acoustic, Technique, Practice, Sound, Pattern, FingerExercise, Picking, Rhythm, Tone"
+      },
+      {
+        "buoi": 10,
+        "tieuDe": "Chơi melody đơn giản",
+        "noiDung": "Chơi các đoạn melody và nhạc thiếu nhi bằng guitar.",
+        "tuVung": "Melody, Tune, Scale, PracticeSong, Sequence, FingerMovement, Timing, Coordination, SoundQuality, Rhythm, BeginnerMusic, Accuracy, MusicalPhrase, Tempo, Fingerstyle, PracticeRoutine, Acoustic, Note, Playing, Song"
+      },
+      {
+        "buoi": 11,
+        "tieuDe": "Hợp âm nâng cao hơn",
+        "noiDung": "Học F và Dm — các hợp âm khó hơn cho người mới.",
+        "tuVung": "FChord, DmChord, Barre, FingerStrength, Stretch, Fingering, Practice, Transition, ChordShape, Harmony, Technique, Exercise, Progression, Sound, Position, Coordination, Accuracy, Repetition, Tempo, Improvement"
+      },
+      {
+        "buoi": 12,
+        "tieuDe": "Chơi bài hát hoàn chỉnh",
+        "noiDung": "Ghép intro, verse, chorus để chơi trọn bài hát.",
+        "tuVung": "Intro, Verse, Chorus, Structure, Performance, PracticeSong, Transition, RhythmPattern, Lyrics, Timing, Confidence, AcousticMusic, Flow, Repetition, Coordination, Tempo, Musicality, Expression, PracticeRoutine, SongStructure"
+      },
+      {
+        "buoi": 13,
+        "tieuDe": "Kỹ thuật palm mute",
+        "noiDung": "Học kỹ thuật chặn dây tạo âm thanh hiện đại hơn.",
+        "tuVung": "PalmMute, Technique, Rhythm, Percussion, Groove, Dynamics, Acoustic, SoundEffect, Timing, Practice, Control, Performance, Muting, Pattern, Coordination, Tone, Expression, Beat, Strumming, MusicStyle"
+      },
+      {
+        "buoi": 14,
+        "tieuDe": "Đệm hát cơ bản",
+        "noiDung": "Học cách vừa đàn vừa hát đơn giản.",
+        "tuVung": "Singing, Accompaniment, Vocal, Lyrics, Rhythm, Tempo, Coordination, Performance, Confidence, Harmony, PracticeSong, Expression, Timing, Chorus, Verse, MusicFlow, Acoustic, Stage, Melody, Musicality"
+      },
+      {
+        "buoi": 15,
+        "tieuDe": "Các vòng hợp âm phổ biến",
+        "noiDung": "Học vòng hợp âm pop phổ biến trong nhiều bài hát Việt Nam.",
+        "tuVung": "ChordProgression, PopMusic, Harmony, Rhythm, Repetition, MusicalPattern, Verse, Chorus, Songwriting, Acoustic, Timing, Groove, Practice, Transition, Melody, Structure, Performance, PopularSong, MusicFlow, Arrangement"
+      },
+      {
+        "buoi": 16,
+        "tieuDe": "Intro và outro",
+        "noiDung": "Học cách mở đầu và kết thúc bài hát tự nhiên hơn.",
+        "tuVung": "Intro, Outro, Ending, Opening, Transition, Performance, MusicalPhrase, Dynamics, Expression, Timing, Arrangement, Flow, Acoustic, Sound, ChordProgression, Melody, Confidence, Structure, Practice, Musicality"
+      },
+      {
+        "buoi": 17,
+        "tieuDe": "Đổi capo và tone",
+        "noiDung": "Hiểu capo là gì và cách đổi tone phù hợp giọng hát.",
+        "tuVung": "Capo, Key, Tone, Pitch, Transpose, SingingRange, ChordShape, Acoustic, MusicTheory, Harmony, Practice, Adjustment, Scale, Position, Vocal, Melody, Performance, SongKey, Technique, Rhythm"
+      },
+      {
+        "buoi": 18,
+        "tieuDe": "Fingerstyle nâng cao",
+        "noiDung": "Chơi bass và melody cùng lúc ở mức cơ bản.",
+        "tuVung": "BassNote, MelodyLine, Fingerstyle, ThumbControl, Coordination, Pattern, Arpeggio, Technique, Harmony, PracticeRoutine, Musicality, Acoustic, FingerExercise, Timing, Expression, Tone, Dynamics, Picking, Sound, Performance"
+      },
+      {
+        "buoi": 19,
+        "tieuDe": "Chơi theo backing track",
+        "noiDung": "Luyện đàn cùng nhạc nền và giữ đúng nhịp.",
+        "tuVung": "BackingTrack, Timing, Groove, Tempo, Rhythm, Performance, PracticeSession, Coordination, Musicality, Beat, Synchronization, Acoustic, Sound, Confidence, PracticeRoutine, Flow, Dynamics, SongPractice, MusicTrack, Expression"
+      },
+      {
+        "buoi": 20,
+        "tieuDe": "Biểu cảm khi chơi đàn",
+        "noiDung": "Học chơi mạnh nhẹ, cảm xúc và phong cách trình diễn.",
+        "tuVung": "Dynamics, Expression, Emotion, Performance, Musicality, Tone, Accent, Feeling, StagePresence, Confidence, AcousticMusic, SoundControl, Interpretation, Practice, Style, Flow, Audience, Creativity, Rhythm, Harmony"
+      },
+      {
+        "buoi": 21,
+        "tieuDe": "Tự học guitar bằng Internet",
+        "noiDung": "Học cách dùng YouTube, tab và app để tự luyện tập hiệu quả.",
+        "tuVung": "Tutorial, YouTube, GuitarTab, OnlineLearning, PracticeRoutine, ChordChart, Metronome, LearningApp, SelfStudy, Technique, PracticePlan, MusicCommunity, SongTutorial, BeginnerLesson, Skill, Improvement, Exercise, Learning, Acoustic, Resource"
+      },
+      {
+        "buoi": 22,
+        "tieuDe": "Chuẩn bị bài biểu diễn",
+        "noiDung": "Chọn bài biểu diễn cuối khoá và luyện tập theo nhóm/cá nhân.",
+        "tuVung": "Performance, Rehearsal, PracticeSong, Stage, Confidence, Preparation, Musicality, Coordination, Audience, Acoustic, Timing, Expression, SongChoice, PracticeRoutine, Flow, GroupPerformance, Solo, Showcase, Presentation, Music"
+      },
+      {
+        "buoi": 23,
+        "tieuDe": "Tổng duyệt",
+        "noiDung": "Chơi thử hoàn chỉnh, sửa lỗi và tối ưu biểu diễn.",
+        "tuVung": "Review, Revision, Timing, Accuracy, Practice, Confidence, Performance, Musicality, Coordination, Improvement, Expression, StagePresence, Rehearsal, Acoustic, Technique, SoundQuality, Preparation, Flow, SongStructure, Showcase"
+      },
+      {
+        "buoi": 24,
+        "tieuDe": "Biểu diễn cuối khoá",
+        "noiDung": "Học sinh biểu diễn bài hát hoàn chỉnh trước lớp/gia đình.",
+        "tuVung": "Concert, Showcase, Performance, Audience, Presentation, Confidence, Achievement, AcousticMusic, Stage, Musicality, Expression, Harmony, Rhythm, Melody, Guitarist, Graduation, Applause, Creativity, Celebration, Certificate"
+      }
+    ]
+  },
+  {
+    "title": "Vẽ cơ bản",
+    "sessionCount": 24,
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Làm quen với mỹ thuật",
+        "noiDung": "Giới thiệu dụng cụ vẽ, cách cầm bút, tư thế ngồi và các loại giấy cơ bản.",
+        "tuVung": "Drawing, Pencil, Eraser, Paper, Sketchbook, Line, Shape, Art, Artist, Color, Brush, Marker, Crayon, Canvas, Tool, Creativity, Outline, Practice, Design, Sketch"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Nét và hình khối cơ bản",
+        "noiDung": "Luyện vẽ đường thẳng, cong và hình khối: tròn, vuông, tam giác, hộp.",
+        "tuVung": "Line, Curve, Circle, Square, Triangle, Rectangle, Cube, Sphere, Cylinder, Shape, Geometry, Outline, Structure, Proportion, Practice, Sketch, DrawingExercise, BasicForm, Angle, Perspective"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Tô đậm nhạt",
+        "noiDung": "Học cách tạo bóng và chuyển sắc bằng bút chì.",
+        "tuVung": "Shading, Shadow, Highlight, Gradient, Contrast, Tone, Texture, PencilPressure, Blending, Darkness, Light, Reflection, Value, Depth, Layer, Soft, Hard, Sketching, DrawingTechnique, Realistic"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Vẽ đồ vật đơn giản",
+        "noiDung": "Vẽ cốc nước, quả táo, sách và đồ dùng học tập bằng hình khối cơ bản.",
+        "tuVung": "Object, StillLife, Apple, Cup, Book, Observation, Shape, Proportion, Composition, Drawing, Contour, Perspective, Surface, Texture, Detail, Form, Practice, Realistic, Arrangement, Artwork"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Bố cục tranh cơ bản",
+        "noiDung": "Học cách sắp xếp vật thể trong tranh cho cân đối và đẹp mắt.",
+        "tuVung": "Composition, Balance, Layout, Center, Space, Foreground, Background, Arrangement, Focus, Perspective, Framing, Harmony, Design, Artwork, Visual, Structure, Placement, Creativity, Symmetry, Contrast"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Màu sắc cơ bản",
+        "noiDung": "Giới thiệu màu nóng, lạnh, màu bổ sung và cách phối màu đơn giản.",
+        "tuVung": "ColorTheory, WarmColor, CoolColor, PrimaryColor, SecondaryColor, Palette, Mixing, Contrast, Harmony, Shade, Tint, Saturation, Hue, Painting, Creativity, Watercolor, Acrylic, Brightness, Tone, Artwork"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Vẽ cây và hoa",
+        "noiDung": "Quan sát và vẽ cây, lá, hoa bằng nét cơ bản và màu sắc đơn giản.",
+        "tuVung": "Tree, Flower, Leaf, Nature, Petal, Stem, Texture, OrganicShape, Observation, Outline, ColorBlend, Garden, Landscape, Botanical, Drawing, NaturalForm, Branch, Pattern, Detail, Artwork"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Vẽ động vật đơn giản",
+        "noiDung": "Vẽ mèo, cá, chim bằng hình khối cơ bản.",
+        "tuVung": "Animal, Cat, Fish, Bird, Fur, Feather, Tail, Eye, Shape, Cartoon, Observation, Character, Nature, Drawing, Texture, Pose, Sketch, Outline, Proportion, Creativity"
+      },
+      {
+        "buoi": 9,
+        "tieuDe": "Vẽ nhân vật hoạt hình",
+        "noiDung": "Tạo nhân vật cartoon đơn giản với đầu, mắt và biểu cảm.",
+        "tuVung": "Cartoon, Character, Expression, Face, Eye, Mouth, Hair, Emotion, Pose, Creativity, Animation, CuteStyle, Design, Personality, Sketch, Outline, Drawing, Gesture, Comic, Illustration"
+      },
+      {
+        "buoi": 10,
+        "tieuDe": "Vẽ khuôn mặt cơ bản",
+        "noiDung": "Học tỉ lệ khuôn mặt và cách vẽ mắt, mũi, miệng đơn giản.",
+        "tuVung": "Portrait, Face, Eye, Nose, Mouth, Ear, Hair, Proportion, Symmetry, Expression, Sketch, Detail, Realistic, Outline, Feature, Observation, HeadShape, DrawingTechnique, Practice, Artwork"
+      },
+      {
+        "buoi": 11,
+        "tieuDe": "Vẽ người đơn giản",
+        "noiDung": "Vẽ dáng người cơ bản bằng stick figure và hình khối.",
+        "tuVung": "HumanFigure, Pose, Gesture, Anatomy, Proportion, Body, Arm, Leg, Movement, Structure, Sketch, Balance, Action, CharacterDesign, Outline, Observation, Drawing, Practice, FigureDrawing, Creativity"
+      },
+      {
+        "buoi": 12,
+        "tieuDe": "Vẽ phong cảnh",
+        "noiDung": "Vẽ núi, mặt trời, sông và cây trong một bức tranh phong cảnh.",
+        "tuVung": "Landscape, Mountain, River, Sky, Sun, Horizon, Nature, Foreground, Background, Perspective, Tree, Cloud, Composition, Scenery, Painting, Outdoor, Environment, Artwork, Drawing, View"
+      },
+      {
+        "buoi": 13,
+        "tieuDe": "Phối cảnh cơ bản",
+        "noiDung": "Giới thiệu phối cảnh 1 điểm tụ và cách tạo chiều sâu.",
+        "tuVung": "Perspective, VanishingPoint, HorizonLine, Depth, Distance, Angle, Dimension, Space, Structure, Architecture, DrawingTechnique, Alignment, Building, Sketch, Realistic, Composition, Visual, Artwork, Geometry, Layout"
+      },
+      {
+        "buoi": 14,
+        "tieuDe": "Vẽ ngôi nhà",
+        "noiDung": "Áp dụng phối cảnh để vẽ nhà và đường phố đơn giản.",
+        "tuVung": "House, Building, Window, Door, Roof, Street, Architecture, Perspective, Structure, Design, Sketch, Landscape, Composition, Urban, Drawing, Geometry, Environment, Detail, Artwork, Creative"
+      },
+      {
+        "buoi": 15,
+        "tieuDe": "Màu nước cơ bản",
+        "noiDung": "Giới thiệu màu nước và cách pha màu đơn giản.",
+        "tuVung": "Watercolor, Brush, Paint, Palette, Water, Mixing, Gradient, Wash, Texture, Layer, ColorBlend, Artistic, Creativity, Tone, Highlight, Painting, Stroke, Pigment, Artwork, Surface"
+      },
+      {
+        "buoi": 16,
+        "tieuDe": "Tô màu nhân vật",
+        "noiDung": "Tô màu cho nhân vật hoạt hình và học phối màu đẹp mắt.",
+        "tuVung": "Coloring, Character, Palette, Contrast, Harmony, Cartoon, Creativity, Tone, Saturation, Highlight, Shadow, ColorBlend, Design, Brush, Marker, Illustration, Expression, VisualStyle, Artwork, Painting"
+      },
+      {
+        "buoi": 17,
+        "tieuDe": "Vẽ truyện tranh ngắn",
+        "noiDung": "Tạo truyện tranh 2–4 khung với nhân vật và hội thoại.",
+        "tuVung": "Comic, Panel, Dialogue, Storytelling, Character, Expression, Scene, BubbleText, Action, Narrative, Creativity, Sketch, Sequence, Cartoon, Illustration, Layout, Humor, Emotion, Drawing, Story"
+      },
+      {
+        "buoi": 18,
+        "tieuDe": "Vẽ theo ảnh tham khảo",
+        "noiDung": "Quan sát ảnh thật và chuyển thành tranh vẽ.",
+        "tuVung": "Reference, Observation, Realistic, Proportion, Detail, Texture, Sketching, Composition, Lighting, Shadow, Outline, Accuracy, Practice, DrawingTechnique, Artwork, Visual, Form, Shape, Creativity, Portrait"
+      },
+      {
+        "buoi": 19,
+        "tieuDe": "Vẽ sáng tạo tự do",
+        "noiDung": "Học sinh tự lên ý tưởng và tạo tranh theo chủ đề yêu thích.",
+        "tuVung": "Creativity, Imagination, Concept, Fantasy, Artwork, Design, Original, Storytelling, Character, Landscape, Sketch, Painting, ColorTheory, VisualStyle, Innovation, Expression, Inspiration, Drawing, ArtProject, CreativeThinking"
+      },
+      {
+        "buoi": 20,
+        "tieuDe": "Hoàn thiện tranh",
+        "noiDung": "Học cách chỉnh sửa và thêm chi tiết cho tranh hoàn chỉnh hơn.",
+        "tuVung": "Refinement, Detail, Finishing, Highlight, Shadow, Correction, Balance, Composition, Texture, Polish, Artwork, Improvement, Creativity, Adjustment, FinalTouch, Enhancement, Design, Painting, Visual, Artistic"
+      },
+      {
+        "buoi": 21,
+        "tieuDe": "Chuẩn bị dự án cuối khoá",
+        "noiDung": "Lên ý tưởng cho bộ tranh hoặc tranh lớn cuối khoá.",
+        "tuVung": "Project, Planning, Concept, Artwork, Creativity, Theme, Composition, DesignThinking, Portfolio, Sketchbook, Brainstorm, VisualStorytelling, Preparation, Innovation, Structure, DrawingPlan, Artistic, Inspiration, Presentation, Idea"
+      },
+      {
+        "buoi": 22,
+        "tieuDe": "Thực hiện dự án",
+        "noiDung": "Thực hành vẽ tranh cuối khoá với sự hướng dẫn của giáo viên.",
+        "tuVung": "Practice, Painting, Sketching, Composition, ColorTheory, Artwork, Creativity, Technique, Observation, Expression, Refinement, Detail, Visual, Artistic, Improvement, ProjectWork, Focus, Inspiration, Drawing, Design"
+      },
+      {
+        "buoi": 23,
+        "tieuDe": "Hoàn thiện & trưng bày",
+        "noiDung": "Chỉnh sửa tranh cuối khoá và chuẩn bị trưng bày.",
+        "tuVung": "Exhibition, Portfolio, Showcase, Presentation, Artwork, FinalProject, Refinement, Creativity, Display, Visual, Artistic, Confidence, Design, Improvement, Detail, Composition, Celebration, Gallery, Completion, Reflection"
+      },
+      {
+        "buoi": 24,
+        "tieuDe": "Triển lãm cuối khoá",
+        "noiDung": "Trưng bày tranh và giới thiệu ý tưởng sáng tạo của học sinh.",
+        "tuVung": "Exhibition, Gallery, Showcase, Presentation, Artist, Artwork, Creativity, Audience, Portfolio, Reflection, Achievement, Celebration, Design, Confidence, Inspiration, Storytelling, Graduation, Artistic, Expression, Certificate"
+      }
+    ]
+  },
+  {
+    "title": "Thiết kế đồ hoạ cơ bản",
+    "sessionCount": 24,
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Thiết kế đồ hoạ là gì?",
+        "noiDung": "Giới thiệu graphic design và các sản phẩm thiết kế thường gặp: poster, logo, banner, social post, thumbnail.",
+        "tuVung": "GraphicDesign, Poster, Logo, Banner, Thumbnail, Layout, Typography, Branding, Visual, Creativity, Design, Composition, Artwork, Color, Font, Interface, Media, Aesthetic, Illustration, Template"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Làm quen với Canva",
+        "noiDung": "Tạo tài khoản Canva, làm quen giao diện và cách dùng template.",
+        "tuVung": "Canva, Template, Workspace, Element, Upload, DragDrop, Page, Layer, TextBox, DesignTool, Interface, Save, Export, Layout, Background, Graphic, Asset, Editor, Creativity, Project"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Màu sắc trong thiết kế",
+        "noiDung": "Học màu nóng/lạnh, phối màu và tạo cảm xúc bằng màu sắc.",
+        "tuVung": "ColorTheory, WarmColor, CoolColor, Palette, Contrast, Harmony, Saturation, Hue, Tint, Shade, Gradient, Brightness, VisualStyle, Creativity, Tone, Branding, Design, Highlight, Artwork, Composition"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Font chữ và typography",
+        "noiDung": "Học cách chọn font đẹp và dễ đọc. Phân biệt serif/sans-serif.",
+        "tuVung": "Typography, Font, Serif, SansSerif, Alignment, Readability, Heading, Paragraph, Spacing, TextStyle, VisualHierarchy, Layout, Design, Bold, Italic, Modern, Classic, Branding, Composition, LetterSpacing"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Bố cục cơ bản",
+        "noiDung": "Học cách sắp xếp hình ảnh và chữ cân đối trong thiết kế.",
+        "tuVung": "Composition, Layout, Balance, Alignment, Symmetry, Grid, Space, Focus, Hierarchy, Placement, Structure, DesignThinking, Creativity, Visual, Framing, Contrast, Arrangement, Harmony, Artwork, Style"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Thiết kế poster cơ bản",
+        "noiDung": "Tạo poster đơn giản cho lớp học, sự kiện hoặc game.",
+        "tuVung": "Poster, Banner, Promotion, Event, Layout, Typography, Visual, Artwork, Design, ColorPalette, GraphicElement, Composition, Creativity, Decoration, Title, Branding, Presentation, Highlight, Template, Audience"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Thiết kế social media post",
+        "noiDung": "Tạo bài đăng Facebook/Instagram/TikTok bằng Canva.",
+        "tuVung": "SocialMedia, Post, Engagement, Audience, Branding, Caption, Hashtag, Promotion, Creativity, Thumbnail, Layout, DesignStyle, Graphic, ContentCreation, Banner, Marketing, VisualIdentity, Template, Communication, Campaign"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Chỉnh sửa ảnh cơ bản",
+        "noiDung": "Cắt ảnh, xoá nền, chỉnh sáng tối và thêm filter.",
+        "tuVung": "Editing, Crop, BackgroundRemoval, Filter, Brightness, Contrast, Saturation, Blur, Sharpen, Adjustment, Layer, PhotoEditor, Enhance, Retouch, Image, Resolution, VisualEffect, Graphic, ColorCorrection, Transform"
+      },
+      {
+        "buoi": 9,
+        "tieuDe": "Thiết kế thumbnail YouTube",
+        "noiDung": "Làm thumbnail nổi bật và dễ thu hút người xem.",
+        "tuVung": "Thumbnail, YouTube, Clickbait, Visual, Highlight, Contrast, Audience, Branding, Typography, Composition, Promotion, GraphicElement, ContentCreator, Banner, Layout, Engagement, Creativity, DesignStyle, Attention, Media"
+      },
+      {
+        "buoi": 10,
+        "tieuDe": "Thiết kế logo cơ bản",
+        "noiDung": "Hiểu logo là gì và tạo logo đơn giản bằng Canva.",
+        "tuVung": "Logo, Branding, Identity, Symbol, Minimal, Typography, Icon, Shape, Creativity, Design, Business, VisualIdentity, Mark, Emblem, Graphic, Simplicity, Modern, ColorPalette, Concept, Illustration"
+      },
+      {
+        "buoi": 11,
+        "tieuDe": "Banner và quảng cáo",
+        "noiDung": "Thiết kế banner cho website hoặc quảng cáo mạng xã hội.",
+        "tuVung": "Banner, Advertisement, Promotion, Branding, Layout, Marketing, CTA, Audience, Campaign, Graphic, Visual, DesignStyle, Typography, Creativity, Product, Offer, Highlight, Composition, DigitalMedia, SocialMedia"
+      },
+      {
+        "buoi": 12,
+        "tieuDe": "Sticker và icon",
+        "noiDung": "Tạo sticker vui nhộn và icon đơn giản.",
+        "tuVung": "Sticker, Icon, Emoji, Illustration, Cartoon, Shape, Creativity, Decoration, GraphicElement, VisualStyle, Outline, CuteStyle, Branding, Design, Symbol, ColorPalette, Artwork, Interface, Expression, Asset"
+      },
+      {
+        "buoi": 13,
+        "tieuDe": "Thiết kế menu & flyer",
+        "noiDung": "Làm menu quán ăn hoặc flyer quảng cáo đơn giản.",
+        "tuVung": "Flyer, Menu, Layout, Typography, Promotion, ProductList, Branding, GraphicDesign, Visual, Composition, Pricing, Decoration, Audience, Creativity, Marketing, Template, Presentation, Restaurant, DesignStyle, Artwork"
+      },
+      {
+        "buoi": 14,
+        "tieuDe": "Thiết kế CV cá nhân",
+        "noiDung": "Tạo CV đẹp mắt bằng Canva và học cách trình bày thông tin.",
+        "tuVung": "Resume, CV, Portfolio, Experience, Skill, Profile, Layout, Typography, Branding, PersonalIdentity, Presentation, DesignThinking, Structure, ContactInfo, Creativity, Professional, Template, Career, Showcase, Visual"
+      },
+      {
+        "buoi": 15,
+        "tieuDe": "Thiết kế slide thuyết trình",
+        "noiDung": "Tạo slide đẹp và chuyên nghiệp cho học tập/thuyết trình.",
+        "tuVung": "Presentation, Slide, Theme, Transition, Infographic, Structure, VisualAid, Animation, Communication, Audience, Storytelling, Layout, Design, Creativity, Showcase, Template, Pitch, Branding, SlideDeck, Composition"
+      },
+      {
+        "buoi": 16,
+        "tieuDe": "AI trong thiết kế",
+        "noiDung": "Dùng Canva AI để tạo hình ảnh, layout và content tự động.",
+        "tuVung": "ArtificialIntelligence, CanvaAI, Prompt, Automation, Generate, Template, Creativity, Workflow, SmartDesign, Layout, ContentCreation, Branding, Suggestion, DesignTool, Productivity, Visual, Graphic, Innovation, PromptEngineering, Enhancement"
+      },
+      {
+        "buoi": 17,
+        "tieuDe": "Thiết kế bộ nhận diện",
+        "noiDung": "Tạo màu sắc, logo và style đồng nhất cho một thương hiệu nhỏ.",
+        "tuVung": "BrandIdentity, Branding, Logo, Palette, Typography, VisualStyle, Consistency, DesignSystem, Business, Marketing, GraphicDesign, Layout, Creativity, Presentation, BrandGuide, Symbol, Identity, Promotion, Aesthetic, Modern"
+      },
+      {
+        "buoi": 18,
+        "tieuDe": "Thiết kế theo chủ đề",
+        "noiDung": "Thực hành thiết kế theo các chủ đề: game, trường học, đồ ăn, âm nhạc…",
+        "tuVung": "Theme, Creativity, Concept, DesignStyle, Branding, Graphic, Composition, Illustration, Promotion, Layout, Artwork, Typography, Audience, VisualIdentity, Storytelling, Decoration, Project, Style, Presentation, Media"
+      },
+      {
+        "buoi": 19,
+        "tieuDe": "Portfolio thiết kế cá nhân",
+        "noiDung": "Gom các sản phẩm đẹp nhất thành portfolio đơn giản.",
+        "tuVung": "Portfolio, Showcase, Artwork, Presentation, Creativity, Gallery, Branding, Layout, DesignThinking, Collection, PersonalBrand, Visual, Composition, ProjectDisplay, Resume, GraphicDesign, Aesthetic, ShowcasePage, Identity, Professional"
+      },
+      {
+        "buoi": 20,
+        "tieuDe": "Chỉnh sửa & tối ưu thiết kế",
+        "noiDung": "Học cách sửa lỗi bố cục, font và màu để thiết kế chuyên nghiệp hơn.",
+        "tuVung": "Refinement, Balance, Alignment, Contrast, Typography, Composition, Improvement, Enhancement, Layout, Spacing, ColorCorrection, Branding, VisualHierarchy, Professional, DesignReview, Optimization, Artwork, Creativity, Polish, Consistency"
+      },
+      {
+        "buoi": 21,
+        "tieuDe": "Lên ý tưởng dự án cuối khoá",
+        "noiDung": "Chọn dự án cuối khoá: poster, bộ social post, logo hoặc portfolio.",
+        "tuVung": "Project, Idea, Planning, Creativity, Prototype, Workflow, DesignThinking, Concept, Innovation, Build, Collaboration, Solution, Brainstorm, Presentation, Structure, Theme, VisualStyle, Branding, Showcase, MediaCreation"
+      },
+      {
+        "buoi": 22,
+        "tieuDe": "Thực hiện dự án",
+        "noiDung": "Học sinh thực hành thiết kế sản phẩm cuối khoá với giáo viên hỗ trợ.",
+        "tuVung": "Production, Editing, Design, Creativity, Layout, Typography, Branding, Workflow, Illustration, Composition, Refinement, Artwork, Graphic, Enhancement, ProjectWork, Focus, Improvement, Presentation, Visual, Media"
+      },
+      {
+        "buoi": 23,
+        "tieuDe": "Hoàn thiện & chuẩn bị trưng bày",
+        "noiDung": "Chỉnh sửa cuối cùng và chuẩn bị trình bày portfolio.",
+        "tuVung": "Revision, Optimization, Feedback, Refinement, Enhancement, Editing, Validation, UserExperience, QualityControl, Presentation, Showcase, Portfolio, FinalProject, GraphicDesign, Creativity, Branding, Artwork, Confidence, Display, Completion"
+      },
+      {
+        "buoi": 24,
+        "tieuDe": "Triển lãm cuối khoá",
+        "noiDung": "Học sinh trình bày portfolio và sản phẩm thiết kế của mình.",
+        "tuVung": "Exhibition, Gallery, Showcase, Presentation, Artist, Artwork, Creativity, Audience, Portfolio, Reflection, Achievement, Celebration, Design, Confidence, Inspiration, Storytelling, Graduation, Artistic, Expression, Certificate"
+      }
+    ]
+  },
+  {
+    "title": "Thiết kế Video cơ bản",
+    "sessionCount": 24,
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Video là gì?",
+        "noiDung": "Giới thiệu các loại video: TikTok, YouTube Shorts, vlog, cinematic, quảng cáo. Xem ví dụ video đẹp và phân tích.",
+        "tuVung": "Video, Editing, Clip, Timeline, Scene, Storytelling, Camera, Audio, Subtitle, Transition, Effect, Content, Creator, Media, Footage, Production, Visual, Sound, Animation, Platform"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Làm quen với CapCut",
+        "noiDung": "Cài đặt và làm quen giao diện CapCut trên điện thoại/máy tính.",
+        "tuVung": "CapCut, Interface, Timeline, Track, Import, Export, Preview, Project, Workspace, Clip, Media, EditingTool, Save, Layer, Asset, Toolbar, Template, VideoProject, Upload, Render"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Cắt ghép video cơ bản",
+        "noiDung": "Học cắt clip, ghép clip và chỉnh thời lượng video.",
+        "tuVung": "Trim, Split, Cut, Merge, Timeline, Duration, ClipEditing, Sequence, Transition, Timing, Playback, Footage, Preview, MediaTrack, Scene, Editing, Arrange, Delete, Insert, Synchronize"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Thêm nhạc và âm thanh",
+        "noiDung": "Chèn nhạc nền, hiệu ứng âm thanh và chỉnh âm lượng.",
+        "tuVung": "Music, Soundtrack, Audio, Volume, SoundEffect, Beat, Voice, Recording, Narration, AudioTrack, FadeIn, FadeOut, Timing, BackgroundMusic, Podcast, Noise, AudioEditing, SoundQuality, Rhythm, Media"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Subtitle và chữ chạy",
+        "noiDung": "Tạo subtitle tự động và thêm text vào video.",
+        "tuVung": "Subtitle, Caption, Typography, TextAnimation, AutoCaption, Font, Alignment, Highlight, Title, Overlay, VisualEffect, Timing, Layout, TextBox, Storytelling, Motion, Communication, Design, Media, Content"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Hiệu ứng chuyển cảnh",
+        "noiDung": "Học transition và các hiệu ứng video cơ bản.",
+        "tuVung": "Transition, Fade, Slide, Zoom, MotionBlur, Animation, Effect, Dynamic, VisualEffect, Timing, SceneTransition, Enhancement, ClipFlow, Cinematic, EditingStyle, Smooth, Creativity, Motion, VideoFlow, Design"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Tốc độ và slow motion",
+        "noiDung": "Chỉnh tốc độ video và tạo slow motion/cinematic đơn giản.",
+        "tuVung": "Speed, SlowMotion, FastForward, Timing, FrameRate, Cinematic, Motion, ClipEditing, Dynamic, Playback, Enhancement, Smoothness, Transition, VideoStyle, Action, Effect, Visual, Editing, Rhythm, Flow"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Chỉnh màu video",
+        "noiDung": "Học brightness, contrast, saturation và filter cơ bản.",
+        "tuVung": "ColorCorrection, Brightness, Contrast, Saturation, Hue, Filter, Tone, Cinematic, Adjustment, Exposure, Highlight, Shadow, VisualStyle, Enhancement, Mood, Editing, Aesthetic, ColorPalette, Creativity, Media"
+      },
+      {
+        "buoi": 9,
+        "tieuDe": "Quay video đẹp bằng điện thoại",
+        "noiDung": "Học góc quay, ánh sáng và bố cục khi quay video.",
+        "tuVung": "CameraAngle, Lighting, Composition, Focus, Exposure, Stabilization, Shot, Framing, Background, PortraitMode, LandscapeMode, Visual, CinematicShot, Creativity, Recording, Media, CameraMovement, Perspective, Scene, Quality"
+      },
+      {
+        "buoi": 10,
+        "tieuDe": "Storytelling trong video",
+        "noiDung": "Học cách kể chuyện bằng video và bố cục intro–body–ending.",
+        "tuVung": "Storytelling, Narrative, Intro, Ending, Scene, Emotion, Flow, Sequence, Script, Storyboard, Communication, Audience, Message, Creativity, Presentation, Engagement, VisualNarrative, Structure, Plot, Media"
+      },
+      {
+        "buoi": 11,
+        "tieuDe": "Video TikTok cơ bản",
+        "noiDung": "Tạo video TikTok đơn giản theo trend và nhạc nền.",
+        "tuVung": "TikTok, Viral, Trend, ShortVideo, Engagement, Hashtag, Audience, Soundtrack, ClipEditing, ContentCreator, SocialMedia, Timing, Caption, Promotion, Challenge, VideoFlow, Branding, Creativity, Editing, Entertainment"
+      },
+      {
+        "buoi": 12,
+        "tieuDe": "Video YouTube Shorts",
+        "noiDung": "Làm video Shorts và tối ưu thumbnail/title đơn giản.",
+        "tuVung": "YouTubeShorts, Thumbnail, Title, Audience, Branding, Promotion, Clip, VerticalVideo, Editing, SocialMedia, Engagement, Storytelling, Timing, Caption, ContentCreation, Creator, Media, VideoStyle, Showcase, Platform"
+      },
+      {
+        "buoi": 13,
+        "tieuDe": "Video cinematic",
+        "noiDung": "Tạo video cinematic bằng nhạc và chuyển cảnh mềm mại.",
+        "tuVung": "Cinematic, Mood, Aesthetic, MotionBlur, Transition, SlowMotion, Storytelling, CameraMovement, Lighting, Scene, MusicSync, VisualEffect, Creativity, FilmStyle, Enhancement, VideoFlow, Dynamic, Artistic, Tone, Editing"
+      },
+      {
+        "buoi": 14,
+        "tieuDe": "Green screen cơ bản",
+        "noiDung": "Dùng green screen để thay nền và tạo hiệu ứng thú vị.",
+        "tuVung": "GreenScreen, ChromaKey, BackgroundRemoval, Overlay, Layer, Effect, Transparency, Editing, VisualEffect, Creativity, Scene, Composite, Mask, VideoEditing, Dynamic, Animation, Production, Background, Media, Transform"
+      },
+      {
+        "buoi": 15,
+        "tieuDe": "Voice over & podcast mini",
+        "noiDung": "Ghi âm giọng nói và tạo video kể chuyện đơn giản.",
+        "tuVung": "VoiceOver, Narration, Podcast, Recording, AudioTrack, Pronunciation, Tone, Pitch, SoundQuality, Storytelling, Communication, Expression, Dialogue, Speech, Timing, AudioEditing, Creativity, Vocal, Media, Presentation"
+      },
+      {
+        "buoi": 16,
+        "tieuDe": "Video quảng cáo đơn giản",
+        "noiDung": "Tạo video giới thiệu sản phẩm hoặc lớp học.",
+        "tuVung": "Advertisement, Promotion, Branding, ProductVideo, Marketing, Audience, CTA, Showcase, Highlight, SocialMedia, Campaign, Storytelling, ContentCreation, Layout, Communication, VisualIdentity, Engagement, Media, Creativity, Presentation"
+      },
+      {
+        "buoi": 17,
+        "tieuDe": "Template và AI trong CapCut",
+        "noiDung": "Dùng template và AI subtitle/AI voice trong CapCut.",
+        "tuVung": "Template, ArtificialIntelligence, AutoCaption, VoiceAI, Automation, Workflow, Generate, EditingTool, SmartFeature, Subtitle, Enhancement, Productivity, ContentCreation, VideoProject, Innovation, Motion, Dynamic, Creativity, Editing, Media"
+      },
+      {
+        "buoi": 18,
+        "tieuDe": "Dựng vlog mini",
+        "noiDung": "Quay và dựng vlog ngắn về trường học, gia đình hoặc sở thích.",
+        "tuVung": "Vlog, DailyLife, Recording, Montage, Storytelling, Lifestyle, Footage, ClipEditing, BackgroundMusic, Subtitle, Creativity, SocialMedia, Sequence, VisualNarrative, Presentation, Audience, Communication, Memory, Showcase, Content"
+      },
+      {
+        "buoi": 19,
+        "tieuDe": "Dựng MV mini",
+        "noiDung": "Làm video âm nhạc đơn giản theo beat nhạc.",
+        "tuVung": "MusicVideo, BeatSync, Rhythm, Transition, Motion, ClipFlow, Cinematic, Soundtrack, Performance, Timing, VisualEffect, Artistic, EditingStyle, Song, Creativity, Enhancement, Dance, VideoProduction, Media, Entertainment"
+      },
+      {
+        "buoi": 20,
+        "tieuDe": "Tạo intro & outro",
+        "noiDung": "Làm intro logo và outro kết thúc cho video.",
+        "tuVung": "Intro, Outro, LogoAnimation, Branding, Transition, MotionGraphic, Presentation, Identity, Design, Animation, Creativity, VideoStyle, Effect, TitleSequence, Showcase, VisualIdentity, Editing, Dynamic, Media, Production"
+      },
+      {
+        "buoi": 21,
+        "tieuDe": "Lên ý tưởng dự án cuối khoá",
+        "noiDung": "Học sinh chọn dự án: vlog, TikTok, quảng cáo hoặc cinematic.",
+        "tuVung": "Project, Idea, Planning, Creativity, Prototype, Workflow, DesignThinking, Concept, Innovation, Build, Collaboration, Solution, Brainstorm, Presentation, Theme, Storytelling, MediaCreation, Showcase, Structure, Audience"
+      },
+      {
+        "buoi": 22,
+        "tieuDe": "Thực hiện dự án",
+        "noiDung": "Quay và dựng video cuối khoá với sự hỗ trợ của giáo viên.",
+        "tuVung": "Production, Filming, Editing, Creativity, Workflow, Storytelling, Composition, Refinement, VideoProject, Enhancement, Motion, Soundtrack, Collaboration, ProjectWork, Focus, Improvement, Presentation, Media, Design, Showcase"
+      },
+      {
+        "buoi": 23,
+        "tieuDe": "Hoàn thiện & chỉnh sửa",
+        "noiDung": "Chỉnh sửa video cuối cùng, tối ưu âm thanh và hiệu ứng.",
+        "tuVung": "Revision, Optimization, Feedback, Refinement, Enhancement, AudioMixing, ColorCorrection, Editing, Validation, QualityControl, Presentation, FinalProject, Creativity, VisualEffect, Soundtrack, Confidence, Showcase, Timing, Polish, Completion"
+      },
+      {
+        "buoi": 24,
+        "tieuDe": "Chiếu phim & triển lãm",
+        "noiDung": "Học sinh trình chiếu video và chia sẻ quy trình dựng video của mình.",
+        "tuVung": "Screening, Showcase, Presentation, Audience, Portfolio, Reflection, Achievement, Creativity, Storytelling, Media, Confidence, VideoCreator, Celebration, Graduation, Communication, Exhibition, Inspiration, Expression, Certificate, Demo"
+      }
+    ]
+  },
+  {
+    "title": "Tài chính cá nhân cho trẻ em",
+    "sessionCount": 24,
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Tiền là gì?",
+        "noiDung": "Giới thiệu khái niệm tiền, lịch sử trao đổi hàng hoá và vai trò của tiền trong cuộc sống.",
+        "tuVung": "Money, Cash, Coin, Banknote, Trade, Exchange, Value, Economy, Purchase, Wallet, Payment, Currency, Saving, Spending, Price, Income, Goods, Service, Transaction, Budget"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Nhu cầu và mong muốn",
+        "noiDung": "Phân biệt “cần” và “muốn” khi mua sắm. Thực hành qua trò chơi tình huống.",
+        "tuVung": "Need, Want, Priority, Choice, Decision, Shopping, Product, Budget, Essential, Luxury, Planning, Spending, Consumer, Expense, SavingGoal, Value, Purchase, SmartChoice, Comparison, Responsibility"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Tiền đến từ đâu?",
+        "noiDung": "Tìm hiểu công việc, nghề nghiệp và cách người lớn kiếm tiền.",
+        "tuVung": "Job, Salary, Income, Work, Career, Business, Employee, Employer, Skill, Profession, Service, Productivity, Effort, Experience, Responsibility, Freelance, Wage, Occupation, Success, Entrepreneurship"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Tiết kiệm cơ bản",
+        "noiDung": "Vì sao cần tiết kiệm. Học cách đặt mục tiêu tiết kiệm đơn giản.",
+        "tuVung": "Saving, PiggyBank, Goal, Budget, Future, Deposit, Plan, Discipline, Habit, FinancialGoal, Responsibility, MoneyManagement, Emergency, Expense, Patience, Reward, SmartSpending, Growth, Strategy, Planning"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Heo đất & ngân hàng",
+        "noiDung": "So sánh giữ tiền ở nhà và gửi ngân hàng. Giới thiệu tài khoản ngân hàng cơ bản.",
+        "tuVung": "Bank, Account, Deposit, Withdraw, Interest, ATM, SavingsAccount, Security, Cash, Balance, Banking, Transaction, Transfer, FinancialInstitution, Statement, OnlineBanking, Password, Safe, MoneyStorage, Finance"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Lập kế hoạch chi tiêu",
+        "noiDung": "Học chia tiền thành các nhóm: tiết kiệm, học tập, giải trí, từ thiện.",
+        "tuVung": "Budgeting, Expense, Allocation, Planning, Spending, Saving, Charity, Entertainment, Education, Category, Tracking, FinancialPlan, MoneyManagement, GoalSetting, Priority, Responsibility, SmartBudget, Balance, Organization, Strategy"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Giá trị của đồ vật",
+        "noiDung": "Hiểu tại sao cùng một món đồ có giá khác nhau.",
+        "tuVung": "Price, Value, Brand, Quality, Market, Product, Supply, Demand, Expensive, Cheap, Comparison, Consumer, Shopping, Cost, Luxury, Discount, Choice, Material, Economy, Decision"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Mua sắm thông minh",
+        "noiDung": "Học cách so sánh giá, đọc khuyến mãi và tránh mua bốc đồng.",
+        "tuVung": "Shopping, Discount, Promotion, Compare, Consumer, SmartChoice, Budget, Advertisement, Sale, Coupon, PriceTag, Spending, Need, Want, ProductReview, Marketing, PurchaseDecision, Value, Deal, Savings"
+      },
+      {
+        "buoi": 9,
+        "tieuDe": "Kiếm tiền nhỏ cho trẻ em",
+        "noiDung": "Thảo luận các cách kiếm tiền phù hợp lứa tuổi: bán đồ handmade, giúp việc nhà, làm nội dung…",
+        "tuVung": "Entrepreneurship, Handmade, Service, Reward, Chore, Creativity, BusinessIdea, Product, Customer, Effort, Profit, Skill, Responsibility, Marketplace, Income, Project, Opportunity, Innovation, MiniBusiness, ValueCreation"
+      },
+      {
+        "buoi": 10,
+        "tieuDe": "Giới thiệu kinh doanh",
+        "noiDung": "Hiểu khái niệm mua – bán – lợi nhuận qua trò chơi mini shop.",
+        "tuVung": "Business, Profit, Customer, Product, Service, Revenue, Cost, Marketplace, Entrepreneurship, Trade, Inventory, Marketing, Pricing, Seller, Buyer, Transaction, Commerce, Startup, Brand, Sales"
+      },
+      {
+        "buoi": 11,
+        "tieuDe": "Tiền trên Internet",
+        "noiDung": "Giới thiệu thanh toán online, ví điện tử và mua hàng trực tuyến an toàn.",
+        "tuVung": "OnlinePayment, EWallet, BankingApp, QRCode, Internet, Security, Transaction, Password, OTP, DigitalMoney, OnlineShopping, Transfer, Scam, Safety, Verification, Account, Technology, MobileBanking, FinancialTechnology, Payment"
+      },
+      {
+        "buoi": 12,
+        "tieuDe": "Lừa đảo tài chính",
+        "noiDung": "Nhận biết scam, lừa đảo online và bảo vệ thông tin cá nhân.",
+        "tuVung": "Scam, Fraud, Password, OTP, Privacy, Security, FakeMessage, CyberSafety, Verification, PersonalInformation, Warning, OnlineSafety, Phishing, Trust, DigitalSecurity, Protection, Identity, Awareness, Risk, Responsibility"
+      },
+      {
+        "buoi": 13,
+        "tieuDe": "Đồng tiền trên thế giới",
+        "noiDung": "Tìm hiểu USD, VND, Yên Nhật, Euro và đổi tiền cơ bản.",
+        "tuVung": "Currency, Dollar, Dong, Yen, Euro, ExchangeRate, Country, International, Banknote, Coin, GlobalEconomy, Trade, Conversion, MoneyValue, ForeignCurrency, Travel, Economy, FinancialSystem, Market, Exchange"
+      },
+      {
+        "buoi": 14,
+        "tieuDe": "Lạm phát là gì?",
+        "noiDung": "Giải thích đơn giản vì sao giá đồ vật thay đổi theo thời gian.",
+        "tuVung": "Inflation, PriceIncrease, Economy, Market, Value, Cost, Consumer, Supply, Demand, PurchasingPower, FinancialSystem, Trend, Goods, Service, Currency, Growth, MoneySupply, Expense, Budget, Change"
+      },
+      {
+        "buoi": 15,
+        "tieuDe": "Đầu tư cơ bản cho trẻ",
+        "noiDung": "Giới thiệu khái niệm đầu tư qua ví dụ cây trồng, bán hàng hoặc cổ phiếu mô phỏng.",
+        "tuVung": "Investment, Growth, Profit, Risk, Return, Stock, Business, Asset, Saving, FutureValue, Opportunity, FinancialGoal, Portfolio, Ownership, Entrepreneurship, Strategy, Market, LongTerm, Capital, Wealth"
+      },
+      {
+        "buoi": 16,
+        "tieuDe": "Rủi ro tài chính",
+        "noiDung": "Hiểu rằng đầu tư và kinh doanh luôn có rủi ro.",
+        "tuVung": "Risk, Loss, Safety, Decision, Strategy, Planning, EmergencyFund, Responsibility, MarketRisk, FinancialGoal, Opportunity, Uncertainty, Protection, SmartChoice, Insurance, Budget, Investment, Awareness, Future, Management"
+      },
+      {
+        "buoi": 17,
+        "tieuDe": "Làm việc nhóm & chia lợi nhuận",
+        "noiDung": "Trò chơi kinh doanh nhóm và chia lợi nhuận công bằng.",
+        "tuVung": "Teamwork, Collaboration, ProfitSharing, Responsibility, BusinessGame, Negotiation, Partnership, Leadership, Revenue, Cost, Communication, Strategy, Cooperation, Entrepreneur, Marketplace, Project, GroupDecision, Value, Trust, Planning"
+      },
+      {
+        "buoi": 18,
+        "tieuDe": "Quảng cáo & marketing",
+        "noiDung": "Học cách quảng bá sản phẩm bằng poster và video đơn giản.",
+        "tuVung": "Marketing, Advertisement, Branding, Promotion, Customer, Campaign, Poster, Video, SocialMedia, Creativity, Audience, Product, Business, Design, Communication, Strategy, Engagement, Sales, BrandingIdentity, Content"
+      },
+      {
+        "buoi": 19,
+        "tieuDe": "Thiết kế sản phẩm mini",
+        "noiDung": "Tạo ý tưởng sản phẩm hoặc dịch vụ nhỏ dành cho trẻ em.",
+        "tuVung": "ProductDesign, Service, Innovation, Creativity, Idea, Prototype, Customer, Marketplace, Branding, Entrepreneurship, Planning, DesignThinking, Value, Feature, Audience, BusinessIdea, Project, Strategy, ProductDevelopment, Concept"
+      },
+      {
+        "buoi": 20,
+        "tieuDe": "Kế hoạch tài chính cá nhân",
+        "noiDung": "Học cách đặt mục tiêu tài chính cho 1 tháng hoặc 1 năm.",
+        "tuVung": "FinancialPlan, GoalSetting, Budget, SavingGoal, ExpenseTracking, Responsibility, MoneyManagement, Future, Planning, Discipline, Organization, FinancialHabit, Strategy, Growth, SmartSpending, PersonalFinance, Schedule, Objective, Tracking, Success"
+      },
+      {
+        "buoi": 21,
+        "tieuDe": "Lên ý tưởng dự án cuối khoá",
+        "noiDung": "Mỗi học sinh chọn dự án: mini business, poster tài chính hoặc kế hoạch tiết kiệm.",
+        "tuVung": "Project, Idea, Planning, Creativity, Entrepreneurship, Budgeting, Innovation, BusinessIdea, Prototype, Strategy, Presentation, Goal, Collaboration, DesignThinking, FinancialGoal, Showcase, Concept, Responsibility, Solution, Development"
+      },
+      {
+        "buoi": 22,
+        "tieuDe": "Thực hiện dự án",
+        "noiDung": "Học sinh thực hiện sản phẩm hoặc kế hoạch tài chính của mình.",
+        "tuVung": "Production, Budgeting, Planning, Creativity, Presentation, FinancialManagement, Innovation, Strategy, Organization, Collaboration, Expense, Saving, Design, Entrepreneurship, Showcase, Improvement, Responsibility, Workflow, GoalTracking, ProjectWork"
+      },
+      {
+        "buoi": 23,
+        "tieuDe": "Hoàn thiện & chuẩn bị thuyết trình",
+        "noiDung": "Hoàn thiện sản phẩm và luyện thuyết trình trước lớp.",
+        "tuVung": "Revision, Refinement, Presentation, Confidence, Showcase, Feedback, Improvement, Communication, Organization, FinancialPlan, BusinessPitch, Preparation, Audience, Storytelling, Creativity, Portfolio, Practice, Delivery, Responsibility, Achievement"
+      },
+      {
+        "buoi": 24,
+        "tieuDe": "Hội chợ tài chính mini",
+        "noiDung": "Trưng bày sản phẩm và trình bày kế hoạch tài chính/dự án kinh doanh mini.",
+        "tuVung": "Exhibition, Showcase, BusinessPitch, Audience, Creativity, Entrepreneurship, Presentation, Achievement, Portfolio, Confidence, Reflection, Celebration, Communication, FinancialGoal, Innovation, Marketplace, ProjectDisplay, Graduation, Success, Certificate"
+      }
+    ]
+  }
+]
