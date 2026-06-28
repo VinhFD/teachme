@@ -37,7 +37,7 @@ function TextBlock({ block, onUpdate, onDelete }: {
   return (
     <div className="group relative border rounded-lg p-4 bg-white">
       <div className="absolute -left-8 top-4 opacity-0 group-hover:opacity-100 transition-opacity">
-        <GripVertical className="w-4 h-4 text-blue-400 cursor-move" />
+        <GripVertical className="w-4 h-4 text-content-subtle cursor-move" />
       </div>
 
       <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex space-x-1">
@@ -71,7 +71,7 @@ function TextBlock({ block, onUpdate, onDelete }: {
       ) : (
         <div className="whitespace-pre-wrap cursor-pointer" onClick={() => setIsEditing(true)}>
           {block.content || (
-            <span className="text-blue-400 italic">{t('richContent.clickToEdit')}</span>
+            <span className="text-content-subtle italic">{t('richContent.clickToEdit')}</span>
           )}
         </div>
       )}
@@ -128,7 +128,7 @@ function ImageBlock({ block, onUpdate, onDelete }: {
   return (
     <div className="group relative border rounded-lg p-4 bg-white">
       <div className="absolute -left-8 top-4 opacity-0 group-hover:opacity-100 transition-opacity">
-        <GripVertical className="w-4 h-4 text-blue-400 cursor-move" />
+        <GripVertical className="w-4 h-4 text-content-subtle cursor-move" />
       </div>
 
       <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -180,13 +180,13 @@ function ImageBlock({ block, onUpdate, onDelete }: {
               {uploading ? (
                 <div className="flex items-center justify-center space-x-2">
                   <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
-                  <span className="text-sm text-blue-600">{t('fileUpload.uploading')}</span>
+                  <span className="text-sm text-content">{t('fileUpload.uploading')}</span>
                 </div>
               ) : (
                 <>
-                  <Image className="w-8 h-8 text-blue-400 mx-auto mb-2" />
-                  <p className="text-sm text-blue-600">{t('richContent.imageDropHint')}</p>
-                  <p className="text-xs text-blue-500 mt-1">{t('richContent.imageFormats')}</p>
+                  <Image className="w-8 h-8 text-content-subtle mx-auto mb-2" />
+                  <p className="text-sm text-content">{t('richContent.imageDropHint')}</p>
+                  <p className="text-xs text-content-muted mt-1">{t('richContent.imageFormats')}</p>
                 </>
               )}
             </div>
@@ -246,7 +246,7 @@ function ImageBlock({ block, onUpdate, onDelete }: {
               }}
             />
             {caption && (
-              <p className="text-sm text-blue-600 mt-2 italic">{caption}</p>
+              <p className="text-sm text-content mt-2 italic">{caption}</p>
             )}
           </div>
         )}
@@ -295,7 +295,7 @@ function VideoBlock({ block, onUpdate, onDelete }: {
   return (
     <div className="group relative border rounded-lg p-4 bg-white">
       <div className="absolute -left-8 top-4 opacity-0 group-hover:opacity-100 transition-opacity">
-        <GripVertical className="w-4 h-4 text-blue-400 cursor-move" />
+        <GripVertical className="w-4 h-4 text-content-subtle cursor-move" />
       </div>
 
       <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -361,7 +361,7 @@ function VideoBlock({ block, onUpdate, onDelete }: {
               )}
             </div>
             {caption && (
-              <p className="text-sm text-blue-600 mt-2 italic">{caption}</p>
+              <p className="text-sm text-content mt-2 italic">{caption}</p>
             )}
           </div>
         )}
@@ -429,7 +429,7 @@ function FileBlock({ block, onUpdate, onDelete }: {
   return (
     <div className="group relative border rounded-lg p-4 bg-white">
       <div className="absolute -left-8 top-4 opacity-0 group-hover:opacity-100 transition-opacity">
-        <GripVertical className="w-4 h-4 text-blue-400 cursor-move" />
+        <GripVertical className="w-4 h-4 text-content-subtle cursor-move" />
       </div>
 
       <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -478,13 +478,13 @@ function FileBlock({ block, onUpdate, onDelete }: {
             {uploading ? (
               <div className="flex items-center justify-center space-x-2">
                 <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600"></div>
-                <span className="text-sm text-blue-600">{t('fileUpload.uploading')}</span>
+                <span className="text-sm text-content">{t('fileUpload.uploading')}</span>
               </div>
             ) : (
               <>
-                <Paperclip className="w-8 h-8 text-blue-400 mx-auto mb-2" />
-                <p className="text-sm text-blue-600">{t('richContent.fileDropHint')}</p>
-                <p className="text-xs text-blue-500 mt-1">{t('richContent.fileFormats')}</p>
+                <Paperclip className="w-8 h-8 text-content-subtle mx-auto mb-2" />
+                <p className="text-sm text-content">{t('richContent.fileDropHint')}</p>
+                <p className="text-xs text-content-muted mt-1">{t('richContent.fileFormats')}</p>
               </>
             )}
           </div>
@@ -521,14 +521,14 @@ function FileBlock({ block, onUpdate, onDelete }: {
         {url && (
           <div className="mt-3 p-3 bg-blue-50 rounded-lg">
             <div className="flex items-center space-x-2">
-              <File className="w-5 h-5 text-blue-600" />
+              <File className="w-5 h-5 text-content" />
               <div className="flex-1">
                 <p className="text-sm font-medium text-blue-900">{fileName || t('richContent.attachmentFallback')}</p>
                 <a
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-blue-600 hover:underline"
+                  className="text-xs text-content hover:underline"
                 >
                   {url}
                 </a>
@@ -613,7 +613,7 @@ export function RichContentEditor({
             onClick={() => addBlock('text')}
             size="sm"
             variant="outline"
-            className="flex items-center text-blue-600 hover:text-blue-700"
+            className="flex items-center text-blue-700 hover:text-blue-800"
           >
             <Type className="w-4 h-4 mr-1" />
             {t('richContent.addText')}
@@ -623,7 +623,7 @@ export function RichContentEditor({
             onClick={() => addBlock('image')}
             size="sm"
             variant="outline"
-            className="flex items-center text-blue-600 hover:text-blue-700"
+            className="flex items-center text-blue-700 hover:text-blue-800"
           >
             <Image className="w-4 h-4 mr-1" />
             {t('richContent.addImage')}
@@ -633,7 +633,7 @@ export function RichContentEditor({
             onClick={() => addBlock('video')}
             size="sm"
             variant="outline"
-            className="flex items-center text-blue-600 hover:text-blue-700"
+            className="flex items-center text-blue-700 hover:text-blue-800"
           >
             <Video className="w-4 h-4 mr-1" />
             {t('richContent.addVideo')}
@@ -643,7 +643,7 @@ export function RichContentEditor({
             onClick={() => addBlock('file')}
             size="sm"
             variant="outline"
-            className="flex items-center text-blue-600 hover:text-blue-700"
+            className="flex items-center text-blue-700 hover:text-blue-800"
           >
             <Paperclip className="w-4 h-4 mr-1" />
             {t('richContent.addFile')}
@@ -653,9 +653,9 @@ export function RichContentEditor({
 
       <div className="min-h-[200px] border-2 border-dashed border-gray-300 rounded-lg p-4">
         {!value || !Array.isArray(value) || value.length === 0 ? (
-          <div className="text-center py-8 text-blue-500">
+          <div className="text-center py-8 text-content-muted">
             <div className="mb-4">
-              <Plus className="w-12 h-12 mx-auto text-blue-400" />
+              <Plus className="w-12 h-12 mx-auto text-content-subtle" />
             </div>
             <p className="text-lg font-medium">{t('richContent.emptyTitle')}</p>
             <p className="text-sm">{t('richContent.emptyDescription')}</p>
@@ -705,7 +705,7 @@ export function RichContentEditor({
         )}
       </div>
 
-      <p className="text-xs text-blue-500">
+      <p className="text-xs text-content-muted">
         {t('richContent.emptyHint')}
       </p>
     </div>

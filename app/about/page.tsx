@@ -51,14 +51,14 @@ export default function AboutPage() {
         {/* Hero Section */}
         <div className="text-center mb-16">
           <h1 className="text-4xl font-bold text-blue-900 mb-4">{t('pages.about.title')}</h1>
-          <p className="text-xl text-blue-600 max-w-3xl mx-auto">{t('pages.about.subtitle')}</p>
+          <p className="text-xl text-content max-w-3xl mx-auto">{t('pages.about.subtitle')}</p>
         </div>
 
         {/* Main Concept */}
         <section className="mb-16">
           <div className="bg-white p-8 rounded-lg shadow-sm">
             <div className="flex items-center mb-6">
-              <Globe className="w-10 h-10 text-blue-600 mr-4" />
+              <Globe className="w-10 h-10 text-content mr-4" />
               <h2 className="text-2xl font-bold text-blue-900">{t('pages.about.methodTitle')}</h2>
             </div>
             <div className="space-y-4 text-blue-700 leading-relaxed">
@@ -77,7 +77,7 @@ export default function AboutPage() {
                     />
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Code className="w-6 h-6 text-blue-600" />
+                    <Code className="w-6 h-6 text-content" />
                     <span className="text-sm font-medium text-blue-900">{t('pages.about.programming')}</span>
                   </div>
                 </div>
@@ -93,7 +93,7 @@ export default function AboutPage() {
                     />
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Music className="w-6 h-6 text-blue-600" />
+                    <Music className="w-6 h-6 text-content" />
                     <span className="text-sm font-medium text-blue-900">{t('pages.about.music')}</span>
                   </div>
                 </div>
@@ -109,7 +109,7 @@ export default function AboutPage() {
                     />
                   </div>
                   <div className="flex items-center space-x-2">
-                    <Palette className="w-6 h-6 text-blue-600" />
+                    <Palette className="w-6 h-6 text-content" />
                     <span className="text-sm font-medium text-blue-900">{t('pages.about.painting')}</span>
                   </div>
                 </div>
@@ -125,19 +125,19 @@ export default function AboutPage() {
           <h2 className="text-2xl font-bold text-blue-900 mb-6 text-center">{t('pages.about.whyEffective')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white p-6 rounded-lg shadow-sm">
-              <Target className="w-10 h-10 text-blue-600 mb-4" />
+              <Target className="w-10 h-10 text-content mb-4" />
               <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.passionTitle')}</h3>
-              <p className="text-blue-600 text-sm">{t('pages.about.passionDesc')}</p>
+              <p className="text-content text-sm">{t('pages.about.passionDesc')}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm">
-              <Users className="w-10 h-10 text-blue-600 mb-4" />
+              <Users className="w-10 h-10 text-content mb-4" />
               <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.talentedTeachers')}</h3>
-              <p className="text-blue-600 text-sm">{t('pages.about.talentedTeachersDesc')}</p>
+              <p className="text-content text-sm">{t('pages.about.talentedTeachersDesc')}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm">
-              <Award className="w-10 h-10 text-blue-600 mb-4" />
+              <Award className="w-10 h-10 text-content mb-4" />
               <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.dualResults')}</h3>
-              <p className="text-blue-600 text-sm">{t('pages.about.dualResultsDesc')}</p>
+              <p className="text-content text-sm">{t('pages.about.dualResultsDesc')}</p>
             </div>
           </div>
         </section>
@@ -153,7 +153,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.step1Title')}</h3>
-                  <p className="text-blue-600">{t('pages.about.step1Desc')}</p>
+                  <p className="text-content">{t('pages.about.step1Desc')}</p>
                 </div>
               </div>
               <div className="flex items-start space-x-4">
@@ -162,7 +162,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.step2Title')}</h3>
-                  <p className="text-blue-600">{t('pages.about.step2Desc')}</p>
+                  <p className="text-content">{t('pages.about.step2Desc')}</p>
                 </div>
               </div>
               <div className="flex items-start space-x-4">
@@ -171,7 +171,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('pages.about.step3Title')}</h3>
-                  <p className="text-blue-600">{t('pages.about.step3Desc')}</p>
+                  <p className="text-content">{t('pages.about.step3Desc')}</p>
                 </div>
               </div>
             </div>
@@ -184,19 +184,19 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white p-6 rounded-lg shadow-sm">
               <h3 className="text-lg font-semibold text-blue-900 mb-3">{t('pages.about.naturalEnglish')}</h3>
-              <p className="text-blue-600 text-sm">{t('pages.about.naturalEnglishDesc')}</p>
+              <p className="text-content text-sm">{t('pages.about.naturalEnglishDesc')}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm">
               <h3 className="text-lg font-semibold text-blue-900 mb-3">{t('pages.about.professionalSkills')}</h3>
-              <p className="text-blue-600 text-sm">{t('pages.about.professionalSkillsDesc')}</p>
+              <p className="text-content text-sm">{t('pages.about.professionalSkillsDesc')}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm">
               <h3 className="text-lg font-semibold text-blue-900 mb-3">{t('pages.about.multicultural')}</h3>
-              <p className="text-blue-600 text-sm">{t('pages.about.multiculturalDesc')}</p>
+              <p className="text-content text-sm">{t('pages.about.multiculturalDesc')}</p>
             </div>
             <div className="bg-white p-6 rounded-lg shadow-sm">
               <h3 className="text-lg font-semibold text-blue-900 mb-3">{t('pages.about.flexible')}</h3>
-              <p className="text-blue-600 text-sm">{t('pages.about.flexibleDesc')}</p>
+              <p className="text-content text-sm">{t('pages.about.flexibleDesc')}</p>
             </div>
           </div>
         </section>
@@ -275,12 +275,12 @@ export default function AboutPage() {
           <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">{t('pages.about.ctaSubtitle')}</p>
           <div className="flex justify-center space-x-4">
             <Link href="/">
-              <Button size="lg" variant="outline" className="bg-white text-blue-600 hover:bg-blue-50">
+              <Button size="lg" variant="outline" className="bg-white text-content hover:bg-blue-50">
                 {t('pages.about.viewCourses')}
               </Button>
             </Link>
             <Link href="/categories">
-              <Button size="lg" variant="outline" className="bg-white text-blue-600 hover:bg-blue-50">
+              <Button size="lg" variant="outline" className="bg-white text-content hover:bg-blue-50">
                 {t('pages.about.viewCategories')}
               </Button>
             </Link>

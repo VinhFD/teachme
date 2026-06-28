@@ -67,7 +67,7 @@ export default function StudentDashboardPage() {
     <div>
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-blue-900">{t('student.dashboard.title')}</h1>
-        <p className="text-blue-600 mt-1">{t('student.dashboard.subtitle')}</p>
+        <p className="text-content mt-1">{t('student.dashboard.subtitle')}</p>
       </div>
 
       {assignments.length > 0 && (
@@ -115,7 +115,7 @@ export default function StudentDashboardPage() {
           <CardContent className="py-16 text-center">
             <BookOpen className="w-16 h-16 text-blue-300 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('student.dashboard.emptyTitle')}</h3>
-            <p className="text-blue-600 mb-6">{t('student.dashboard.emptyDescription')}</p>
+            <p className="text-content mb-6">{t('student.dashboard.emptyDescription')}</p>
             <Link href="/">
               <Button>{t('common.exploreCourses')}</Button>
             </Link>
@@ -126,7 +126,7 @@ export default function StudentDashboardPage() {
           {registrations.map((reg) => (
             <Card key={reg.id} className="hover:shadow-lg transition-shadow">
               <CardHeader>
-                <div className="flex items-center gap-2 text-sm text-blue-600 mb-1">
+                <div className="flex items-center gap-2 text-sm text-content mb-1">
                   {reg.course.category?.icon} {reg.course.category?.name}
                 </div>
                 <CardTitle className="text-lg">{reg.course.title}</CardTitle>

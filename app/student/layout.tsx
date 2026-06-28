@@ -67,7 +67,7 @@ export default function StudentLayout({ children }: StudentLayoutProps) {
         <div className="h-full flex flex-col">
           <div className="p-6 border-b border-gray-200">
             <Logo size="md" showText={false} />
-            <p className="text-sm text-blue-500 mt-2">{t('nav.student.roleLabel')}</p>
+            <p className="text-sm text-content-muted mt-2">{t('nav.student.roleLabel')}</p>
           </div>
           <nav className="flex-1 p-4 space-y-2">
             {menuItems.map((item) => {

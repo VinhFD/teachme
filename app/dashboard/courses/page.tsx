@@ -187,7 +187,7 @@ export default function CoursesPage() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
+          <p className="mt-4 text-content">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -198,7 +198,7 @@ export default function CoursesPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-3xl font-bold text-blue-900">{t('course.dashboard.title')}</h1>
-          <p className="text-blue-600 mt-1">{t('course.dashboard.subtitle')}</p>
+          <p className="text-content mt-1">{t('course.dashboard.subtitle')}</p>
         </div>
         <Link href="/dashboard/courses/new">
           <Button>
@@ -211,9 +211,9 @@ export default function CoursesPage() {
       {courses.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <BookOpen className="w-16 h-16 text-blue-400 mx-auto mb-4" />
+            <BookOpen className="w-16 h-16 text-content-subtle mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('course.dashboard.emptyTitle')}</h3>
-            <p className="text-blue-600 mb-6">{t('course.dashboard.emptyDescription')}</p>
+            <p className="text-content mb-6">{t('course.dashboard.emptyDescription')}</p>
             <Link href="/dashboard/courses/new">
               <Button>
                 <Plus className="w-4 h-4 mr-2" />
@@ -266,9 +266,9 @@ export default function CoursesPage() {
           {filteredCourses.length === 0 ? (
             <Card>
               <CardContent className="py-12 text-center">
-                <BookOpen className="w-16 h-16 text-blue-400 mx-auto mb-4" />
+                <BookOpen className="w-16 h-16 text-content-subtle mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('course.dashboard.notFoundTitle')}</h3>
-                <p className="text-blue-600 mb-4">{t('course.dashboard.notFoundDescription')}</p>
+                <p className="text-content mb-4">{t('course.dashboard.notFoundDescription')}</p>
                 {hasActiveFilters && (
                   <Button variant="outline" onClick={resetFilters}>
                     {t('common.resetFilters')}
@@ -296,7 +296,7 @@ export default function CoursesPage() {
                         <div className="font-medium text-blue-900">{course.title}</div>
                       </TableCell>
                       <TableCell>
-                        <span className="text-sm text-blue-600">
+                        <span className="text-sm text-content">
                           {course.category.icon} {course.category.name}
                         </span>
                       </TableCell>
@@ -314,31 +314,31 @@ export default function CoursesPage() {
                         )}
                       </TableCell>
                       <TableCell>
-                        <span className="text-sm text-blue-600">
+                        <span className="text-sm text-content">
                           {t('course.dashboard.registrationCount', {
                             count: course.registrations?.length || 0,
                           })}
                         </span>
                       </TableCell>
                       <TableCell>
-                        <span className="text-sm text-blue-600">
+                        <span className="text-sm text-content">
                           {new Date(course.created_at).toLocaleDateString('vi-VN')}
                         </span>
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end space-x-2">
                           <Link href={`/course/${course.id}`} target="_blank">
-                            <Button variant="ghost" size="sm" title={t('common.view')} className="text-blue-600 hover:text-blue-700">
+                            <Button variant="ghost" size="sm" title={t('common.view')} className="text-blue-700 hover:text-blue-800">
                               <Eye className="w-4 h-4" />
                             </Button>
                           </Link>
                           <Link href={`/dashboard/courses/${course.id}/groups`}>
-                            <Button variant="ghost" size="sm" title={t('course.dashboard.manageClassLms')} className="text-blue-600 hover:text-blue-700">
+                            <Button variant="ghost" size="sm" title={t('course.dashboard.manageClassLms')} className="text-blue-700 hover:text-blue-800">
                               <GraduationCap className="w-4 h-4" />
                             </Button>
                           </Link>
                           <Link href={`/dashboard/courses/${course.id}/edit`}>
-                            <Button variant="ghost" size="sm" title={t('common.edit')} className="text-blue-600 hover:text-blue-700">
+                            <Button variant="ghost" size="sm" title={t('common.edit')} className="text-blue-700 hover:text-blue-800">
                               <Edit className="w-4 h-4" />
                             </Button>
                           </Link>
@@ -347,10 +347,10 @@ export default function CoursesPage() {
                             size="sm"
                             onClick={() => handleTogglePublish(course.id, course.is_published)}
                             title={course.is_published ? t('common.hide') : t('common.publish')}
-                            className="text-blue-600 hover:text-blue-700"
+                            className="text-blue-700 hover:text-blue-800"
                           >
                             {course.is_published ? (
-                              <XCircle className="w-4 h-4 text-blue-500" />
+                              <XCircle className="w-4 h-4 text-content-muted" />
                             ) : (
                               <CheckCircle2 className="w-4 h-4 text-green-500" />
                             )}

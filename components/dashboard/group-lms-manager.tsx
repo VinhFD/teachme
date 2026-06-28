@@ -19,6 +19,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { SessionMaterialsPanel } from '@/components/dashboard/session-materials-panel';
+import { SessionMeetingPanel } from '@/components/dashboard/session-meeting-panel';
 import { useLocale, useTranslations } from '@/contexts/locale-context';
 
 interface Registration {
@@ -72,6 +73,9 @@ export function GroupLmsManager({ groupId }: GroupLmsManagerProps) {
   const [activeSession, setActiveSession] = useState<number>(1);
   const [sessionFilter, setSessionFilter] = useState<SessionFilter>('all');
   const [attendance, setAttendance] = useState<Record<string, AttendanceStatus>>({});
+  const [joinMeta, setJoinMeta] = useState<
+    Record<string, { joined_at: string | null; duration_seconds: number | null }>
+  >({});
   const [sessionSummary, setSessionSummary] = useState('');
   const [sessionDate, setSessionDate] = useState('');
   const [saving, setSaving] = useState(false);
@@ -108,13 +112,25 @@ export function GroupLmsManager({ groupId }: GroupLmsManagerProps) {
       if (!res.ok) return;
       const data = await res.json();
       const map: Record<string, AttendanceStatus> = {};
+      const meta: Record<string, { joined_at: string | null; duration_seconds: number | null }> =
+        {};
       data.registrations.forEach((r: Registration) => {
         const found = data.session?.attendances?.find(
-          (a: { registration_id: string; status: string }) => a.registration_id === r.id
+          (a: {
+            registration_id: string;
+            status: string;
+            joined_at?: string | null;
+            duration_seconds?: number | null;
+          }) => a.registration_id === r.id
         );
         map[r.id] = (found?.status as AttendanceStatus) || 'absent';
+        meta[r.id] = {
+          joined_at: found?.joined_at ?? null,
+          duration_seconds: found?.duration_seconds ?? null,
+        };
       });
       setAttendance(map);
+      setJoinMeta(meta);
       setSessionSummary(data.session?.summary || '');
       setSessionDate(toDateInputValue(data.session?.session_date));
     },
@@ -357,7 +373,7 @@ export function GroupLmsManager({ groupId }: GroupLmsManagerProps) {
                       {formatSessionDate(s.session_date, t('lms.sessions.noDate'))}
                     </p>
                     {registrations.length > 0 && (
-                      <p className="text-xs text-blue-600 mt-0.5">
+                      <p className="text-xs text-content mt-0.5">
                         {t('lms.sessions.presentCount', {
                           present: s.present_count,
                           total: registrations.length,
@@ -434,6 +450,12 @@ export function GroupLmsManager({ groupId }: GroupLmsManagerProps) {
               />
             </div>
 
+            <SessionMeetingPanel
+              groupId={groupId}
+              sessionNumber={activeSession}
+              onUpdated={() => loadAttendance(activeSession)}
+            />
+
             <SessionMaterialsPanel groupId={groupId} sessionNumber={activeSession} />
 
             <div>
@@ -449,6 +471,7 @@ export function GroupLmsManager({ groupId }: GroupLmsManagerProps) {
                       <tr>
                         <th className="text-left py-2 px-3">{t('lms.sessions.tableStudent')}</th>
                         <th className="text-left py-2 px-3">{t('lms.sessions.tablePhone')}</th>
+                        <th className="text-left py-2 px-3">{t('lms.meeting.joinedAt')}</th>
                         <th className="text-left py-2 px-3">{t('lms.sessions.tableStatus')}</th>
                       </tr>
                     </thead>
@@ -457,6 +480,11 @@ export function GroupLmsManager({ groupId }: GroupLmsManagerProps) {
                         <tr key={r.id} className="border-t border-gray-100">
                           <td className="py-2 px-3 font-medium">{r.student_name}</td>
                           <td className="py-2 px-3 text-gray-600">{r.phone}</td>
+                          <td className="py-2 px-3 text-gray-600 text-xs">
+                            {joinMeta[r.id]?.joined_at
+                              ? new Date(joinMeta[r.id].joined_at!).toLocaleString('vi-VN')
+                              : '—'}
+                          </td>
                           <td className="py-2 px-3">
                             <select
                               className="border border-gray-300 rounded px-2 py-1 w-full max-w-[140px]"

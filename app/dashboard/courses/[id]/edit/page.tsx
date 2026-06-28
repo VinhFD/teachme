@@ -271,7 +271,7 @@ export default function EditCoursePage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
+          <p className="mt-4 text-content">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -282,13 +282,13 @@ export default function EditCoursePage() {
       <div className="mb-6">
         <Link
           href="/dashboard/courses"
-          className="inline-flex items-center text-blue-600 hover:text-blue-700 mb-4"
+          className="inline-flex items-center text-blue-700 hover:text-blue-800 mb-4"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           {t('common.back')}
         </Link>
         <h1 className="text-3xl font-bold text-blue-900">{t('course.form.editTitle')}</h1>
-        <p className="text-blue-600 mt-1">{t('course.form.editSubtitle')}</p>
+        <p className="text-content mt-1">{t('course.form.editSubtitle')}</p>
       </div>
 
       <form onSubmit={handleSubmit}>
@@ -553,13 +553,13 @@ export default function EditCoursePage() {
                     id="is_published"
                     checked={formData.is_published}
                     onChange={(e) => setFormData({ ...formData, is_published: e.target.checked })}
-                    className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                    className="w-4 h-4 text-content border-gray-300 rounded focus:ring-blue-500"
                   />
                   <label htmlFor="is_published" className="text-sm font-medium text-blue-700">
                     {t('course.form.publishNow')}
                   </label>
                 </div>
-                <p className="text-xs text-blue-500">
+                <p className="text-xs text-content-muted">
                   {t('course.form.draftHint')}
                 </p>
                 {formData.is_published && (

@@ -186,7 +186,7 @@ export function ClassDetailManager({ groupId }: ClassDetailManagerProps) {
         <CardHeader className="flex flex-row items-center justify-between pb-2">
           <div>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-blue-600" />
+              <Calendar className="w-5 h-5 text-content" />
               {t('lms.classDetail.sessionsCard')}
             </CardTitle>
             <CardDescription>
@@ -237,7 +237,7 @@ export function ClassDetailManager({ groupId }: ClassDetailManagerProps) {
           {sessions.length > 8 && (
             <p className="text-xs text-gray-500 mt-2">
               {t('lms.classDetail.moreSessions', { count: sessions.length - 8 })}{' '}
-              <Link href={`/dashboard/classes/${groupId}/sessions`} className="text-blue-600 hover:underline">
+              <Link href={`/dashboard/classes/${groupId}/sessions`} className="text-content hover:underline">
                 {t('lms.classDetail.viewFull')}
               </Link>
             </p>

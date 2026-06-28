@@ -1,20 +1,29 @@
+import { parseLocalizedStringArray, parseLocalizedString } from '@/lib/i18n/localized-json-array';
 import type { RichContentBlock } from '@/shared/types';
 
-export function parseStringArray(value: string | null | undefined): string[] {
-  if (!value) return [];
-  try {
-    const parsed = JSON.parse(value);
-    return Array.isArray(parsed) ? parsed.filter((item) => typeof item === 'string' && item.trim()) : [];
-  } catch {
-    return [];
-  }
+export function parseStringArray(
+  value: string | null | undefined,
+  locale: import('@/lib/i18n/types').Locale = 'en'
+): string[] {
+  return parseLocalizedStringArray(value, locale);
 }
 
-export function parseBioBlocks(bio: string | null | undefined): RichContentBlock[] | null {
+export { parseLocalizedString };
+
+export function parseBioBlocks(
+  bio: string | null | undefined,
+  locale: Locale = 'en'
+): RichContentBlock[] | null {
   if (!bio) return null;
   try {
-    const parsed = JSON.parse(bio);
-    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    const parsed = JSON.parse(bio) as RichContentBlock[];
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      const localized = parsed.filter(
+        (block) => !block.locale || block.locale === locale
+      );
+      if (localized.length > 0) return localized;
+      return parsed;
+    }
   } catch {
     // fall through to plain text
   }

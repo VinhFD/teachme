@@ -141,7 +141,7 @@ export function FileUploadDragDrop({
 
       {uploading ? (
         <div className="flex flex-col items-center justify-center p-6">
-          <Loader2 className="w-8 h-8 text-blue-500 animate-spin mb-2" />
+          <Loader2 className="w-8 h-8 text-content-muted animate-spin mb-2" />
           <p className="text-sm text-gray-600">{t('fileUpload.uploading')}</p>
         </div>
       ) : (

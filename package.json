@@ -12,7 +12,11 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "db:sync-category-translations": "tsx scripts/sync-category-translations.ts",
+    "db:sync-translations": "tsx scripts/sync-all-course-translations.ts",
+    "db:migrate-categories": "tsx scripts/migrate-categories-5.ts",
+    "db:parse-khoa-hoc-docx": "tsx scripts/parse-khoa-hoc-docx.ts",
     "dev:e2e": "sh -c 'lsof -ti:3000 | xargs kill -9 2>/dev/null || true; npm run dev'",
+    "dev:open-tabs": "sh scripts/open-dev-tabs.sh",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report"

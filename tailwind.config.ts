@@ -11,6 +11,11 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        content: {
+          DEFAULT: "#1e293b", // slate-800 — body trên nền sáng
+          muted: "#475569", // slate-600
+          subtle: "#64748b", // slate-500
+        },
       },
       keyframes: {
         slideIn: {

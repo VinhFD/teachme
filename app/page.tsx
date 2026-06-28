@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useSearchParams, usePathname, useRouter } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -63,59 +63,22 @@ function HomeContent() {
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
 
+  const categoryIdFromUrl = searchParams.get('categoryId');
+
   // Set page title
   useEffect(() => {
     document.title = t('course.home.pageTitle');
   }, [t]);
 
-  useEffect(() => {
-    fetchCategories();
-  }, [locale]);
-
-  const fetchCourses = async (categoryId: string | null = null) => {
-    try {
-      setLoading(true);
-      const base = categoryId
-        ? `/api/courses?categoryId=${categoryId}&published=true`
-        : '/api/courses?published=true';
-      const url = `${base}&locale=${locale}`;
-      console.log('Fetching courses with URL:', url, 'categoryId:', categoryId);
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error('Failed to fetch courses');
-      }
-      const data = await response.json();
-      console.log('Fetched courses:', data.length, 'courses');
-      setCourses(data || []);
-    } catch (error) {
-      console.error('Error fetching courses:', error);
-      setCourses([]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // Read categoryId from URL and fetch courses when URL changes
-  useEffect(() => {
-    const categoryId = searchParams.get('categoryId');
-    const newSelectedCategory = categoryId || null;
-    
-    // Update selected category
-    setSelectedCategory(newSelectedCategory);
-    
-    // Fetch courses immediately when URL changes
-    fetchCourses(newSelectedCategory);
-  }, [searchParams, locale]);
-
-  const fetchCategories = async () => {
+  const fetchCategories = useCallback(async () => {
     try {
       const response = await fetch(`/api/categories?locale=${locale}`);
+      if (!response.ok) return;
       const data = await response.json();
-      // Flatten to get all child categories with courses
       const allChildCategories: Category[] = [];
-      data.forEach((parent: any) => {
+      data.forEach((parent: { id: string; name: string; slug: string; icon?: string; children?: ChildCategory[] }) => {
         if (parent.children && parent.children.length > 0) {
-          parent.children.forEach((child: any) => {
+          parent.children.forEach((child) => {
             if (child.courseCount && child.courseCount > 0) {
               allChildCategories.push({
                 id: child.id,
@@ -125,12 +88,73 @@ function HomeContent() {
               });
             }
           });
+        } else {
+          allChildCategories.push({
+            id: parent.id,
+            name: parent.name,
+            slug: parent.slug,
+            icon: parent.icon,
+          });
         }
       });
       setCategories(allChildCategories);
     } catch (error) {
       console.error('Error fetching categories:', error);
     }
+  }, [locale]);
+
+  useEffect(() => {
+    fetchCategories();
+  }, [fetchCategories]);
+
+  useEffect(() => {
+    setSelectedCategory(categoryIdFromUrl || null);
+
+    const controller = new AbortController();
+    let cancelled = false;
+
+    (async () => {
+      setLoading(true);
+      try {
+        const base = categoryIdFromUrl
+          ? `/api/courses?categoryId=${categoryIdFromUrl}&published=true`
+          : '/api/courses?published=true';
+        const url = `${base}&locale=${locale}`;
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) {
+          throw new Error('Failed to fetch courses');
+        }
+        const data = await response.json();
+        if (!cancelled) {
+          setCourses(data || []);
+        }
+      } catch (error) {
+        if (!cancelled && (error as Error).name !== 'AbortError') {
+          console.error('Error fetching courses:', error);
+          setCourses([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [categoryIdFromUrl, locale]);
+
+  const pushCategoryFilter = (categoryId: string | null) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (categoryId) {
+      params.set('categoryId', categoryId);
+    } else {
+      params.delete('categoryId');
+    }
+    const qs = params.toString();
+    router.push(qs ? `${pathname}?${qs}` : pathname);
   };
 
   const filteredCourses = courses.filter((course) => {
@@ -145,7 +169,7 @@ function HomeContent() {
   });
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-gray-50 surface-light text-content">
       <PublicHeader />
 
       {/* Hero Section */}
@@ -160,7 +184,7 @@ function HomeContent() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">
           <div className="relative mb-4">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-blue-400 w-5 h-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-content-subtle w-5 h-5" />
             <Input
               type="text"
               placeholder={t('course.home.searchPlaceholder')}
@@ -175,11 +199,7 @@ function HomeContent() {
             <Button
               variant={selectedCategory === null ? 'default' : 'outline'}
               size="sm"
-              onClick={() => {
-                const params = new URLSearchParams(searchParams.toString());
-                params.delete('categoryId');
-                router.push(`${pathname}?${params.toString()}`);
-              }}
+              onClick={() => pushCategoryFilter(null)}
             >
               {t('common.all')}
             </Button>
@@ -188,11 +208,7 @@ function HomeContent() {
                 key={category.id}
                 variant={selectedCategory === category.id ? 'default' : 'outline'}
                 size="sm"
-                onClick={() => {
-                  const params = new URLSearchParams(searchParams.toString());
-                  params.set('categoryId', category.id);
-                  router.push(`${pathname}?${params.toString()}`);
-                }}
+                onClick={() => pushCategoryFilter(category.id)}
               >
                 {category.icon && <span className="mr-1">{category.icon}</span>}
                 {category.name}
@@ -205,13 +221,13 @@ function HomeContent() {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-blue-600">{t('common.loading')}</p>
+            <p className="mt-4 text-content">{t('common.loading')}</p>
           </div>
         ) : filteredCourses.length === 0 ? (
           <div className="text-center py-12">
-            <BookOpen className="w-16 h-16 text-blue-400 mx-auto mb-4" />
-            <p className="text-blue-600 text-lg">{t('course.home.emptyTitle')}</p>
-            <p className="text-blue-500 text-sm mt-2">
+            <BookOpen className="w-16 h-16 text-content-subtle mx-auto mb-4" />
+            <p className="text-content text-lg">{t('course.home.emptyTitle')}</p>
+            <p className="text-content-muted text-sm mt-2">
               {searchQuery ? t('common.tryDifferentSearch') : t('common.comeBackLater')}
             </p>
           </div>
@@ -233,7 +249,7 @@ function HomeContent() {
                 />
                 <CardHeader>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded">
+                    <span className="text-xs font-medium text-blue-800 bg-blue-50 px-2 py-1 rounded">
                       {course.category.icon} {course.category.name}
                     </span>
                   </div>
@@ -262,7 +278,7 @@ function HomeContent() {
                   <div className="space-y-2">
                     <Link
                       href={`/teacher/${course.teacher.id}`}
-                      className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800 w-fit group pointer-events-auto"
+                      className="flex items-center gap-2 text-sm text-blue-700 hover:text-blue-800 w-fit group pointer-events-auto"
                     >
                       {course.teacher.avatar_url ? (
                         <img
@@ -272,7 +288,7 @@ function HomeContent() {
                         />
                       ) : (
                         <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                          <User className="w-4 h-4 text-blue-600" />
+                          <User className="w-4 h-4 text-content" />
                         </div>
                       )}
                       <span className="group-hover:underline">
@@ -280,13 +296,13 @@ function HomeContent() {
                       </span>
                     </Link>
                     {course.expected_duration && (
-                      <div className="flex items-center text-sm text-blue-600">
+                      <div className="flex items-center text-sm text-content">
                         <Clock className="w-4 h-4 mr-2" />
                         {course.expected_duration}
                       </div>
                     )}
                     {course.language && (
-                      <div className="text-sm text-blue-600">
+                      <div className="text-sm text-content">
                         {t('common.languageLabel', { language: course.language })}
                       </div>
                     )}

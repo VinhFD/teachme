@@ -31,22 +31,22 @@ export function PublicHeader({
           <div className="flex items-center space-x-4 py-1">
             <Logo size="lg" showText={false} />
             {showBackButton && (
-              <Link href={backHref} className="flex items-center text-blue-600 hover:text-blue-700">
+              <Link href={backHref} className="flex items-center text-blue-700 hover:text-blue-800">
                 <span className="font-medium text-sm">{resolvedBackLabel}</span>
               </Link>
             )}
           </div>
           <nav className="hidden md:flex space-x-6 flex-1 justify-center">
-            <Link href="/about" className="text-blue-700 hover:text-blue-600 text-sm uppercase">
+            <Link href="/about" className="text-blue-800 hover:text-blue-700 text-sm uppercase">
               {t('nav.public.about')}
             </Link>
-            <Link href="/" className="text-blue-700 hover:text-blue-600 text-sm uppercase">
+            <Link href="/" className="text-blue-800 hover:text-blue-700 text-sm uppercase">
               {t('nav.public.courses')}
             </Link>
-            <Link href="/categories" className="text-blue-700 hover:text-blue-600 text-sm uppercase">
+            <Link href="/categories" className="text-blue-800 hover:text-blue-700 text-sm uppercase">
               {t('nav.public.categories')}
             </Link>
-            <Link href="/about-us" className="text-blue-700 hover:text-blue-600 text-sm uppercase">
+            <Link href="/about-us" className="text-blue-800 hover:text-blue-700 text-sm uppercase">
               {t('nav.public.aboutUs')}
             </Link>
           </nav>
@@ -82,7 +82,7 @@ export function PublicHeader({
                   variant="ghost"
                   size="sm"
                   onClick={() => logout()}
-                  className="text-blue-600 hover:text-blue-700"
+                  className="text-blue-700 hover:text-blue-800"
                   title={t('common.logout')}
                 >
                   <LogOut className="w-4 h-4" />

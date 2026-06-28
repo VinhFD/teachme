@@ -213,7 +213,7 @@ export default function ClassesPage() {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto" />
-        <p className="mt-4 text-blue-600 w-full text-center">{t('common.loading')}</p>
+        <p className="mt-4 text-content w-full text-center">{t('common.loading')}</p>
       </div>
     );
   }
@@ -223,7 +223,7 @@ export default function ClassesPage() {
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
           <h1 className="text-3xl font-bold text-blue-900">{t('lms.classes.title')}</h1>
-          <p className="text-blue-600 mt-1">{t('lms.classes.subtitle')}</p>
+          <p className="text-content mt-1">{t('lms.classes.subtitle')}</p>
         </div>
         <div className="flex gap-2">
           {courses.length > 0 && (
@@ -247,7 +247,7 @@ export default function ClassesPage() {
             <h2 className="font-semibold text-blue-900">{t('lms.classes.createFormTitle')}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-medium text-blue-600 mb-1">
+                <label className="block text-xs font-medium text-content mb-1">
                   {t('lms.classes.courseLabel')}
                 </label>
                 <select
@@ -304,9 +304,9 @@ export default function ClassesPage() {
       {groups.length === 0 && courses.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <GraduationCap className="w-16 h-16 text-blue-400 mx-auto mb-4" />
+            <GraduationCap className="w-16 h-16 text-content-subtle mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('lms.classes.noCoursesTitle')}</h3>
-            <p className="text-blue-600 mb-6">{t('lms.classes.noCoursesDesc')}</p>
+            <p className="text-content mb-6">{t('lms.classes.noCoursesDesc')}</p>
             <Link href="/dashboard/courses/new">
               <Button>{t('lms.classes.createCourse')}</Button>
             </Link>
@@ -315,9 +315,9 @@ export default function ClassesPage() {
       ) : groups.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <GraduationCap className="w-16 h-16 text-blue-400 mx-auto mb-4" />
+            <GraduationCap className="w-16 h-16 text-content-subtle mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('lms.classes.emptyTitle')}</h3>
-            <p className="text-blue-600 mb-6">{t('lms.classes.emptyDesc')}</p>
+            <p className="text-content mb-6">{t('lms.classes.emptyDesc')}</p>
             <Button onClick={() => setShowCreate(true)}>
               <Plus className="w-4 h-4 mr-2" />
               {t('lms.classes.createNew')}
@@ -364,7 +364,7 @@ export default function ClassesPage() {
 
           {filteredGroups.length === 0 ? (
             <Card>
-              <CardContent className="py-12 text-center text-blue-600">
+              <CardContent className="py-12 text-center text-content">
                 {t('lms.classes.notFound')}
               </CardContent>
             </Card>
@@ -400,7 +400,7 @@ export default function ClassesPage() {
                         <TableCell>
                           <Link
                             href={`/dashboard/courses/${g.course.id}/edit`}
-                            className="text-sm text-blue-600 hover:underline"
+                            className="text-sm text-content hover:underline"
                           >
                             {g.course.title}
                           </Link>
@@ -413,7 +413,7 @@ export default function ClassesPage() {
                         </TableCell>
                         <TableCell>
                           <span className="text-sm flex items-center gap-1">
-                            <Users className="w-3 h-3 text-blue-500" />
+                            <Users className="w-3 h-3 text-content-muted" />
                             {enrolled}
                             {g.max_students != null ? ` / ${g.max_students}` : ''}
                             {full && (

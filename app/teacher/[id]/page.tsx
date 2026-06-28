@@ -23,6 +23,7 @@ import {
   getVideoEmbedUrl,
   parseBioBlocks,
   parseStringArray,
+  parseLocalizedString,
 } from '@/lib/teacher-profile';
 
 interface TeacherCourse {
@@ -73,7 +74,7 @@ function TagList({ items }: { items: string[] }) {
 export default function TeacherProfilePage() {
   const params = useParams();
   const teacherId = params.id as string;
-  const locale = useLocale();
+  const { locale } = useLocale();
   const t = useTranslations();
 
   const [teacher, setTeacher] = useState<TeacherProfile | null>(null);
@@ -105,7 +106,7 @@ export default function TeacherProfilePage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto" />
-          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
+          <p className="mt-4 text-content">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -117,7 +118,7 @@ export default function TeacherProfilePage() {
         <PublicHeader showBackButton backHref="/" backLabel={t('common.backToHome')} />
         <main className="max-w-3xl mx-auto px-4 py-16 text-center">
           <h1 className="text-2xl font-bold text-blue-900 mb-2">{t('pages.teacher.notFoundTitle')}</h1>
-          <p className="text-blue-600 mb-6">{t('pages.teacher.notFoundDesc')}</p>
+          <p className="text-content mb-6">{t('pages.teacher.notFoundDesc')}</p>
           <Link href="/">
             <Button>{t('common.backToHome')}</Button>
           </Link>
@@ -127,11 +128,12 @@ export default function TeacherProfilePage() {
     );
   }
 
-  const languages = parseStringArray(teacher.languages);
-  const skills = parseStringArray(teacher.skills);
-  const locations = parseStringArray(teacher.teaching_locations);
-  const slots = parseStringArray(teacher.available_teaching_slots);
-  const bioBlocks = parseBioBlocks(teacher.bio);
+  const languages = parseStringArray(teacher.languages, locale);
+  const skills = parseStringArray(teacher.skills, locale);
+  const locations = parseStringArray(teacher.teaching_locations, locale);
+  const slots = parseStringArray(teacher.available_teaching_slots, locale);
+  const bioBlocks = parseBioBlocks(teacher.bio, locale);
+  const nationality = parseLocalizedString(teacher.nationality, locale);
   const videoEmbedUrl = teacher.intro_video_url ? getVideoEmbedUrl(teacher.intro_video_url) : null;
   const displayName = teacher.name || t('common.defaultTeacherName');
 
@@ -152,18 +154,18 @@ export default function TeacherProfilePage() {
                 />
               ) : (
                 <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl border-4 border-white bg-blue-100 flex items-center justify-center shadow-md">
-                  <User className="w-14 h-14 text-blue-600" />
+                  <User className="w-14 h-14 text-content" />
                 </div>
               )}
               <div className="pb-1">
-                <p className="text-sm font-medium text-blue-600 uppercase tracking-wide">
+                <p className="text-sm font-medium text-content uppercase tracking-wide">
                   {t('pages.teacher.badge')}
                 </p>
                 <h1 className="text-3xl font-bold text-blue-900">{displayName}</h1>
-                {teacher.nationality && (
-                  <p className="text-blue-600 mt-1 flex items-center gap-1">
+                {nationality && (
+                  <p className="text-content mt-1 flex items-center gap-1">
                     <MapPin className="w-4 h-4" />
-                    {teacher.nationality}
+                    {nationality}
                   </p>
                 )}
               </div>
@@ -205,7 +207,7 @@ export default function TeacherProfilePage() {
                       href={teacher.intro_video_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium"
+                      className="inline-flex items-center text-content hover:text-blue-800 font-medium"
                     >
                       <ExternalLink className="w-4 h-4 mr-2" />
                       {t('pages.teacher.watchVideo')}
@@ -288,13 +290,13 @@ export default function TeacherProfilePage() {
                 <BookOpen className="w-6 h-6" />
                 {t('pages.teacher.coursesTitle')}
               </h2>
-              <p className="text-blue-600 mt-1">{t('pages.teacher.coursesSubtitle')}</p>
+              <p className="text-content mt-1">{t('pages.teacher.coursesSubtitle')}</p>
             </div>
           </div>
 
           {teacher.courses.length === 0 ? (
             <Card>
-              <CardContent className="py-12 text-center text-blue-600">
+              <CardContent className="py-12 text-center text-content">
                 {t('pages.teacher.noCourses')}
               </CardContent>
             </Card>
@@ -315,7 +317,7 @@ export default function TeacherProfilePage() {
                     variant="card"
                   />
                   <CardHeader>
-                    <span className="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded w-fit">
+                    <span className="text-xs font-medium text-blue-800 bg-blue-50 px-2 py-1 rounded w-fit">
                       {course.category.icon} {course.category.name}
                     </span>
                     <CardTitle className="text-lg line-clamp-2 mt-2">{course.title}</CardTitle>
@@ -340,7 +342,7 @@ export default function TeacherProfilePage() {
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-2 text-sm text-blue-600">
+                    <div className="space-y-2 text-sm text-content">
                       {course.expected_duration && (
                         <div className="flex items-center">
                           <Clock className="w-4 h-4 mr-2" />

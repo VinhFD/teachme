@@ -256,7 +256,7 @@ export function TimeSlotPicker({ value = [], onChange, label }: TimeSlotPickerPr
 
       {/* Preview */}
       {value.length > 0 && (
-        <div className="mt-2 p-2 bg-white rounded text-sm text-blue-600 border border-gray-200">
+        <div className="mt-2 p-2 bg-white rounded text-sm text-content border border-gray-200">
           <div className="flex items-center mb-1">
             <Calendar className="w-4 h-4 mr-2" />
             <span className="font-medium">{t('timeSlot.selected')}</span>

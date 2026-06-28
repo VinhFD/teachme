@@ -1,0 +1,629 @@
+{
+  "basics-of-filming-with-a-camera": {
+    "title": "Cơ bản quay phim với máy ảnh",
+    "description": "Học viên làm quen máy quay, góc quay, chuyển động, ánh sáng, âm thanh và lên kế hoạch quay video qua tiếng Anh đơn giản và hoạt động thực hành.",
+    "learningOutcomes": "Cầm máy an toàn; quay ổn định; dùng các kiểu cảnh cơ bản; xử lý ánh sáng và âm thanh; hoàn thành video ngắn.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Meet the Camera",
+        "noiDung": "Identify camera parts and hold the camera. Demo and pair practice. Homework: record 10 seconds.",
+        "tuVung": "camera, lens, screen, grip, button, record, viewfinder, strap, battery, memory, hold, steady"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Hold the Camera",
+        "noiDung": "Steady handling and filming without shake. Practice filming clips. Homework: film 3 steady clips.",
+        "tuVung": "steady, shake, elbow, support, frame, clip, smooth, balance, posture, focus, stable, movement"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Camera Shots",
+        "noiDung": "Wide, medium, and close-up shots. Shot challenge activity. Homework: take 3 examples.",
+        "tuVung": "wide shot, medium shot, close-up, distance, subject, frame, zoom, detail, scene, portrait, landscape, angle"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Camera Angles",
+        "noiDung": "High, eye-level, and low angles. Angle practice. Homework: photograph 3 angles.",
+        "tuVung": "high angle, low angle, eye level, perspective, look up, look down, dramatic, normal, tilt, position, viewpoint, creative"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Camera Movement",
+        "noiDung": "Pan, tilt, and tracking movement. Movement drills. Homework: practice smooth pan.",
+        "tuVung": "pan, tilt, track, follow, move, slide, rotate, smooth, slow, fast, direction, flow"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Light and Sound",
+        "noiDung": "Good lighting and clear audio. Compare indoor and outdoor clips. Homework: film indoors and outdoors.",
+        "tuVung": "light, dark, bright, shadow, audio, microphone, noise, quiet, loud, clear, indoor, outdoor"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Plan a Video",
+        "noiDung": "Storyboard and plan a short video. Group planning activity. Homework: finish storyboard.",
+        "tuVung": "storyboard, plan, scene, script, idea, order, beginning, middle, end, sketch, sequence, prepare"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Film and Share",
+        "noiDung": "Produce and present a short video. Final project presentation.",
+        "tuVung": "film, edit, share, present, project, final, audience, feedback, proud, complete, show, celebrate"
+      }
+    ]
+  },
+  "basics-of-exercise-and-strength-training-with-household-items": {
+    "title": "Tập thể dục cơ bản với đồ dùng trong nhà",
+    "description": "Học sinh THCS (12–16 tuổi) tập luyện an toàn với đồ dùng trong nhà và xây dựng từ vựng tiếng Anh về thể dục.",
+    "learningOutcomes": "Gọi tên cơ và bài tập cơ bản; tập an toàn; dùng đồ nhà để rèn sức; đếm rep/set; lập kế hoạch tập đơn giản.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "What Is Exercise?",
+        "noiDung": "Why exercise is good; name common exercises; follow simple commands. Warm-up, pair practice, cool down.",
+        "tuVung": "exercise, strong, healthy, walk, run, jump, push, pull, move, body, energy, active"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Safety First",
+        "noiDung": "Warm up, cool down, and exercise safely. Safe vs not safe activity.",
+        "tuVung": "warm up, cool down, water, breathe, slow, fast, safe, careful, stretch, rest, injury, careful"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Legs and Core",
+        "noiDung": "Chair squat 10 reps, lunge 8 each leg, plank 20 seconds.",
+        "tuVung": "legs, core, stand, bend, hold, squat, lunge, plank, muscles, knees, balance, strength"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Arms and Shoulders",
+        "noiDung": "Water bottle curls, shoulder press, front raise — 10 reps each.",
+        "tuVung": "arms, shoulders, bottle, curl, press, raise, lift, repeat, weight, bottle, muscle, flex"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Back and Pulling",
+        "noiDung": "Backpack row, towel row, and superman hold exercises.",
+        "tuVung": "back, pull, row, backpack, towel, superman, hold, squeeze, posture, spine, grip, control"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Full Body Workout",
+        "noiDung": "Circuit: squat, bottle press, row, plank, march — 30 seconds each, 3 rounds.",
+        "tuVung": "circuit, round, timer, full body, march, sequence, rest, repeat, challenge, pace, finish, strong"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Build Your Workout",
+        "noiDung": "Learn sets, reps, and rest. Design a 3-exercise workout with 2 sets of 10 reps.",
+        "tuVung": "set, rep, rest, plan, design, count, number, goal, routine, schedule, track, improve"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Final Challenge",
+        "noiDung": "Complete workout, reflect on learning, assess safe exercise and English vocabulary.",
+        "tuVung": "challenge, reflect, assess, progress, proud, complete, review, vocabulary, confident, healthy, finish, celebrate"
+      }
+    ]
+  },
+  "smart-gardening-english-through-diy-skills": {
+    "title": "Làm vườn thông minh: Tiếng Anh qua kỹ năng DIY",
+    "description": "Học kỹ năng làm vườn thông minh và từ vựng tiếng Anh về dụng cụ, cây trồng và trồng trọt bền vững.",
+    "learningOutcomes": "Trồng rau từ phế liệu; thu hoach khoai nhiều lần; kiểm soát sinh trưởng; dùng 20+ từ vựng làm vườn trong câu đơn giản.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Introduction to Smart Gardening",
+        "noiDung": "Overview of smart gardening and sustainability. Learn that food waste can become new food.",
+        "tuVung": "garden, plant, grow, soil, seed, waste, reuse, save, money, food, green, nature"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Garden Tools and Vocabulary",
+        "noiDung": "Name tools and follow 4-step planting instructions.",
+        "tuVung": "trowel, pot, soil, scissors, watering can, container, tool, bucket, gloves, rake, shovel, spray"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Growing from Onion and Lettuce Scraps",
+        "noiDung": "Plant onion root ends and lettuce bases. Practice nouns and verbs.",
+        "tuVung": "onion, lettuce, root, stem, leaf, water, sunlight, cut, plant, grow, scrap, base"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Growing Potatoes from Scraps",
+        "noiDung": "Use potato pieces with eyes to grow new plants.",
+        "tuVung": "potato, eyes, sprout, bury, depth, row, hill, tuber, harvest, eyes, chunk, plant"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Water, Sunlight, and Care",
+        "noiDung": "Water plants correctly and place them for sunlight.",
+        "tuVung": "water, sunlight, shade, dry, wet, pour, sprinkle, morning, afternoon, care, check, healthy"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Harvesting Potatoes Multiple Times",
+        "noiDung": "Learn how to harvest potatoes from the same plant more than once.",
+        "tuVung": "harvest, dig, pick, ripe, ready, basket, store, again, repeat, yield, crop, collect"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Controlling Vegetable Growth",
+        "noiDung": "Prune, space, and manage plant growth for better results.",
+        "tuVung": "control, trim, prune, space, thin, support, stake, tie, spread, limit, manage, shape"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Garden Project and Presentation",
+        "noiDung": "Present your garden project using 2–3 simple sentences about the process.",
+        "tuVung": "present, describe, explain, process, result, proud, share, project, steps, finally, because, show"
+      }
+    ]
+  },
+  "home-remedies-english-through-natural-diy": {
+    "title": "Thảo dược gia đình: Tiếng Anh qua DIY tự nhiên",
+    "description": "Làm thảo dược tự nhiên tại nhà, học từ vựng công thức tiếng Anh và giảm rác thải bao bì nhựa.",
+    "learningOutcomes": "Làm shot tăng sức đề kháng, kem mụn, kem đánh răng và thuốc cảm; đọc và làm theo công thức 5 bước.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Introduction to Home Remedies",
+        "noiDung": "Why natural products reduce plastic waste from store-bought items.",
+        "tuVung": "natural, remedy, homemade, plastic, packaging, waste, healthy, safe, ingredient, kitchen, simple, clean"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Tools and Kitchen Vocabulary",
+        "noiDung": "Learn tool names: grater, knife, bowl, spoon, jar, blender.",
+        "tuVung": "grater, knife, bowl, spoon, jar, blender, cup, measure, pour, mix, store, label"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Immunity Shots",
+        "noiDung": "Make immunity shots with ginger, lemon, honey, and turmeric.",
+        "tuVung": "ginger, lemon, honey, turmeric, immunity, shot, peel, grate, squeeze, blend, strong, boost"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Natural Acne Cream",
+        "noiDung": "Mix natural ingredients for a simple acne cream.",
+        "tuVung": "acne, cream, coconut oil, skin, apply, gentle, mix, stir, jar, dab, smooth, natural"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Natural Toothpaste",
+        "noiDung": "Make toothpaste with baking soda and mint.",
+        "tuVung": "toothpaste, baking soda, mint, brush, teeth, fresh, paste, grind, store, daily, clean, fluoride-free"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Flu Remedy",
+        "noiDung": "Prepare a warm flu remedy with garlic, onion, and water.",
+        "tuVung": "flu, garlic, onion, water, boil, simmer, steam, throat, cough, warm, sip, recover"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Recipe Reading and Safety",
+        "noiDung": "Read and follow a simple 5-step recipe. Discuss safety and storage.",
+        "tuVung": "recipe, step, first, then, next, finally, safety, store, fridge, label, adult, careful"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Remedy Portfolio",
+        "noiDung": "Present your favorite remedy and explain the process in 2–3 sentences.",
+        "tuVung": "present, favorite, explain, because, ingredient, benefit, make, share, proud, review, choose, describe"
+      }
+    ]
+  },
+  "upcycling-english-through-creative-reuse": {
+    "title": "Tái chế sáng tạo: Tiếng Anh qua tái sử dụng",
+    "description": "Tái sử dụng vỏ rau, nhựa và đồ vật gia đình; tìm hiểu ô nhiễm nhựa và sáng tạo có ý nghĩa.",
+    "learningOutcomes": "Tái sử dụng vật liệu sáng tạo; hiểu tác động rác nhựa; viết 3–4 câu mô tả sản phẩm.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Introduction to Upcycling",
+        "noiDung": "Learn about plastic waste and damage to our planet and how to prevent it.",
+        "tuVung": "upcycle, reuse, recycle, plastic, waste, planet, pollution, reduce, save, earth, trash, protect"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Tools for Creative Reuse",
+        "noiDung": "Scissors, glue, paintbrush, tape, ruler, marker — tool vocabulary.",
+        "tuVung": "scissors, glue, paintbrush, tape, ruler, marker, cut, stick, measure, draw, tool, craft"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Vegetable Peels for Natural Dye",
+        "noiDung": "Use vegetable peels for natural paint and dye in projects.",
+        "tuVung": "peel, onion skin, beet, dye, color, boil, strain, natural, pigment, fabric, soak, stain"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Reusing Plastic Bottles",
+        "noiDung": "Turn plastic bottles into useful household items.",
+        "tuVung": "bottle, plastic, cut, hole, planter, funnel, storage, cap, label, shape, transform, useful"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Reusing Jars, Boxes, and Bags",
+        "noiDung": "Reuse jars, boxes, wrappers, and containers creatively.",
+        "tuVung": "jar, box, paper, wrapper, container, bag, organize, decorate, lid, stack, store, repurpose"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Build Household Items from Waste",
+        "noiDung": "Build simple household items from materials you usually throw away.",
+        "tuVung": "build, create, household, item, shelf, holder, lamp, desk, sturdy, design, plan, assemble"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Decorate and Personalize",
+        "noiDung": "Paint, fold, glue, and decorate upcycled creations.",
+        "tuVung": "paint, fold, glue, decorate, pattern, color, creative, unique, style, finish, polish, detail"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Final Upcycling Project",
+        "noiDung": "Present creation and write 3–4 sentences describing what you made and why.",
+        "tuVung": "present, describe, creation, because, material, proud, show, explain, write, sentence, reuse, celebrate"
+      }
+    ]
+  },
+  "visual-voice-tell-your-story-through-art-design": {
+    "title": "Giọng nói hình ảnh — Kể chuyện qua mỹ thuật & thiết kế",
+    "description": "Khóa mỹ thuật & thiết kế thân thiện cho teen 10–15 tuổi: chân dung, nhân vật, truyện tranh, poster, nhiếp ảnh và triển lãm.",
+    "learningOutcomes": "Hoàn thiện portfolio sáng tạo; mô tả tác phẩm bằng tiếng Anh; trình bày artist statement tại triển lãm.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "This Is Me: Symbolic Self-Portrait",
+        "noiDung": "Creative self-portrait with symbols, colors, and words. Present 3 things about yourself.",
+        "tuVung": "portrait, symbol, color, personality, interest, represent, creative, outline, collage, describe, proud, identity"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Character Creator: Design an Original Character",
+        "noiDung": "Design and name an original character with appearance and personality.",
+        "tuVung": "character, appearance, personality, name, design, cartoon, manga, shape, template, profile, backstory, introduce"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Comic Strip: Tell a Story in Pictures",
+        "noiDung": "Create a 3–6 panel comic with beginning, problem, and ending.",
+        "tuVung": "comic, panel, story, dialogue, speech bubble, first, then, suddenly, finally, past simple, sequence, tell"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Word Art: Typography & Street Style",
+        "noiDung": "Design a meaningful word or motto in creative lettering or graffiti style.",
+        "tuVung": "typography, lettering, graffiti, word, motto, believe, message, block, bubble, style, opinion, express"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Poster Power: Design a Poster",
+        "noiDung": "Design a persuasive poster for a film, event, band, or cause.",
+        "tuVung": "poster, persuade, advertise, imperative, layout, collage, pitch, audience, call to action, bold, title, convince"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Through the Lens: Photography & Composition",
+        "noiDung": "Create striking images using composition and mood with a camera or mood board.",
+        "tuVung": "photography, composition, foreground, background, light, mood, rule of thirds, frame, compare, describe, image, lens"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Cover Story: Album Cover & Personal Brand",
+        "noiDung": "Design an album cover and simple personal logo that communicate style.",
+        "tuVung": "album, cover, logo, brand, style, symbolism, minimalist, genre, artist, represent, colors, design"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "The Exhibition: Showcase & Artist Statement",
+        "noiDung": "Curate portfolio and present with a spoken artist statement at final exhibition.",
+        "tuVung": "exhibition, portfolio, artist statement, curate, present, proud, feedback, celebrate, reflect, showcase, display, certificate"
+      }
+    ]
+  },
+  "welcome-to-my-world-create-your-own-magic-world-through-art-english": {
+    "title": "Chào thế giới của em! — Sáng tạo thế giới kỳ diệu qua mỹ thuật & tiếng Anh",
+    "description": "Khóa sáng tạo qua mỹ thuật cho trẻ 6–10 tuổi: phát minh sinh vật, vùng đất, thời tiết, anh hùng và triển lãm thế giới tưởng tượng.",
+    "learningOutcomes": "Xây dựng thế giới tưởng tượng bằng tiếng Anh; dùng từ vựng màu sắc, cảm xúc, động vật, địa điểm; tự tin trình bày.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Color Monsters: My Feelings in Color",
+        "noiDung": "Turn paint blobs into feeling-monsters. Name colors and basic feelings.",
+        "tuVung": "color, red, blue, yellow, green, happy, sad, angry, scared, calm, monster, feeling"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "My Magic Creature: Invent an Animal",
+        "noiDung": "Mix animal parts to invent a magic creature and give it a name.",
+        "tuVung": "creature, animal, wings, tail, horns, big, small, invent, name, mix, body, describe"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "A Home for My Creature: Build a Magic Land",
+        "noiDung": "Create mountains, rivers, forests, and caves where the creature lives.",
+        "tuVung": "mountain, river, forest, cave, tree, sun, sky, in, on, under, next to, landscape"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Yummy World: Invent Magic Food",
+        "noiDung": "Design silly magical foods — rainbow pizza, chocolate clouds, and more.",
+        "tuVung": "food, pizza, cake, fruit, ice cream, sweet, sour, yummy, yucky, like, menu, invent"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Crazy Weather Machine: Design the Sky",
+        "noiDung": "Invent wild weather for the world using fun textures.",
+        "tuVung": "weather, sunny, rainy, cloudy, windy, snowy, hat, coat, boots, wear, texture, crazy"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Super Me! Design Your Hero",
+        "noiDung": "Design your superhero costume and special power.",
+        "tuVung": "hero, superhero, cape, mask, boots, belt, can, fly, jump, power, costume, strong"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "The Big Map: Put My World Together",
+        "noiDung": "Combine everything into one big map of the imaginary world.",
+        "tuVung": "map, there is, there are, place, direction, tour, symbol, key, road, path, world, combine"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Grand Opening: My World Art Gallery",
+        "noiDung": "Set up an art gallery and present the whole world in English.",
+        "tuVung": "gallery, welcome, present, thank you, ticket, sign, celebrate, young artist, show, proud, world, opening"
+      }
+    ]
+  },
+  "ballet-foundations-ballet-english-for-beginners-ages-10-15": {
+    "title": "Nền tảng ballet — Ballet & tiếng Anh cho người mới (10–15 tuổi)",
+    "description": "Ballet cơ bản cho teen 10–15 tuổi kèm thuật ngữ tiếng Anh: tư thế, plié, port de bras, nhảy và biểu diễn.",
+    "learningOutcomes": "Học kỹ thuật ballet thật với thuật ngữ tiếng Anh; biểu diễn chuỗi động tác ngắn tự tin.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Posture & Poise: The Foundations",
+        "noiDung": "Ballet posture, alignment, turnout, and ready stance with low arms.",
+        "tuVung": "posture, alignment, turnout, spine, shoulders, core, lengthen, ready, reverence, poise, stance, graceful"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Positions of the Feet: First to Fifth",
+        "noiDung": "Learn the five positions of the feet with turnout and weight placement.",
+        "tuVung": "first, second, third, fourth, fifth, heels, toes, weight, balanced, position, feet, ordinals"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Plié: The Art of Bending",
+        "noiDung": "Demi-plié and grand-plié in first and second with smooth control.",
+        "tuVung": "plié, bend, stretch, lower, rise, smooth, controlled, knees, demi, grand, count, muscle"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Port de Bras: Graceful Arms",
+        "noiDung": "Arm positions and port de bras coordinated with plié.",
+        "tuVung": "port de bras, arms, elbows, wrists, soft, round, open, graceful, flowing, carriage, breath, coordinate"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Tendu & Pointe: Stretch & Point",
+        "noiDung": "Battement tendu front, side, and back with pointed feet.",
+        "tuVung": "tendu, point, stretch, brush, articulate, front, side, back, devant, seconde, derrière, toes"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Relevé & Balance: Rise & Hold",
+        "noiDung": "Relevé onto demi-pointe, balancing, and passé balance.",
+        "tuVung": "relevé, rise, lift, balance, hold, lower, stable, steady, passé, control, effort, core"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Sauté & Traveling Steps: Jumps & Movement",
+        "noiDung": "Sauté with soft landings and chassé traveling across the floor.",
+        "tuVung": "sauté, chassé, jump, spring, land, glide, travel, light, soft, sequence, chase, movement"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Putting It Together: Combination & Reverence",
+        "noiDung": "Short combination linking learned steps performed to music with final reverence.",
+        "tuVung": "combination, link, perform, music, counts, review, proud, finish, reverence, bow, dance, celebrate"
+      }
+    ]
+  },
+  "little-ballet-stars-ballet-english-for-beginners-ages-6-10": {
+    "title": "Ngôi sao ballet nhí — Ballet & tiếng Anh cho người mới (6–10 tuổi)",
+    "description": "Ballet vui nhộn cho trẻ 6–10 tuổi với từ vựng và đếm nhịp tiếng Anh; biểu diễn ngắn cuối khóa.",
+    "learningOutcomes": "Làm quen ballet vui vẻ với đếm nhịp và từ vựng tiếng Anh; trình diễn bài múa ngắn.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Welcome to Ballet! Posture & Ready Position",
+        "noiDung": "Stand tall like a ballerina — posture, ready position, and soft arms.",
+        "tuVung": "hello, name, head, shoulders, arms, legs, feet, stand tall, ready, curtsy, ballerina, welcome"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Twinkle Toes: Pointing & Feet",
+        "noiDung": "Point and flex feet; brush foot to front and side.",
+        "tuVung": "toes, point, flex, front, side, brush, twinkle, count, wiggle, ankle, star, feet"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Bend & Stretch: Plié & First Position",
+        "noiDung": "First position and demi-plié with soft arms.",
+        "tuVung": "bend, stretch, up, down, knees, first position, plié, pizza, grow, shrink, melt, position"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Beautiful Arms: Port de Bras",
+        "noiDung": "Graceful arm positions and movements with plié.",
+        "tuVung": "arms, round, soft, open, up, circle, balloon, curtains, swan, wings, graceful, flow"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Up on Your Toes: Relevé & Balance",
+        "noiDung": "Rise onto tiptoes and balance like a flamingo.",
+        "tuVung": "rise, up, high, balance, tiptoe, freeze, wobble, flamingo, hold, relevé, steady, tall"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Hop & Jump: Sauté & Springs",
+        "noiDung": "Light ballet jumps with soft landings.",
+        "tuVung": "jump, hop, up, down, soft, light, feather, popcorn, bunny, sauté, bounce, land"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Dancing Animals: Traveling & Expression",
+        "noiDung": "Traveling steps and expressing animals and feelings.",
+        "tuVung": "walk, run, gallop, forward, around, swan, butterfly, cat, happy, sleepy, proud, animal"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Our Little Show: Dance & Perform!",
+        "noiDung": "Link steps into a short routine and mini performance with curtsy.",
+        "tuVung": "ready, count, five-six-seven-eight, end, bravo, perform, show, routine, review, proud, dance, celebrate"
+      }
+    ]
+  },
+  "acting-english-confidence-through-performance": {
+    "title": "Diễn xuất & tiếng Anh: Tự tin qua biểu diễn",
+    "description": "Xây dựng tự tin nói tiếng Anh qua diễn xuất, ứng tác và trình diễn trên sân khấu.",
+    "learningOutcomes": "Phát âm rõ và tự tin hơn; dùng tiếng Anh trong nhập vai và biểu diễn; trình bày trước khán giả.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Welcome to the Stage",
+        "noiDung": "Introduction to acting and English warm-ups. Learn greetings, voice projection, and classroom performance rules.",
+        "tuVung": "stage, actor, voice, loud, clear, hello, introduce, confidence, nervous, brave, audience, perform"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "Body Language & Emotion",
+        "noiDung": "Use face, body, and gesture to show feelings in English scenes.",
+        "tuVung": "happy, sad, angry, surprised, scared, gesture, face, body, express, feel, show, emotion"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Pronunciation & Articulation",
+        "noiDung": "Phonics and articulation drills from Amen's ESL and performing arts background.",
+        "tuVung": "sound, letter, mouth, tongue, speak, clear, repeat, listen, correct, word, stress, pronounce"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Role-Play Scenes",
+        "noiDung": "Short role-plays: at a shop, at school, meeting a friend.",
+        "tuVung": "role, scene, shop, school, friend, buy, ask, answer, please, thank you, help, conversation"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Storytelling in Character",
+        "noiDung": "Tell a short story in character with beginning, problem, and ending.",
+        "tuVung": "story, character, beginning, problem, ending, tell, once upon, suddenly, finally, imagine, create, narrate"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Improvisation Games",
+        "noiDung": "Fun improv games to build fluency and quick thinking in English.",
+        "tuVung": "improv, game, quick, think, yes, react, team, laugh, idea, spontaneous, fun, creative"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Rehearse Your Scene",
+        "noiDung": "Prepare a short group scene with lines, movement, and expression.",
+        "tuVung": "rehearse, practice, line, script, move, partner, group, ready, improve, feedback, timing, focus"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Final Performance",
+        "noiDung": "Perform scenes for the class and reflect on confidence and English growth.",
+        "tuVung": "perform, show, applause, proud, reflect, learn, grow, brave, finish, celebrate, audience, bravo"
+      }
+    ]
+  },
+  "guitar-basics-learn-english-through-music": {
+    "title": "Guitar cơ bản: Học tiếng Anh qua âm nhạc",
+    "description": "Học guitar cơ bản và từ vựng âm nhạc tiếng Anh; chơi bài đơn giản và trình diễn.",
+    "learningOutcomes": "Gọi tên bộ phận guitar và hợp âm cơ bản; làm theo hướng dẫn tiếng Anh; chơi bài đơn giản và mô tả quá trình.",
+    "teachingMethod": "Học qua thực hành, dự án nhỏ mỗi buổi và dự án cuối khóa.",
+    "expectedDuration": "8 buổi",
+    "sessions": [
+      {
+        "buoi": 1,
+        "tieuDe": "Meet the Guitar",
+        "noiDung": "Identify guitar parts and how to hold the instrument safely.",
+        "tuVung": "guitar, string, neck, body, pick, finger, hold, tune, sound, note, hand, careful"
+      },
+      {
+        "buoi": 2,
+        "tieuDe": "First Notes & Strumming",
+        "noiDung": "Practice first notes and simple down-up strumming patterns.",
+        "tuVung": "strum, up, down, rhythm, beat, slow, fast, play, listen, repeat, pattern, music"
+      },
+      {
+        "buoi": 3,
+        "tieuDe": "Easy Chords: G and C",
+        "noiDung": "Learn G and C chords with English chord names and finger placement.",
+        "tuVung": "chord, G, C, finger, press, fret, change, switch, practice, clear, buzz, position"
+      },
+      {
+        "buoi": 4,
+        "tieuDe": "Easy Chords: D and Em",
+        "noiDung": "Add D and Em chords and practice smooth changes.",
+        "tuVung": "D, Em, change, smooth, count, one, two, three, four, together, band, song"
+      },
+      {
+        "buoi": 5,
+        "tieuDe": "Sing & Play Simple Songs",
+        "noiDung": "Play and sing a simple English song with basic chords.",
+        "tuVung": "sing, song, lyric, word, melody, chorus, verse, loud, soft, together, fun, enjoy"
+      },
+      {
+        "buoi": 6,
+        "tieuDe": "Rhythm & Counting in English",
+        "noiDung": "Count beats and follow rhythm instructions in English.",
+        "tuVung": "count, beat, rhythm, tempo, start, stop, pause, rest, clap, tap, timing, measure"
+      },
+      {
+        "buoi": 7,
+        "tieuDe": "Prepare Your Mini Song",
+        "noiDung": "Choose or learn a short song and rehearse for presentation.",
+        "tuVung": "choose, rehearse, ready, practice, improve, mistake, try again, better, prepare, goal, show, proud"
+      },
+      {
+        "buoi": 8,
+        "tieuDe": "Music Showcase",
+        "noiDung": "Perform a short piece and describe what you learned in English.",
+        "tuVung": "showcase, perform, play, describe, learned, favorite, chord, song, proud, audience, thank you, music"
+      }
+    ]
+  }
+}

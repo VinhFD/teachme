@@ -195,7 +195,7 @@ export function StudentClassroomPanel({ token, activeSession = 1 }: StudentClass
                         <li key={f.file_url}>
                           <a
                             href={f.file_url}
-                            className="text-blue-600 hover:underline flex items-center gap-1"
+                            className="text-content hover:underline flex items-center gap-1"
                             target="_blank"
                             rel="noopener noreferrer"
                           >
@@ -233,7 +233,7 @@ export function StudentClassroomPanel({ token, activeSession = 1 }: StudentClass
                           <p className="font-medium text-xs">{t('assignments.student.submittedFiles')}</p>
                           {sub.files.map((f) => (
                             <li key={f.file_url}>
-                              <a href={f.file_url} className="text-blue-600 text-xs">
+                              <a href={f.file_url} className="text-content text-xs">
                                 {f.file_name}
                               </a>
                             </li>

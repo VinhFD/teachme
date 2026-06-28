@@ -10,6 +10,7 @@ import { getAttendanceStatusLabel } from '@/shared/lms';
 import { useTranslations, useLocale } from '@/contexts/locale-context';
 import { CheckCircle2, Circle, MapPin } from 'lucide-react';
 import { StudentClassroomPanel } from '@/components/learn/student-classroom-panel';
+import { StudentMeetingJoin } from '@/components/learn/student-meeting-join';
 
 interface LearnData {
   student_name: string;
@@ -67,7 +68,7 @@ export default function StudentLearnPage() {
           <Card>
             <CardContent className="py-12 text-center">
               <p className="text-red-600">{error || t('common.noData')}</p>
-              <Link href="/" className="text-blue-600 text-sm mt-4 inline-block">
+              <Link href="/" className="text-content text-sm mt-4 inline-block">
                 {t('common.backToHome')}
               </Link>
             </CardContent>
@@ -75,7 +76,7 @@ export default function StudentLearnPage() {
         ) : (
           <div className="space-y-6">
             <div>
-              <p className="text-sm text-blue-600">{t('common.hello', { name: data.student_name })}</p>
+              <p className="text-sm text-content">{t('common.hello', { name: data.student_name })}</p>
               <h1 className="text-2xl font-bold text-blue-900 mt-1">{data.course.title}</h1>
               {data.study_group && (
                 <p className="text-gray-600 mt-2 flex items-center gap-1">
@@ -122,6 +123,7 @@ export default function StudentLearnPage() {
                     ))}
                   </select>
                 </div>
+                <StudentMeetingJoin token={token} sessionNumber={activeSession} />
                 <StudentClassroomPanel token={token} activeSession={activeSession} />
               </>
             )}
@@ -155,7 +157,7 @@ export default function StudentLearnPage() {
                             <p className="font-medium text-gray-900">
                               {t('learn.sessionNumber', { number: session.session_number })}
                               {session.status && (
-                                <span className="ml-2 text-xs font-normal text-blue-600">
+                                <span className="ml-2 text-xs font-normal text-content">
                                   · {statusLabel(session.status)}
                                 </span>
                               )}

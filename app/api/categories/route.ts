@@ -6,6 +6,20 @@ import {
 import { parseLocaleParam } from '@/lib/course-translations/apply-locale';
 import { defaultLocale } from '@/lib/i18n/types';
 import { prisma } from '@/lib/prisma';
+import { PARENT_CATEGORY_I18N } from '@/prisma/data/i18n-labels';
+
+const CATEGORY_ORDER = new Map(
+  PARENT_CATEGORY_I18N.map((cat, index) => [cat.slug, index] as const)
+);
+
+function sortByDisplayOrder<T extends { slug: string }>(items: T[]): T[] {
+  return [...items].sort((a, b) => {
+    const ai = CATEGORY_ORDER.get(a.slug) ?? 999;
+    const bi = CATEGORY_ORDER.get(b.slug) ?? 999;
+    if (ai !== bi) return ai - bi;
+    return a.slug.localeCompare(b.slug);
+  });
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -36,17 +50,18 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    const allChildCategoryIds = parentCategories
-      .flatMap((p) => p.children.map((c) => c.id))
-      .filter(Boolean);
+    const allCategoryIds = parentCategories.flatMap((p) => [
+      p.id,
+      ...p.children.map((c) => c.id),
+    ]);
 
     const courseCounts =
-      allChildCategoryIds.length === 0
+      allCategoryIds.length === 0
         ? []
         : await prisma.course.groupBy({
             by: ['category_id'],
             where: {
-              category_id: { in: allChildCategoryIds },
+              category_id: { in: allCategoryIds },
               is_published: true,
             },
             _count: {
@@ -60,6 +75,7 @@ export async function GET(request: NextRequest) {
 
     const categoriesWithChildren = parentCategories
       .map((parent) => {
+        const directCount = countMap.get(parent.id) || 0;
         const children = parent.children
           .map((child) => ({
             id: child.id,
@@ -78,11 +94,8 @@ export async function GET(request: NextRequest) {
             return a.name.localeCompare(b.name, locale === 'vi' ? 'vi' : 'en');
           });
 
-        if (children.length === 0) {
-          return null;
-        }
-
-        const parentCourseCount = children.reduce((sum, child) => sum + child.courseCount, 0);
+        const parentCourseCount =
+          directCount + children.reduce((sum, child) => sum + child.courseCount, 0);
 
         return {
           id: parent.id,
@@ -95,15 +108,11 @@ export async function GET(request: NextRequest) {
           courseCount: parentCourseCount,
           children,
         };
-      })
-      .filter((item): item is NonNullable<typeof item> => item !== null)
-      .sort((a, b) => {
-        if (isOtherCategorySlug(a.slug) && !isOtherCategorySlug(b.slug)) return 1;
-        if (!isOtherCategorySlug(a.slug) && isOtherCategorySlug(b.slug)) return -1;
-        return a.name.localeCompare(b.name, locale === 'vi' ? 'vi' : 'en');
       });
 
-    return NextResponse.json(applyCategoryTreeLocale(categoriesWithChildren, locale));
+    const sorted = sortByDisplayOrder(categoriesWithChildren);
+
+    return NextResponse.json(applyCategoryTreeLocale(sorted, locale));
   } catch (error: unknown) {
     console.error('Get categories error:', error);
     const message = error instanceof Error ? error.message : 'Failed to fetch categories';

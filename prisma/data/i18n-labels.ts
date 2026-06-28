@@ -2,15 +2,15 @@
 
 export const PARENT_CATEGORY_I18N = [
   {
-    slug: 'nghe-thuat-sang-tao',
+    slug: 'my-thuat-sang-tao',
     icon: '🎨',
     en: {
-      name: 'Arts & Creativity',
-      description: 'Courses in arts, music, design, and creative skills',
+      name: 'Fine Arts & Creativity',
+      description: 'Drawing, design, video, and visual arts courses',
     },
     vi: {
-      name: 'Nghệ thuật & Sáng tạo',
-      description: 'Các khóa học về nghệ thuật và sáng tạo',
+      name: 'Mỹ thuật & Sáng tạo',
+      description: 'Các khóa học mỹ thuật, thiết kế và sáng tạo',
     },
   },
   {
@@ -18,11 +18,23 @@ export const PARENT_CATEGORY_I18N = [
     icon: '💻',
     en: {
       name: 'Technology & Programming',
-      description: 'Courses in technology, coding, and digital skills',
+      description: 'Coding, game dev, web, and digital technology courses',
     },
     vi: {
       name: 'Công nghệ & Lập trình',
-      description: 'Các khóa học về công nghệ và lập trình',
+      description: 'Các khóa học công nghệ và lập trình',
+    },
+  },
+  {
+    slug: 'am-nhac-va-van-dong',
+    icon: '🎸',
+    en: {
+      name: 'Music & Movement',
+      description: 'Music, instruments, sports, and physical activity courses',
+    },
+    vi: {
+      name: 'Âm nhạc & Vận động',
+      description: 'Các khóa học âm nhạc và vận động',
     },
   },
   {
@@ -30,72 +42,76 @@ export const PARENT_CATEGORY_I18N = [
     icon: '🛠️',
     en: {
       name: 'Life Skills',
-      description: 'Courses in everyday and personal development skills',
+      description: 'Everyday skills, communication, and personal development',
     },
     vi: {
       name: 'Kỹ năng sống',
-      description: 'Các khóa học về kỹ năng sống',
+      description: 'Các khóa học kỹ năng sống',
+    },
+  },
+  {
+    slug: 'tai-chinh-khoi-nghiep',
+    icon: '💰',
+    en: {
+      name: 'Finance & Entrepreneurship',
+      description: 'Personal finance, business, and startup skills',
+    },
+    vi: {
+      name: 'Tài chính & Khởi nghiệp',
+      description: 'Các khóa học tài chính và khởi nghiệp',
     },
   },
 ] as const;
 
-export const CHILD_CATEGORY_I18N = [
-  {
-    slug: 'lap-trinh-game',
-    parentSlug: 'cong-nghe-lap-trinh',
-    icon: '🎮',
-    en: { name: 'Game Development', description: 'Game design and programming courses' },
-    vi: { name: 'Lập trình game', description: 'Các khóa học về lập trình game' },
-  },
-  {
-    slug: 'lap-trinh-web',
-    parentSlug: 'cong-nghe-lap-trinh',
-    icon: '🌐',
-    en: { name: 'Web Development', description: 'Web and app development courses' },
-    vi: { name: 'Lập trình web', description: 'Các khóa học về lập trình web' },
-  },
-  {
-    slug: 'nhac-cu',
-    parentSlug: 'nghe-thuat-sang-tao',
-    icon: '🎸',
-    en: { name: 'Musical Instruments', description: 'Instrument and music courses' },
-    vi: { name: 'Nhạc cụ', description: 'Các khóa học về nhạc cụ' },
-  },
-  {
-    slug: 'hoi-hoa',
-    parentSlug: 'nghe-thuat-sang-tao',
-    icon: '🖼️',
-    en: { name: 'Painting & Drawing', description: 'Visual art and drawing courses' },
-    vi: { name: 'Hội họa', description: 'Các khóa học về hội họa' },
-  },
-  {
-    slug: 'thiet-ke-do-hoa',
-    parentSlug: 'nghe-thuat-sang-tao',
-    icon: '🎨',
-    en: { name: 'Graphic Design', description: 'Graphic and visual design courses' },
-    vi: { name: 'Thiết kế đồ họa', description: 'Các khóa học về thiết kế đồ họa' },
-  },
-  {
-    slug: 'nhiep-anh',
-    parentSlug: 'nghe-thuat-sang-tao',
-    icon: '📷',
-    en: { name: 'Photography & Video', description: 'Photo and video production courses' },
-    vi: { name: 'Nhiếp ảnh', description: 'Các khóa học về nhiếp ảnh và video' },
-  },
-  {
-    slug: 'quan-ly-tai-chinh-ca-nhan',
-    parentSlug: 'ky-nang-song',
-    icon: '💰',
-    en: {
-      name: 'Personal Finance',
-      description: 'Money management and financial literacy courses',
-    },
-    vi: {
-      name: 'Quản lý tài chính cá nhân',
-      description: 'Các khóa học về quản lý tài chính cá nhân',
-    },
-  },
-] as const;
+/** @deprecated Subcategories removed — courses attach to parent categories directly. */
+export const CHILD_CATEGORY_I18N = [] as const;
+
+/** Map old category slug → new parent slug (for DB migration). */
+export const LEGACY_CATEGORY_SLUG_MAP: Record<string, string> = {
+  'nghe-thuat-sang-tao': 'my-thuat-sang-tao',
+  'hoi-hoa': 'my-thuat-sang-tao',
+  'thiet-ke-do-hoa': 'my-thuat-sang-tao',
+  'nhiep-anh': 'my-thuat-sang-tao',
+  'nghe-thuat-khac': 'my-thuat-sang-tao',
+  'lap-trinh-game': 'cong-nghe-lap-trinh',
+  'lap-trinh-web': 'cong-nghe-lap-trinh',
+  'lap-trinh-mobile': 'cong-nghe-lap-trinh',
+  ai: 'cong-nghe-lap-trinh',
+  'khoa-hoc-du-lieu': 'cong-nghe-lap-trinh',
+  'cong-nghe-khac': 'cong-nghe-lap-trinh',
+  'tin-hoc-van-phong': 'cong-nghe-lap-trinh',
+  'thiet-ke-ui-ux': 'cong-nghe-lap-trinh',
+  'nhac-cu': 'am-nhac-va-van-dong',
+  'am-nhac': 'am-nhac-va-van-dong',
+  yoga: 'am-nhac-va-van-dong',
+  'the-duc': 'am-nhac-va-van-dong',
+  'vo-thuat': 'am-nhac-va-van-dong',
+  'boi-loi': 'am-nhac-va-van-dong',
+  'nhay-mua': 'am-nhac-va-van-dong',
+  'chay-bo': 'am-nhac-va-van-dong',
+  'dap-xe': 'am-nhac-va-van-dong',
+  'bong-da': 'am-nhac-va-van-dong',
+  'bong-ro': 'am-nhac-va-van-dong',
+  tennis: 'am-nhac-va-van-dong',
+  'cau-long': 'am-nhac-va-van-dong',
+  pickleball: 'am-nhac-va-van-dong',
+  'the-thao-khac': 'am-nhac-va-van-dong',
+  'quan-ly-tai-chinh-ca-nhan': 'tai-chinh-khoi-nghiep',
+  'kinh-doanh': 'tai-chinh-khoi-nghiep',
+  marketing: 'tai-chinh-khoi-nghiep',
+  'tai-chinh': 'tai-chinh-khoi-nghiep',
+  'ky-nang-mem': 'tai-chinh-khoi-nghiep',
+  'khoi-nghiep': 'tai-chinh-khoi-nghiep',
+  'kinh-doanh-khac': 'tai-chinh-khoi-nghiep',
+  'sua-chua': 'ky-nang-song',
+  'may-va': 'ky-nang-song',
+  'don-dep': 'ky-nang-song',
+  'ky-nang-song-doc-lap': 'ky-nang-song',
+  'so-cuu': 'ky-nang-song',
+  'quan-ly-thoi-gian': 'ky-nang-song',
+  'giao-tiep': 'ky-nang-song',
+  'ky-nang-song-khac': 'ky-nang-song',
+};
 
 /** Vietnamese title from docx → English course title */
 export const COURSE_TITLE_EN: Record<string, string> = {
@@ -107,6 +123,18 @@ export const COURSE_TITLE_EN: Record<string, string> = {
   'Thiết kế đồ hoạ cơ bản': 'Graphic Design Basics',
   'Thiết kế Video cơ bản': 'Video Production Basics',
   'Tài chính cá nhân cho trẻ em': 'Personal Finance for Kids',
+};
+
+/** Vietnamese docx title → parent category slug */
+export const COURSE_CATEGORY_SLUG: Record<string, string> = {
+  'Lập trình Roblox cơ bản': 'cong-nghe-lap-trinh',
+  'Lập trình kéo thả Scratch': 'cong-nghe-lap-trinh',
+  'Làm một Website bằng Cursor AI': 'cong-nghe-lap-trinh',
+  'Guitar cơ bản': 'am-nhac-va-van-dong',
+  'Vẽ cơ bản': 'my-thuat-sang-tao',
+  'Thiết kế đồ hoạ cơ bản': 'my-thuat-sang-tao',
+  'Thiết kế Video cơ bản': 'my-thuat-sang-tao',
+  'Tài chính cá nhân cho trẻ em': 'tai-chinh-khoi-nghiep',
 };
 
 export const EN_GRAMMAR_SESSIONS = [

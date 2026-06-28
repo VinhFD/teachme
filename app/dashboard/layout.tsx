@@ -96,7 +96,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           {/* Logo */}
           <div className="p-6 border-b border-gray-200">
             <Logo size="md" showText={false} />
-            <p className="text-sm text-blue-500 mt-2">{t('common.dashboard')}</p>
+            <p className="text-sm text-content-muted mt-2">{t('common.dashboard')}</p>
           </div>
 
           {/* Navigation */}
@@ -112,7 +112,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
                   href={item.href}
                   className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
                     isActive
-                      ? 'bg-blue-50 text-blue-600 font-medium'
+                      ? 'bg-blue-50 text-content font-medium'
                       : 'text-blue-700 hover:bg-gray-50'
                   }`}
                 >
@@ -127,7 +127,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
           <div className="p-4 border-t border-gray-200">
             <div className="mb-3">
               <p className="text-sm font-medium text-blue-900">{user?.email}</p>
-              <p className="text-xs text-blue-500 capitalize">{user?.role}</p>
+              <p className="text-xs text-content-muted capitalize">{user?.role}</p>
             </div>
             <Button
               onClick={handleLogout}
@@ -158,7 +158,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             </button>
             <div className="flex items-center space-x-4">
               <LocaleSwitcher />
-              <Link href="/" className="text-sm text-blue-600 hover:text-blue-700">
+              <Link href="/" className="text-sm text-blue-700 hover:text-blue-800">
                 {t('nav.dashboard.backToHome')}
               </Link>
             </div>

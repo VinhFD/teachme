@@ -1,0 +1,285 @@
+[
+  {
+    "email": "ethan@teachme.com",
+    "name": "Ethan",
+    "nationality": "International",
+    "teachingLocations": ["Hanoi, Vietnam"],
+    "bio": "TeachMe Skills instructor based in Hanoi — filmmaking and fitness courses for teens, taught in English with practical hands-on activities.",
+    "courses": [
+      {
+        "title": "Basics of Filming with a Camera",
+        "categorySlug": "my-thuat-sang-tao",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "Students learn camera handling, shots, angles, movement, lighting, sound, planning and filming through simple English and practical activities.",
+        "learningOutcomes": "Use a camera safely; film steady shots; use basic shot types; use light and sound; create a short video.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "Meet the Camera", "noiDung": "Identify camera parts and hold the camera. Demo and pair practice. Homework: record 10 seconds.", "tuVung": "camera, lens, screen, grip, button, record, viewfinder, strap, battery, memory, hold, steady" },
+          { "buoi": 2, "tieuDe": "Hold the Camera", "noiDung": "Steady handling and filming without shake. Practice filming clips. Homework: film 3 steady clips.", "tuVung": "steady, shake, elbow, support, frame, clip, smooth, balance, posture, focus, stable, movement" },
+          { "buoi": 3, "tieuDe": "Camera Shots", "noiDung": "Wide, medium, and close-up shots. Shot challenge activity. Homework: take 3 examples.", "tuVung": "wide shot, medium shot, close-up, distance, subject, frame, zoom, detail, scene, portrait, landscape, angle" },
+          { "buoi": 4, "tieuDe": "Camera Angles", "noiDung": "High, eye-level, and low angles. Angle practice. Homework: photograph 3 angles.", "tuVung": "high angle, low angle, eye level, perspective, look up, look down, dramatic, normal, tilt, position, viewpoint, creative" },
+          { "buoi": 5, "tieuDe": "Camera Movement", "noiDung": "Pan, tilt, and tracking movement. Movement drills. Homework: practice smooth pan.", "tuVung": "pan, tilt, track, follow, move, slide, rotate, smooth, slow, fast, direction, flow" },
+          { "buoi": 6, "tieuDe": "Light and Sound", "noiDung": "Good lighting and clear audio. Compare indoor and outdoor clips. Homework: film indoors and outdoors.", "tuVung": "light, dark, bright, shadow, audio, microphone, noise, quiet, loud, clear, indoor, outdoor" },
+          { "buoi": 7, "tieuDe": "Plan a Video", "noiDung": "Storyboard and plan a short video. Group planning activity. Homework: finish storyboard.", "tuVung": "storyboard, plan, scene, script, idea, order, beginning, middle, end, sketch, sequence, prepare" },
+          { "buoi": 8, "tieuDe": "Film and Share", "noiDung": "Produce and present a short video. Final project presentation.", "tuVung": "film, edit, share, present, project, final, audience, feedback, proud, complete, show, celebrate" }
+        ]
+      },
+      {
+        "title": "Basics of Exercise and Strength Training with Household Items",
+        "categorySlug": "am-nhac-va-van-dong",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "Secondary students (12–16) learn to exercise safely using household items for strength training while building English fitness vocabulary.",
+        "learningOutcomes": "Name basic muscles and exercises; exercise safely; use household items for strength; count reps and sets; create a simple workout plan.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "What Is Exercise?", "noiDung": "Why exercise is good; name common exercises; follow simple commands. Warm-up, pair practice, cool down.", "tuVung": "exercise, strong, healthy, walk, run, jump, push, pull, move, body, energy, active" },
+          { "buoi": 2, "tieuDe": "Safety First", "noiDung": "Warm up, cool down, and exercise safely. Safe vs not safe activity.", "tuVung": "warm up, cool down, water, breathe, slow, fast, safe, careful, stretch, rest, injury, careful" },
+          { "buoi": 3, "tieuDe": "Legs and Core", "noiDung": "Chair squat 10 reps, lunge 8 each leg, plank 20 seconds.", "tuVung": "legs, core, stand, bend, hold, squat, lunge, plank, muscles, knees, balance, strength" },
+          { "buoi": 4, "tieuDe": "Arms and Shoulders", "noiDung": "Water bottle curls, shoulder press, front raise — 10 reps each.", "tuVung": "arms, shoulders, bottle, curl, press, raise, lift, repeat, weight, bottle, muscle, flex" },
+          { "buoi": 5, "tieuDe": "Back and Pulling", "noiDung": "Backpack row, towel row, and superman hold exercises.", "tuVung": "back, pull, row, backpack, towel, superman, hold, squeeze, posture, spine, grip, control" },
+          { "buoi": 6, "tieuDe": "Full Body Workout", "noiDung": "Circuit: squat, bottle press, row, plank, march — 30 seconds each, 3 rounds.", "tuVung": "circuit, round, timer, full body, march, sequence, rest, repeat, challenge, pace, finish, strong" },
+          { "buoi": 7, "tieuDe": "Build Your Workout", "noiDung": "Learn sets, reps, and rest. Design a 3-exercise workout with 2 sets of 10 reps.", "tuVung": "set, rep, rest, plan, design, count, number, goal, routine, schedule, track, improve" },
+          { "buoi": 8, "tieuDe": "Final Challenge", "noiDung": "Complete workout, reflect on learning, assess safe exercise and English vocabulary.", "tuVung": "challenge, reflect, assess, progress, proud, complete, review, vocabulary, confident, healthy, finish, celebrate" }
+        ]
+      }
+    ]
+  },
+  {
+    "email": "mahmoud.abdo.kotb@gmail.com",
+    "name": "Mahmoud Kotb",
+    "nickname": "Mick",
+    "nationality": "Egyptian",
+    "languages": ["English", "Arabic"],
+    "skills": [
+      "CELTA-certified English teaching",
+      "Life skills & curriculum development",
+      "Smart gardening & sustainability",
+      "Home remedies & natural DIY",
+      "Upcycling & creative reuse",
+      "Gardening, cooking & hands-on DIY",
+      "Student safety & emergency response",
+      "PADI diving instruction"
+    ],
+    "teachingLocations": ["Hanoi, Vietnam"],
+    "availableTeachingSlots": [
+      "Mon 9:00-11:00",
+      "Wed 14:00-16:00",
+      "Sat 10:00-12:00"
+    ],
+    "bio": "Mahmoud Kotb (Mick) is a CELTA-certified educator with over eight years of experience in international schools, teaching English, Arabic as a foreign language, and Social Studies to primary and middle school students. He builds student-centered classrooms on respect, structure, and real-world learning. His background as a PADI Open Water Scuba Instructor has strengthened his ability to communicate clearly, adapt to different learning styles, and stay calm under pressure. Based in Hanoi, Mahmoud brings hands-on passions — gardening, cooking, and DIY — into his English-through-skills courses on smart gardening, home remedies, and upcycling.",
+    "courses": [
+      {
+        "title": "Smart Gardening: English Through DIY Skills",
+        "categorySlug": "ky-nang-song",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "Learn smart gardening skills while building English vocabulary for tools, plants, and sustainable food growing.",
+        "learningOutcomes": "Grow vegetables from waste; harvest potatoes multiple times; control vegetable growth; use 20+ gardening words in simple sentences.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "Introduction to Smart Gardening", "noiDung": "Overview of smart gardening and sustainability. Learn that food waste can become new food.", "tuVung": "garden, plant, grow, soil, seed, waste, reuse, save, money, food, green, nature" },
+          { "buoi": 2, "tieuDe": "Garden Tools and Vocabulary", "noiDung": "Name tools and follow 4-step planting instructions.", "tuVung": "trowel, pot, soil, scissors, watering can, container, tool, bucket, gloves, rake, shovel, spray" },
+          { "buoi": 3, "tieuDe": "Growing from Onion and Lettuce Scraps", "noiDung": "Plant onion root ends and lettuce bases. Practice nouns and verbs.", "tuVung": "onion, lettuce, root, stem, leaf, water, sunlight, cut, plant, grow, scrap, base" },
+          { "buoi": 4, "tieuDe": "Growing Potatoes from Scraps", "noiDung": "Use potato pieces with eyes to grow new plants.", "tuVung": "potato, eyes, sprout, bury, depth, row, hill, tuber, harvest, eyes, chunk, plant" },
+          { "buoi": 5, "tieuDe": "Water, Sunlight, and Care", "noiDung": "Water plants correctly and place them for sunlight.", "tuVung": "water, sunlight, shade, dry, wet, pour, sprinkle, morning, afternoon, care, check, healthy" },
+          { "buoi": 6, "tieuDe": "Harvesting Potatoes Multiple Times", "noiDung": "Learn how to harvest potatoes from the same plant more than once.", "tuVung": "harvest, dig, pick, ripe, ready, basket, store, again, repeat, yield, crop, collect" },
+          { "buoi": 7, "tieuDe": "Controlling Vegetable Growth", "noiDung": "Prune, space, and manage plant growth for better results.", "tuVung": "control, trim, prune, space, thin, support, stake, tie, spread, limit, manage, shape" },
+          { "buoi": 8, "tieuDe": "Garden Project and Presentation", "noiDung": "Present your garden project using 2–3 simple sentences about the process.", "tuVung": "present, describe, explain, process, result, proud, share, project, steps, finally, because, show" }
+        ]
+      },
+      {
+        "title": "Home Remedies: English Through Natural DIY",
+        "categorySlug": "ky-nang-song",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "Make natural home remedies while learning English recipe vocabulary and reducing plastic packaging waste.",
+        "learningOutcomes": "Make immunity shots, acne cream, natural toothpaste, and flu remedies; read and follow simple 5-step recipes.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "Introduction to Home Remedies", "noiDung": "Why natural products reduce plastic waste from store-bought items.", "tuVung": "natural, remedy, homemade, plastic, packaging, waste, healthy, safe, ingredient, kitchen, simple, clean" },
+          { "buoi": 2, "tieuDe": "Tools and Kitchen Vocabulary", "noiDung": "Learn tool names: grater, knife, bowl, spoon, jar, blender.", "tuVung": "grater, knife, bowl, spoon, jar, blender, cup, measure, pour, mix, store, label" },
+          { "buoi": 3, "tieuDe": "Immunity Shots", "noiDung": "Make immunity shots with ginger, lemon, honey, and turmeric.", "tuVung": "ginger, lemon, honey, turmeric, immunity, shot, peel, grate, squeeze, blend, strong, boost" },
+          { "buoi": 4, "tieuDe": "Natural Acne Cream", "noiDung": "Mix natural ingredients for a simple acne cream.", "tuVung": "acne, cream, coconut oil, skin, apply, gentle, mix, stir, jar, dab, smooth, natural" },
+          { "buoi": 5, "tieuDe": "Natural Toothpaste", "noiDung": "Make toothpaste with baking soda and mint.", "tuVung": "toothpaste, baking soda, mint, brush, teeth, fresh, paste, grind, store, daily, clean, fluoride-free" },
+          { "buoi": 6, "tieuDe": "Flu Remedy", "noiDung": "Prepare a warm flu remedy with garlic, onion, and water.", "tuVung": "flu, garlic, onion, water, boil, simmer, steam, throat, cough, warm, sip, recover" },
+          { "buoi": 7, "tieuDe": "Recipe Reading and Safety", "noiDung": "Read and follow a simple 5-step recipe. Discuss safety and storage.", "tuVung": "recipe, step, first, then, next, finally, safety, store, fridge, label, adult, careful" },
+          { "buoi": 8, "tieuDe": "Remedy Portfolio", "noiDung": "Present your favorite remedy and explain the process in 2–3 sentences.", "tuVung": "present, favorite, explain, because, ingredient, benefit, make, share, proud, review, choose, describe" }
+        ]
+      },
+      {
+        "title": "Upcycling: English Through Creative Reuse",
+        "categorySlug": "ky-nang-song",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "Reuse vegetable peels, plastic waste, and household items while learning about plastic pollution and creative reuse.",
+        "learningOutcomes": "Reuse materials creatively; understand plastic waste impact; write 3–4 sentences describing creations.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "Introduction to Upcycling", "noiDung": "Learn about plastic waste and damage to our planet and how to prevent it.", "tuVung": "upcycle, reuse, recycle, plastic, waste, planet, pollution, reduce, save, earth, trash, protect" },
+          { "buoi": 2, "tieuDe": "Tools for Creative Reuse", "noiDung": "Scissors, glue, paintbrush, tape, ruler, marker — tool vocabulary.", "tuVung": "scissors, glue, paintbrush, tape, ruler, marker, cut, stick, measure, draw, tool, craft" },
+          { "buoi": 3, "tieuDe": "Vegetable Peels for Natural Dye", "noiDung": "Use vegetable peels for natural paint and dye in projects.", "tuVung": "peel, onion skin, beet, dye, color, boil, strain, natural, pigment, fabric, soak, stain" },
+          { "buoi": 4, "tieuDe": "Reusing Plastic Bottles", "noiDung": "Turn plastic bottles into useful household items.", "tuVung": "bottle, plastic, cut, hole, planter, funnel, storage, cap, label, shape, transform, useful" },
+          { "buoi": 5, "tieuDe": "Reusing Jars, Boxes, and Bags", "noiDung": "Reuse jars, boxes, wrappers, and containers creatively.", "tuVung": "jar, box, paper, wrapper, container, bag, organize, decorate, lid, stack, store, repurpose" },
+          { "buoi": 6, "tieuDe": "Build Household Items from Waste", "noiDung": "Build simple household items from materials you usually throw away.", "tuVung": "build, create, household, item, shelf, holder, lamp, desk, sturdy, design, plan, assemble" },
+          { "buoi": 7, "tieuDe": "Decorate and Personalize", "noiDung": "Paint, fold, glue, and decorate upcycled creations.", "tuVung": "paint, fold, glue, decorate, pattern, color, creative, unique, style, finish, polish, detail" },
+          { "buoi": 8, "tieuDe": "Final Upcycling Project", "noiDung": "Present creation and write 3–4 sentences describing what you made and why.", "tuVung": "present, describe, creation, because, material, proud, show, explain, write, sentence, reuse, celebrate" }
+        ]
+      }
+    ]
+  },
+  {
+    "email": "kseniyasmirnovawork@gmail.com",
+    "name": "Kseniya Smirnova",
+    "nickname": "Teacher Nia",
+    "nationality": "Belarusian",
+    "languages": ["English", "Russian", "Polish"],
+    "skills": [
+      "TESOL-certified ESL teaching",
+      "Kindergarten & young learners English",
+      "Art, design & creative portfolio courses",
+      "Ballet & rhythmic gymnastics coaching",
+      "Video editing (Premiere Pro, CapCut)",
+      "UGC & on-camera performance",
+      "Educational content & storytelling",
+      "Teaching children & teens"
+    ],
+    "teachingLocations": ["Ho Chi Minh City, Vietnam"],
+    "availableTeachingSlots": [
+      "Mon 9:00-11:00",
+      "Wed 14:00-16:00",
+      "Sat 10:00-12:00"
+    ],
+    "bio": "Hi, I'm Teacher Nia! TESOL-certified ESL teacher and creative educator based in Ho Chi Minh City. I hold a Bachelor's in Film & TV Production Management and trained at choreography school for over seven years. I teach English through art, ballet, and movement — and I also work as a rhythmic gymnastics coach, video editor, and actress for children's educational content. I love helping students build confidence by making, dancing, performing, and presenting their work in English. My classes are hands-on, playful, and full of imagination for children and teens.",
+    "courses": [
+      {
+        "title": "Visual Voice — Tell Your Story Through Art & Design",
+        "categorySlug": "my-thuat-sang-tao",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "A beginner-friendly Art & Design course for teens aged 10–15 — symbolic self-portraits, characters, comics, typography, posters, photography, and a final exhibition.",
+        "learningOutcomes": "Create a creative portfolio; describe work in English; present with an artist statement at a final exhibition.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "This Is Me: Symbolic Self-Portrait", "noiDung": "Creative self-portrait with symbols, colors, and words. Present 3 things about yourself.", "tuVung": "portrait, symbol, color, personality, interest, represent, creative, outline, collage, describe, proud, identity" },
+          { "buoi": 2, "tieuDe": "Character Creator: Design an Original Character", "noiDung": "Design and name an original character with appearance and personality.", "tuVung": "character, appearance, personality, name, design, cartoon, manga, shape, template, profile, backstory, introduce" },
+          { "buoi": 3, "tieuDe": "Comic Strip: Tell a Story in Pictures", "noiDung": "Create a 3–6 panel comic with beginning, problem, and ending.", "tuVung": "comic, panel, story, dialogue, speech bubble, first, then, suddenly, finally, past simple, sequence, tell" },
+          { "buoi": 4, "tieuDe": "Word Art: Typography & Street Style", "noiDung": "Design a meaningful word or motto in creative lettering or graffiti style.", "tuVung": "typography, lettering, graffiti, word, motto, believe, message, block, bubble, style, opinion, express" },
+          { "buoi": 5, "tieuDe": "Poster Power: Design a Poster", "noiDung": "Design a persuasive poster for a film, event, band, or cause.", "tuVung": "poster, persuade, advertise, imperative, layout, collage, pitch, audience, call to action, bold, title, convince" },
+          { "buoi": 6, "tieuDe": "Through the Lens: Photography & Composition", "noiDung": "Create striking images using composition and mood with a camera or mood board.", "tuVung": "photography, composition, foreground, background, light, mood, rule of thirds, frame, compare, describe, image, lens" },
+          { "buoi": 7, "tieuDe": "Cover Story: Album Cover & Personal Brand", "noiDung": "Design an album cover and simple personal logo that communicate style.", "tuVung": "album, cover, logo, brand, style, symbolism, minimalist, genre, artist, represent, colors, design" },
+          { "buoi": 8, "tieuDe": "The Exhibition: Showcase & Artist Statement", "noiDung": "Curate portfolio and present with a spoken artist statement at final exhibition.", "tuVung": "exhibition, portfolio, artist statement, curate, present, proud, feedback, celebrate, reflect, showcase, display, certificate" }
+        ]
+      },
+      {
+        "title": "Welcome to My World! — Create Your Own Magic World Through Art & English",
+        "categorySlug": "my-thuat-sang-tao",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "A creative English-through-Art course for children aged 6–10 — invent creatures, magic lands, foods, weather, heroes, and present a world gallery.",
+        "learningOutcomes": "Build an imaginary world in English; use colors, feelings, animals, and places vocabulary; present with confidence.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "Color Monsters: My Feelings in Color", "noiDung": "Turn paint blobs into feeling-monsters. Name colors and basic feelings.", "tuVung": "color, red, blue, yellow, green, happy, sad, angry, scared, calm, monster, feeling" },
+          { "buoi": 2, "tieuDe": "My Magic Creature: Invent an Animal", "noiDung": "Mix animal parts to invent a magic creature and give it a name.", "tuVung": "creature, animal, wings, tail, horns, big, small, invent, name, mix, body, describe" },
+          { "buoi": 3, "tieuDe": "A Home for My Creature: Build a Magic Land", "noiDung": "Create mountains, rivers, forests, and caves where the creature lives.", "tuVung": "mountain, river, forest, cave, tree, sun, sky, in, on, under, next to, landscape" },
+          { "buoi": 4, "tieuDe": "Yummy World: Invent Magic Food", "noiDung": "Design silly magical foods — rainbow pizza, chocolate clouds, and more.", "tuVung": "food, pizza, cake, fruit, ice cream, sweet, sour, yummy, yucky, like, menu, invent" },
+          { "buoi": 5, "tieuDe": "Crazy Weather Machine: Design the Sky", "noiDung": "Invent wild weather for the world using fun textures.", "tuVung": "weather, sunny, rainy, cloudy, windy, snowy, hat, coat, boots, wear, texture, crazy" },
+          { "buoi": 6, "tieuDe": "Super Me! Design Your Hero", "noiDung": "Design your superhero costume and special power.", "tuVung": "hero, superhero, cape, mask, boots, belt, can, fly, jump, power, costume, strong" },
+          { "buoi": 7, "tieuDe": "The Big Map: Put My World Together", "noiDung": "Combine everything into one big map of the imaginary world.", "tuVung": "map, there is, there are, place, direction, tour, symbol, key, road, path, world, combine" },
+          { "buoi": 8, "tieuDe": "Grand Opening: My World Art Gallery", "noiDung": "Set up an art gallery and present the whole world in English.", "tuVung": "gallery, welcome, present, thank you, ticket, sign, celebrate, young artist, show, proud, world, opening" }
+        ]
+      },
+      {
+        "title": "Ballet Foundations — Ballet & English for Beginners (Ages 10–15)",
+        "categorySlug": "am-nhac-va-van-dong",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "Beginner ballet for teens aged 10–15 with English — posture, positions, plié, port de bras, tendu, relevé, jumps, and a final combination.",
+        "learningOutcomes": "Learn real ballet technique with English terms; perform a short combination with confidence.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "Posture & Poise: The Foundations", "noiDung": "Ballet posture, alignment, turnout, and ready stance with low arms.", "tuVung": "posture, alignment, turnout, spine, shoulders, core, lengthen, ready, reverence, poise, stance, graceful" },
+          { "buoi": 2, "tieuDe": "Positions of the Feet: First to Fifth", "noiDung": "Learn the five positions of the feet with turnout and weight placement.", "tuVung": "first, second, third, fourth, fifth, heels, toes, weight, balanced, position, feet, ordinals" },
+          { "buoi": 3, "tieuDe": "Plié: The Art of Bending", "noiDung": "Demi-plié and grand-plié in first and second with smooth control.", "tuVung": "plié, bend, stretch, lower, rise, smooth, controlled, knees, demi, grand, count, muscle" },
+          { "buoi": 4, "tieuDe": "Port de Bras: Graceful Arms", "noiDung": "Arm positions and port de bras coordinated with plié.", "tuVung": "port de bras, arms, elbows, wrists, soft, round, open, graceful, flowing, carriage, breath, coordinate" },
+          { "buoi": 5, "tieuDe": "Tendu & Pointe: Stretch & Point", "noiDung": "Battement tendu front, side, and back with pointed feet.", "tuVung": "tendu, point, stretch, brush, articulate, front, side, back, devant, seconde, derrière, toes" },
+          { "buoi": 6, "tieuDe": "Relevé & Balance: Rise & Hold", "noiDung": "Relevé onto demi-pointe, balancing, and passé balance.", "tuVung": "relevé, rise, lift, balance, hold, lower, stable, steady, passé, control, effort, core" },
+          { "buoi": 7, "tieuDe": "Sauté & Traveling Steps: Jumps & Movement", "noiDung": "Sauté with soft landings and chassé traveling across the floor.", "tuVung": "sauté, chassé, jump, spring, land, glide, travel, light, soft, sequence, chase, movement" },
+          { "buoi": 8, "tieuDe": "Putting It Together: Combination & Reverence", "noiDung": "Short combination linking learned steps performed to music with final reverence.", "tuVung": "combination, link, perform, music, counts, review, proud, finish, reverence, bow, dance, celebrate" }
+        ]
+      },
+      {
+        "title": "Little Ballet Stars — Ballet & English for Beginners (Ages 6–10)",
+        "categorySlug": "am-nhac-va-van-dong",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "Beginner ballet for children aged 6–10 with playful English — posture, pointing, plié, arms, balance, jumps, animals, and a mini performance.",
+        "learningOutcomes": "Learn joyful ballet basics with English counting and vocabulary; perform a short routine with a curtsy.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "Welcome to Ballet! Posture & Ready Position", "noiDung": "Stand tall like a ballerina — posture, ready position, and soft arms.", "tuVung": "hello, name, head, shoulders, arms, legs, feet, stand tall, ready, curtsy, ballerina, welcome" },
+          { "buoi": 2, "tieuDe": "Twinkle Toes: Pointing & Feet", "noiDung": "Point and flex feet; brush foot to front and side.", "tuVung": "toes, point, flex, front, side, brush, twinkle, count, wiggle, ankle, star, feet" },
+          { "buoi": 3, "tieuDe": "Bend & Stretch: Plié & First Position", "noiDung": "First position and demi-plié with soft arms.", "tuVung": "bend, stretch, up, down, knees, first position, plié, pizza, grow, shrink, melt, position" },
+          { "buoi": 4, "tieuDe": "Beautiful Arms: Port de Bras", "noiDung": "Graceful arm positions and movements with plié.", "tuVung": "arms, round, soft, open, up, circle, balloon, curtains, swan, wings, graceful, flow" },
+          { "buoi": 5, "tieuDe": "Up on Your Toes: Relevé & Balance", "noiDung": "Rise onto tiptoes and balance like a flamingo.", "tuVung": "rise, up, high, balance, tiptoe, freeze, wobble, flamingo, hold, relevé, steady, tall" },
+          { "buoi": 6, "tieuDe": "Hop & Jump: Sauté & Springs", "noiDung": "Light ballet jumps with soft landings.", "tuVung": "jump, hop, up, down, soft, light, feather, popcorn, bunny, sauté, bounce, land" },
+          { "buoi": 7, "tieuDe": "Dancing Animals: Traveling & Expression", "noiDung": "Traveling steps and expressing animals and feelings.", "tuVung": "walk, run, gallop, forward, around, swan, butterfly, cat, happy, sleepy, proud, animal" },
+          { "buoi": 8, "tieuDe": "Our Little Show: Dance & Perform!", "noiDung": "Link steps into a short routine and mini performance with curtsy.", "tuVung": "ready, count, five-six-seven-eight, end, bravo, perform, show, routine, review, proud, dance, celebrate" }
+        ]
+      }
+    ]
+  },
+  {
+    "email": "amenallaharbi2@gmail.com",
+    "name": "Amen Allah Arbi",
+    "nickname": "Amen",
+    "nationality": "International",
+    "languages": ["English", "Arabic", "French"],
+    "skills": [
+      "TEFL-certified ESL teaching",
+      "Pronunciation & phonics",
+      "Acting & stage confidence",
+      "Guitar & music-based English",
+      "IELTS/TOEFL preparation",
+      "Interactive speaking practice"
+    ],
+    "teachingLocations": ["Hanoi, Vietnam"],
+    "availableTeachingSlots": [
+      "Mon 9:00-11:00",
+      "Tue 14:00-16:00",
+      "Thu 18:00-20:00"
+    ],
+    "bio": "Amen Allah Arbi is a TEFL-certified ESL teacher with more than three years of experience teaching children, teens, and adults across Vietnam and online. He specializes in pronunciation, phonics, speaking accuracy, and building confidence through interactive, student-centered lessons. Amen has taught at language centers and public schools in Vietnam and brings a creative background in acting and guitar into his classes. Based in Hanoi, he designs engaging activities that help learners express themselves freely while developing fluency, vocabulary, and real-life communication skills.",
+    "courses": [
+      {
+        "title": "Acting & English: Confidence Through Performance",
+        "categorySlug": "my-thuat-sang-tao",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "Build English speaking confidence through acting, improvisation, and stage performance — for learners who want to express themselves more freely in English.",
+        "learningOutcomes": "Speak with clearer pronunciation and confidence; use English in role-play and performance; present ideas to an audience.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "Welcome to the Stage", "noiDung": "Introduction to acting and English warm-ups. Learn greetings, voice projection, and classroom performance rules.", "tuVung": "stage, actor, voice, loud, clear, hello, introduce, confidence, nervous, brave, audience, perform" },
+          { "buoi": 2, "tieuDe": "Body Language & Emotion", "noiDung": "Use face, body, and gesture to show feelings in English scenes.", "tuVung": "happy, sad, angry, surprised, scared, gesture, face, body, express, feel, show, emotion" },
+          { "buoi": 3, "tieuDe": "Pronunciation & Articulation", "noiDung": "Phonics and articulation drills from Amen's ESL and performing arts background.", "tuVung": "sound, letter, mouth, tongue, speak, clear, repeat, listen, correct, word, stress, pronounce" },
+          { "buoi": 4, "tieuDe": "Role-Play Scenes", "noiDung": "Short role-plays: at a shop, at school, meeting a friend.", "tuVung": "role, scene, shop, school, friend, buy, ask, answer, please, thank you, help, conversation" },
+          { "buoi": 5, "tieuDe": "Storytelling in Character", "noiDung": "Tell a short story in character with beginning, problem, and ending.", "tuVung": "story, character, beginning, problem, ending, tell, once upon, suddenly, finally, imagine, create, narrate" },
+          { "buoi": 6, "tieuDe": "Improvisation Games", "noiDung": "Fun improv games to build fluency and quick thinking in English.", "tuVung": "improv, game, quick, think, yes, react, team, laugh, idea, spontaneous, fun, creative" },
+          { "buoi": 7, "tieuDe": "Rehearse Your Scene", "noiDung": "Prepare a short group scene with lines, movement, and expression.", "tuVung": "rehearse, practice, line, script, move, partner, group, ready, improve, feedback, timing, focus" },
+          { "buoi": 8, "tieuDe": "Final Performance", "noiDung": "Perform scenes for the class and reflect on confidence and English growth.", "tuVung": "perform, show, applause, proud, reflect, learn, grow, brave, finish, celebrate, audience, bravo" }
+        ]
+      },
+      {
+        "title": "Guitar Basics: Learn English Through Music",
+        "categorySlug": "am-nhac-va-van-dong",
+        "sourceLocale": "en",
+        "sessionCount": 8,
+        "description": "Learn beginner guitar while building English music vocabulary — chords, rhythm, songs, and simple performance skills.",
+        "learningOutcomes": "Name guitar parts and basic chords; follow English instructions; play a simple song and describe the process in English.",
+        "sessions": [
+          { "buoi": 1, "tieuDe": "Meet the Guitar", "noiDung": "Identify guitar parts and how to hold the instrument safely.", "tuVung": "guitar, string, neck, body, pick, finger, hold, tune, sound, note, hand, careful" },
+          { "buoi": 2, "tieuDe": "First Notes & Strumming", "noiDung": "Practice first notes and simple down-up strumming patterns.", "tuVung": "strum, up, down, rhythm, beat, slow, fast, play, listen, repeat, pattern, music" },
+          { "buoi": 3, "tieuDe": "Easy Chords: G and C", "noiDung": "Learn G and C chords with English chord names and finger placement.", "tuVung": "chord, G, C, finger, press, fret, change, switch, practice, clear, buzz, position" },
+          { "buoi": 4, "tieuDe": "Easy Chords: D and Em", "noiDung": "Add D and Em chords and practice smooth changes.", "tuVung": "D, Em, change, smooth, count, one, two, three, four, together, band, song" },
+          { "buoi": 5, "tieuDe": "Sing & Play Simple Songs", "noiDung": "Play and sing a simple English song with basic chords.", "tuVung": "sing, song, lyric, word, melody, chorus, verse, loud, soft, together, fun, enjoy" },
+          { "buoi": 6, "tieuDe": "Rhythm & Counting in English", "noiDung": "Count beats and follow rhythm instructions in English.", "tuVung": "count, beat, rhythm, tempo, start, stop, pause, rest, clap, tap, timing, measure" },
+          { "buoi": 7, "tieuDe": "Prepare Your Mini Song", "noiDung": "Choose or learn a short song and rehearse for presentation.", "tuVung": "choose, rehearse, ready, practice, improve, mistake, try again, better, prepare, goal, show, proud" },
+          { "buoi": 8, "tieuDe": "Music Showcase", "noiDung": "Perform a short piece and describe what you learned in English.", "tuVung": "showcase, perform, play, describe, learned, favorite, chord, song, proud, audience, thank you, music" }
+        ]
+      }
+    ]
+  }
+]

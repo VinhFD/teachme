@@ -157,7 +157,7 @@ export default function RegistrationsPage() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
+          <p className="mt-4 text-content">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -168,16 +168,16 @@ export default function RegistrationsPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-3xl font-bold text-blue-900">{t('dashboard.registrations.title')}</h1>
-          <p className="text-blue-600 mt-1">{t('dashboard.registrations.subtitle')}</p>
+          <p className="text-content mt-1">{t('dashboard.registrations.subtitle')}</p>
         </div>
       </div>
 
       {!hasAnyData ? (
         <Card>
           <CardContent className="py-12 text-center">
-            <FileText className="w-16 h-16 text-blue-400 mx-auto mb-4" />
+            <FileText className="w-16 h-16 text-content-subtle mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('dashboard.registrations.emptyTitle')}</h3>
-            <p className="text-blue-600">{t('dashboard.registrations.emptyDescription')}</p>
+            <p className="text-content">{t('dashboard.registrations.emptyDescription')}</p>
           </CardContent>
         </Card>
       ) : (
@@ -224,9 +224,9 @@ export default function RegistrationsPage() {
           {filteredRegistrations.length === 0 ? (
             <Card>
               <CardContent className="py-12 text-center">
-                <FileText className="w-16 h-16 text-blue-400 mx-auto mb-4" />
+                <FileText className="w-16 h-16 text-content-subtle mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-blue-900 mb-2">{t('dashboard.registrations.notFoundTitle')}</h3>
-                <p className="text-blue-600 mb-4">{t('dashboard.registrations.notFoundDescription')}</p>
+                <p className="text-content mb-4">{t('dashboard.registrations.notFoundDescription')}</p>
                 {hasActiveFilters && (
                   <button
                     type="button"
@@ -270,14 +270,14 @@ export default function RegistrationsPage() {
                       <TableRow key={registration.id}>
                         <TableCell>
                           <div className="flex items-center space-x-2">
-                            <User className="w-4 h-4 text-blue-600" />
+                            <User className="w-4 h-4 text-content" />
                             <span className="font-medium">{registration.student_name}</span>
                           </div>
                         </TableCell>
                         <TableCell>
                           <div>
                             <div className="font-medium">{registration.course.title}</div>
-                            <div className="text-sm text-blue-600">
+                            <div className="text-sm text-content">
                               {registration.course.category.icon} {registration.course.category.name}
                             </div>
                           </div>
@@ -286,20 +286,20 @@ export default function RegistrationsPage() {
                           {registration.study_group ? (
                             <div>
                               <div className="font-medium text-sm">{registration.study_group.name}</div>
-                              <div className="text-xs text-blue-600">{registration.study_group.location}</div>
+                              <div className="text-xs text-content">{registration.study_group.location}</div>
                             </div>
                           ) : (
                             <span className="text-sm text-gray-400">{t('common.dash')}</span>
                           )}
                         </TableCell>
                         <TableCell>
-                          <div className="flex items-center space-x-1 text-blue-600">
+                          <div className="flex items-center space-x-1 text-content">
                             <Phone className="w-4 h-4" />
                             <span>{registration.phone}</span>
                           </div>
                         </TableCell>
                         <TableCell>
-                          <div className="flex items-center space-x-1 text-blue-600">
+                          <div className="flex items-center space-x-1 text-content">
                             <MapPin className="w-4 h-4" />
                             <span>{registration.student_location}</span>
                           </div>
@@ -308,18 +308,18 @@ export default function RegistrationsPage() {
                           {timeSlots.length > 0 ? (
                             <div className="space-y-1">
                               {timeSlots.map((slot: string, index: number) => (
-                                <div key={index} className="flex items-center text-sm text-blue-600">
+                                <div key={index} className="flex items-center text-sm text-content">
                                   <Calendar className="w-3 h-3 mr-1" />
                                   {slot}
                                 </div>
                               ))}
                             </div>
                           ) : (
-                            <span className="text-sm text-blue-500">{t('dashboard.registrations.noSchedule')}</span>
+                            <span className="text-sm text-content-muted">{t('dashboard.registrations.noSchedule')}</span>
                           )}
                         </TableCell>
                         <TableCell>
-                          <div className="text-sm text-blue-600">
+                          <div className="text-sm text-content">
                             {new Date(registration.created_at).toLocaleDateString('vi-VN', {
                               year: 'numeric',
                               month: 'short',
@@ -332,10 +332,10 @@ export default function RegistrationsPage() {
                         <TableCell>
                           {registration.note ? (
                             <div className="max-w-xs">
-                              <p className="text-sm text-blue-600 line-clamp-2">{registration.note}</p>
+                              <p className="text-sm text-content line-clamp-2">{registration.note}</p>
                             </div>
                           ) : (
-                            <span className="text-sm text-blue-500">-</span>
+                            <span className="text-sm text-content-muted">-</span>
                           )}
                         </TableCell>
                       </TableRow>

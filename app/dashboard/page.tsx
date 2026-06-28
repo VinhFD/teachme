@@ -117,7 +117,7 @@ export default function DashboardPage() {
         {statCards.map((stat) => {
           const Icon = stat.icon;
           const colorClasses = {
-            blue: 'bg-blue-50 text-blue-600',
+            blue: 'bg-blue-50 text-content',
             green: 'bg-green-50 text-green-600',
             indigo: 'bg-indigo-50 text-indigo-600',
             purple: 'bg-purple-50 text-purple-600',
@@ -128,7 +128,7 @@ export default function DashboardPage() {
             <Link key={stat.title} href={stat.href}>
               <Card className="hover:shadow-lg transition-shadow cursor-pointer">
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
-                  <CardTitle className="text-sm font-medium text-blue-600">{stat.title}</CardTitle>
+                  <CardTitle className="text-sm font-medium text-content">{stat.title}</CardTitle>
                   <div className={`p-2 rounded-lg ${colorClasses[stat.color as keyof typeof colorClasses]}`}>
                     <Icon className="w-5 h-5" />
                   </div>

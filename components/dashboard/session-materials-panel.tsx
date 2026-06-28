@@ -134,7 +134,7 @@ export function SessionMaterialsPanel({
             }}
           >
             <div className="text-center py-4">
-              <Upload className="w-8 h-8 text-blue-400 mx-auto mb-2" />
+              <Upload className="w-8 h-8 text-content-subtle mx-auto mb-2" />
               <p className="text-sm text-gray-600">{t('materials.teacher.dropHint')}</p>
               {pendingFile && (
                 <p className="text-xs text-green-700 mt-2">✓ {pendingFile.name}</p>

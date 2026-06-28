@@ -76,7 +76,7 @@ export default function RegisterPage() {
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
+          <p className="mt-4 text-content">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -145,14 +145,14 @@ export default function RegisterPage() {
           </form>
           <div className="mt-4 text-center text-sm space-y-2">
             <p>
-              <span className="text-blue-600">{t('auth.registerTeacher.hasAccount')} </span>
-              <Link href="/login" className="text-blue-600 hover:underline">
+              <span className="text-content">{t('auth.registerTeacher.hasAccount')} </span>
+              <Link href="/login" className="text-content hover:underline">
                 {t('common.login')}
               </Link>
             </p>
             <p>
               <span className="text-gray-500">{t('auth.registerTeacher.isStudent')} </span>
-              <Link href="/register/student" className="text-blue-600 hover:underline">
+              <Link href="/register/student" className="text-content hover:underline">
                 {t('auth.registerTeacher.registerStudent')}
               </Link>
             </p>

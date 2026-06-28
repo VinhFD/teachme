@@ -166,7 +166,7 @@ export default function ProfilePage() {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
+          <p className="mt-4 text-content">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -176,7 +176,7 @@ export default function ProfilePage() {
     <div>
       <div className="mb-6">
         <h1 className="text-3xl font-bold text-blue-900">{t('dashboard.profile.title')}</h1>
-        <p className="text-blue-600 mt-1">{t('dashboard.profile.subtitle')}</p>
+        <p className="text-content mt-1">{t('dashboard.profile.subtitle')}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -251,7 +251,7 @@ export default function ProfilePage() {
                           <button
                             type="button"
                             onClick={() => removeItem('languages', index)}
-                            className="ml-2 text-blue-600 hover:text-blue-800"
+                            className="ml-2 text-content hover:text-blue-800"
                           >
                             ×
                           </button>
@@ -298,7 +298,7 @@ export default function ProfilePage() {
                           <button
                             type="button"
                             onClick={() => removeItem('skills', index)}
-                            className="ml-2 text-blue-600 hover:text-blue-800"
+                            className="ml-2 text-content hover:text-blue-800"
                           >
                             ×
                           </button>
@@ -364,7 +364,7 @@ export default function ProfilePage() {
                           <button
                             type="button"
                             onClick={() => removeItem('teaching_locations', index)}
-                            className="ml-2 text-blue-600 hover:text-blue-800"
+                            className="ml-2 text-content hover:text-blue-800"
                           >
                             ×
                           </button>
@@ -412,7 +412,7 @@ export default function ProfilePage() {
                   </div>
                 ) : (
                   <div className="w-full h-64 bg-blue-100 rounded-lg flex items-center justify-center">
-                    <User className="w-24 h-24 text-blue-400" />
+                    <User className="w-24 h-24 text-content-subtle" />
                   </div>
                 )}
                 <FileUploadDragDrop
@@ -423,8 +423,8 @@ export default function ProfilePage() {
                   onUploadError={(error) => toast.error(error)}
                 >
                   <div className="flex flex-col items-center justify-center p-4 text-center">
-                    <Upload className="w-8 h-8 text-blue-400 mb-2" />
-                    <p className="text-sm text-blue-600">{t('dashboard.profile.uploadAvatar')}</p>
+                    <Upload className="w-8 h-8 text-content-subtle mb-2" />
+                    <p className="text-sm text-content">{t('dashboard.profile.uploadAvatar')}</p>
                   </div>
                 </FileUploadDragDrop>
               </div>

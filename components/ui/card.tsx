@@ -49,7 +49,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-sm text-blue-500", className)}
+    className={cn("text-sm text-content-muted", className)}
     {...props}
   />
 ))

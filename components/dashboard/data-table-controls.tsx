@@ -50,7 +50,7 @@ export function DataTableControls({
   return (
     <div className="space-y-4 mb-6">
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-blue-400 w-5 h-5" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-content-subtle w-5 h-5" />
         <Input
           type="text"
           placeholder={resolvedSearchPlaceholder}
@@ -69,7 +69,7 @@ export function DataTableControls({
         )}
         {filters.map((f) => (
           <div key={f.id} className="min-w-[140px] flex-1 max-w-[200px]">
-            <label htmlFor={f.id} className="block text-xs font-medium text-blue-600 mb-1">
+            <label htmlFor={f.id} className="block text-xs font-medium text-content mb-1">
               {f.label}
             </label>
             <select
@@ -88,7 +88,7 @@ export function DataTableControls({
         ))}
 
         <div className="min-w-[160px] flex-1 max-w-[220px]">
-          <label htmlFor="table-sort" className="block text-xs font-medium text-blue-600 mb-1">
+          <label htmlFor="table-sort" className="block text-xs font-medium text-content mb-1">
             <span className="inline-flex items-center gap-1">
               <ArrowUpDown className="w-3 h-3" />
               {resolvedSortLabel}
@@ -117,7 +117,7 @@ export function DataTableControls({
       </div>
 
       {resultCount !== undefined && (
-        <p className="text-sm text-blue-600">
+        <p className="text-sm text-content">
           {t('dashboard.dataTable.showing')}{' '}
           <span className="font-semibold text-blue-900">{resultCount}</span>
           {totalCount !== undefined && totalCount !== resultCount && (

@@ -55,13 +55,21 @@ async function translateChunk(
   url.searchParams.set('q', text);
   url.searchParams.set('langpair', langpair);
 
-  const res = await fetch(url.toString());
-  if (!res.ok) throw new Error(`Translation API error: ${res.status}`);
-  const data = await res.json();
-  if (data.responseStatus !== 200 && data.responseStatus !== '200') {
-    throw new Error(data.responseDetails || 'Translation failed');
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const res = await fetch(url.toString());
+    if (res.status === 429) {
+      await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+      continue;
+    }
+    if (!res.ok) throw new Error(`Translation API error: ${res.status}`);
+    const data = await res.json();
+    if (data.responseStatus !== 200 && data.responseStatus !== '200') {
+      throw new Error(data.responseDetails || 'Translation failed');
+    }
+    return data.responseData?.translatedText ?? text;
   }
-  return data.responseData?.translatedText ?? text;
+
+  throw new Error('Translation API error: 429');
 }
 
 /** Dịch plain text; hỗ trợ OPENAI_API_KEY hoặc MyMemory (miễn phí). */
@@ -75,7 +83,7 @@ export async function translateText(
   const parts: string[] = [];
   for (const chunk of chunks) {
     parts.push(await translateChunk(chunk, from, to));
-    if (chunks.length > 1) await new Promise((r) => setTimeout(r, 200));
+    if (chunks.length > 1) await new Promise((r) => setTimeout(r, 400));
   }
   return parts.join(' ');
 }

@@ -50,23 +50,27 @@ export async function syncCourseTranslations(
   const target = targetLocale(source);
 
   try {
-    const [
-      title,
-      course_overview,
-      learning_outcomes,
-      teaching_method,
-      expected_duration,
-      syllabus,
-    ] = await Promise.all([
-      translateText(course.title, source, target),
-      translateRichContentJson(course.course_overview, source, target),
-      translateRichContentJson(course.learning_outcomes, source, target),
-      translateRichContentJson(course.teaching_method, source, target),
-      course.expected_duration
-        ? translateText(course.expected_duration, source, target)
-        : Promise.resolve(null),
-      translateSyllabusJson(course.syllabus, source, target),
-    ]);
+    const title = await translateText(course.title, source, target);
+    await new Promise((r) => setTimeout(r, 400));
+    const course_overview = await translateRichContentJson(course.course_overview, source, target);
+    await new Promise((r) => setTimeout(r, 400));
+    const learning_outcomes = await translateRichContentJson(
+      course.learning_outcomes,
+      source,
+      target
+    );
+    await new Promise((r) => setTimeout(r, 400));
+    const teaching_method = await translateRichContentJson(
+      course.teaching_method,
+      source,
+      target
+    );
+    await new Promise((r) => setTimeout(r, 400));
+    const expected_duration = course.expected_duration
+      ? await translateText(course.expected_duration, source, target)
+      : null;
+    await new Promise((r) => setTimeout(r, 400));
+    const syllabus = await translateSyllabusJson(course.syllabus, source, target);
 
     await prisma.courseTranslation.upsert({
       where: {
@@ -137,4 +141,36 @@ export async function syncCourseTranslations(
       error: message,
     };
   }
+}
+
+/** Đồng bộ bản dịch cho mọi khóa đã publish. */
+export async function syncAllCourseTranslations(): Promise<{
+  total: number;
+  succeeded: number;
+  failed: number;
+  errors: string[];
+}> {
+  const courses = await prisma.course.findMany({
+    where: { is_published: true },
+    select: { id: true, title: true },
+  });
+
+  let succeeded = 0;
+  let failed = 0;
+  const errors: string[] = [];
+
+  for (const course of courses) {
+    const result = await syncCourseTranslations(course.id);
+    if (result.success) {
+      succeeded++;
+      console.log(`✅ ${course.title}`);
+    } else {
+      failed++;
+      errors.push(`${course.title}: ${result.error}`);
+      console.warn(`⚠️  ${course.title}: ${result.error}`);
+    }
+    await new Promise((r) => setTimeout(r, 800));
+  }
+
+  return { total: courses.length, succeeded, failed, errors };
 }

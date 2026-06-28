@@ -64,7 +64,7 @@ export default function CategoriesPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Back Button */}
         <div className="mb-6">
-          <Link href="/" className="inline-flex items-center text-blue-600 hover:text-blue-700">
+          <Link href="/" className="inline-flex items-center text-blue-700 hover:text-blue-800">
             <ArrowLeft className="w-4 h-4 mr-2" />
             <span>{t('nav.public.backToHome')}</span>
           </Link>
@@ -73,20 +73,20 @@ export default function CategoriesPage() {
         {/* Page Title */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-blue-900 mb-2">{t('pages.categories.title')}</h1>
-          <p className="text-blue-600">{t('pages.categories.subtitle')}</p>
+          <p className="text-content">{t('pages.categories.subtitle')}</p>
         </div>
 
         {/* Categories Grid */}
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-blue-600">{t('common.loading')}</p>
+            <p className="mt-4 text-content">{t('common.loading')}</p>
           </div>
         ) : categories.length === 0 ? (
           <div className="text-center py-12">
-            <BookOpen className="w-16 h-16 text-blue-400 mx-auto mb-4" />
+            <BookOpen className="w-16 h-16 text-content-subtle mx-auto mb-4" />
             <h3 className="text-xl font-semibold text-blue-900 mb-2">{t('pages.categories.emptyTitle')}</h3>
-            <p className="text-blue-600">{t('pages.categories.emptyDescription')}</p>
+            <p className="text-content">{t('pages.categories.emptyDescription')}</p>
           </div>
         ) : (
           <div className="space-y-6">
@@ -103,7 +103,7 @@ export default function CategoriesPage() {
                           {parentCategory.name}
                         </CardTitle>
                         {parentCategory.description && (
-                          <CardDescription className="text-blue-600">
+                          <CardDescription className="text-content">
                             {parentCategory.description}
                           </CardDescription>
                         )}
@@ -147,8 +147,16 @@ export default function CategoriesPage() {
                         </Link>
                       ))}
                     </div>
+                  ) : parentCategory.courseCount && parentCategory.courseCount > 0 ? (
+                    <Link href={`/?categoryId=${parentCategory.id}`}>
+                      <Button variant="outline" size="sm">
+                        {t('pages.categories.viewCourses', { count: parentCategory.courseCount })}
+                      </Button>
+                    </Link>
                   ) : (
-                    <p className="text-blue-600 text-sm">{t('pages.categories.noChildCategories')}</p>
+                    <p className="text-content-muted text-sm">
+                      {t('pages.categories.noCoursesYet')}
+                    </p>
                   )}
                 </CardContent>
               </Card>

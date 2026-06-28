@@ -38,7 +38,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const checkAuth = async () => {
     try {
-      const response = await fetch('/api/auth/me');
+      const response = await fetch('/api/auth/me', {
+        signal: AbortSignal.timeout(15000),
+      });
       if (response.ok) {
         const data = await response.json();
         setUser(data.user);

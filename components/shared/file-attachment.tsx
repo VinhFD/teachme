@@ -20,15 +20,15 @@ const getFileIcon = (mimetype?: string) => {
   if (!mimetype) return <FileIcon className="w-5 h-5" />;
   
   if (mimetype.startsWith('image/')) {
-    return <ImageIcon className="w-5 h-5 text-blue-500" />;
+    return <ImageIcon className="w-5 h-5 text-content-muted" />;
   }
   if (mimetype.includes('pdf')) {
     return <FileText className="w-5 h-5 text-red-500" />;
   }
   if (mimetype.includes('word') || mimetype.includes('document')) {
-    return <FileText className="w-5 h-5 text-blue-600" />;
+    return <FileText className="w-5 h-5 text-content" />;
   }
-  return <FileIcon className="w-5 h-5 text-blue-500" />;
+  return <FileIcon className="w-5 h-5 text-content-muted" />;
 };
 
 const formatFileSize = (bytes?: number): string => {
@@ -92,7 +92,7 @@ export function FileAttachment({
       <label className="block text-sm font-medium text-blue-700 mb-2">
         {label}
         {maxFiles > 0 && (
-          <span className="text-blue-500 text-xs ml-1">
+          <span className="text-content-muted text-xs ml-1">
             ({filesArray.length}/{maxFiles})
           </span>
         )}
@@ -112,11 +112,11 @@ export function FileAttachment({
             className="min-h-[100px]"
           >
             <div className="flex flex-col items-center justify-center p-6 text-center">
-              <Paperclip className="w-8 h-8 text-blue-400 mb-2" />
+              <Paperclip className="w-8 h-8 text-content-subtle mb-2" />
               <p className="text-sm font-medium text-blue-700">
                 Click to attach files or drag and drop
               </p>
-              <p className="text-xs text-blue-500 mt-1">
+              <p className="text-xs text-content-muted mt-1">
                 Max {maxSizeMB}MB per file • {maxFiles - filesArray.length} file{maxFiles - filesArray.length !== 1 ? 's' : ''} remaining
               </p>
             </div>
@@ -139,7 +139,7 @@ export function FileAttachment({
                     {file.filename}
                   </p>
                   {file.size && (
-                    <p className="text-xs text-blue-500">
+                    <p className="text-xs text-content-muted">
                       {formatFileSize(file.size)}
                     </p>
                   )}
@@ -149,14 +149,14 @@ export function FileAttachment({
               <div className="flex items-center space-x-2">
                 <button
                   onClick={() => handleDownload(file)}
-                  className="p-1.5 text-blue-600 hover:text-blue-700 transition-colors"
+                  className="p-1.5 text-blue-700 hover:text-blue-800 transition-colors"
                   title="Download"
                 >
                   <Download className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => handleRemoveFile(file.id)}
-                  className="p-1.5 text-blue-600 hover:text-red-600 transition-colors"
+                  className="p-1.5 text-content hover:text-red-600 transition-colors"
                   title="Remove"
                 >
                   <X className="w-4 h-4" />
@@ -168,7 +168,7 @@ export function FileAttachment({
       )}
 
       {filesArray.length === 0 && (
-        <div className="text-center py-4 text-blue-500 text-sm">
+        <div className="text-center py-4 text-content-muted text-sm">
           No files attached
         </div>
       )}

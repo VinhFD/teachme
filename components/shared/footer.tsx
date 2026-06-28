@@ -38,6 +38,13 @@ export function Footer() {
                 });
               }
             });
+          } else {
+            allChildren.push({
+              id: parent.id,
+              name: parent.name,
+              slug: parent.slug,
+              courseCount: parent.courseCount || 0,
+            });
           }
         });
         // Sort by courseCount and take top 4
@@ -57,25 +64,25 @@ export function Footer() {
           {/* Company Info */}
           <div className="space-y-4">
             <Logo size="md" showText={false} />
-            <p className="text-blue-600 text-sm leading-relaxed">{t('footer.tagline')}</p>
+            <p className="text-content text-sm leading-relaxed">{t('footer.tagline')}</p>
             <div className="flex space-x-4">
               <a
                 href="#"
-                className="text-blue-500 hover:text-blue-700 transition-colors"
+                className="text-blue-700 hover:text-blue-800 transition-colors"
                 aria-label="Facebook"
               >
                 <Facebook className="w-5 h-5" />
               </a>
               <a
                 href="#"
-                className="text-blue-500 hover:text-blue-700 transition-colors"
+                className="text-blue-700 hover:text-blue-800 transition-colors"
                 aria-label="Instagram"
               >
                 <Instagram className="w-5 h-5" />
               </a>
               <a
                 href="#"
-                className="text-blue-500 hover:text-blue-700 transition-colors"
+                className="text-blue-700 hover:text-blue-800 transition-colors"
                 aria-label="Youtube"
               >
                 <Youtube className="w-5 h-5" />
@@ -88,32 +95,32 @@ export function Footer() {
             <h3 className="text-blue-900 font-semibold mb-4">{t('footer.quickLinks')}</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/about" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                <Link href="/about" className="text-blue-700 hover:text-blue-800 text-sm transition-colors">
                   {t('nav.public.about')}
                 </Link>
               </li>
               <li>
-                <Link href="/" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                <Link href="/" className="text-blue-700 hover:text-blue-800 text-sm transition-colors">
                   {t('nav.public.courses')}
                 </Link>
               </li>
               <li>
-                <Link href="/categories" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                <Link href="/categories" className="text-blue-700 hover:text-blue-800 text-sm transition-colors">
                   {t('nav.public.categories')}
                 </Link>
               </li>
               <li>
-                <Link href="/about-us" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                <Link href="/about-us" className="text-blue-700 hover:text-blue-800 text-sm transition-colors">
                   {t('nav.public.aboutUs')}
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                <Link href="/login" className="text-blue-700 hover:text-blue-800 text-sm transition-colors">
                   {t('nav.public.login')}
                 </Link>
               </li>
               <li>
-                <Link href="/register" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                <Link href="/register" className="text-blue-700 hover:text-blue-800 text-sm transition-colors">
                   {t('nav.public.registerStudent')}
                 </Link>
               </li>
@@ -130,21 +137,21 @@ export function Footer() {
                     <li key={category.id}>
                       <Link 
                         href={`/?categoryId=${category.id}`} 
-                        className="text-blue-600 hover:text-blue-700 text-sm transition-colors"
+                        className="text-blue-700 hover:text-blue-800 text-sm transition-colors"
                       >
                         {category.name}
                       </Link>
                     </li>
                   ))}
                   <li>
-                    <Link href="/categories" className="text-blue-600 hover:text-blue-700 text-sm transition-colors font-medium">
+                    <Link href="/categories" className="text-blue-700 hover:text-blue-800 text-sm transition-colors font-medium">
                       {t('footer.viewAllCategoriesArrow')}
                     </Link>
                   </li>
                 </>
               ) : (
                 <li>
-                  <Link href="/categories" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                  <Link href="/categories" className="text-blue-700 hover:text-blue-800 text-sm transition-colors">
                     {t('footer.viewAllCategories')}
                   </Link>
                 </li>
@@ -157,20 +164,20 @@ export function Footer() {
             <h3 className="text-blue-900 font-semibold mb-4">{t('footer.contact')}</h3>
             <ul className="space-y-3">
               <li className="flex items-start space-x-3">
-                <Mail className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                <a href="mailto:contact@teachme.com" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                <Mail className="w-5 h-5 text-content mt-0.5 flex-shrink-0" />
+                <a href="mailto:contact@teachme.com" className="text-blue-700 hover:text-blue-800 text-sm transition-colors">
                   contact@teachme.com
                 </a>
               </li>
               <li className="flex items-start space-x-3">
-                <Phone className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                <a href="tel:+84123456789" className="text-blue-600 hover:text-blue-700 text-sm transition-colors">
+                <Phone className="w-5 h-5 text-content mt-0.5 flex-shrink-0" />
+                <a href="tel:+84123456789" className="text-blue-700 hover:text-blue-800 text-sm transition-colors">
                   +84 123 456 789
                 </a>
               </li>
               <li className="flex items-start space-x-3">
-                <MapPin className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-                <span className="text-blue-600 text-sm">
+                <MapPin className="w-5 h-5 text-content mt-0.5 flex-shrink-0" />
+                <span className="text-content text-sm">
                   {t('footer.location')}
                 </span>
               </li>
@@ -181,17 +188,17 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-8 pt-8 border-t border-gray-200">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-blue-600 text-sm">
+            <p className="text-content text-sm">
               {t('footer.copyright', { year: currentYear })}
             </p>
             <div className="flex space-x-6 text-sm">
-              <Link href="#" className="text-blue-600 hover:text-blue-700 transition-colors">
+              <Link href="#" className="text-blue-700 hover:text-blue-800 transition-colors">
                 {t('footer.privacy')}
               </Link>
-              <Link href="#" className="text-blue-600 hover:text-blue-700 transition-colors">
+              <Link href="#" className="text-blue-700 hover:text-blue-800 transition-colors">
                 {t('footer.terms')}
               </Link>
-              <Link href="#" className="text-blue-600 hover:text-blue-700 transition-colors">
+              <Link href="#" className="text-blue-700 hover:text-blue-800 transition-colors">
                 {t('footer.faq')}
               </Link>
             </div>

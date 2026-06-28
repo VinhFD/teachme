@@ -32,7 +32,7 @@ export function RichContentPreview({
     <div className={`rich-content-preview ${className}`}>
       {/* Text Preview - Only from first text block, max 150 chars */}
       {textPreview && (
-        <div className="text-sm text-blue-600 mb-2 line-clamp-2">
+        <div className="text-sm text-content mb-2 line-clamp-2">
           {textPreview}
         </div>
       )}

@@ -22,6 +22,7 @@ import {
 import { parseScheduleSlots } from '@/shared/study-group';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLocale, useTranslations } from '@/contexts/locale-context';
+import { parseBioBlocks } from '@/lib/teacher-profile';
 
 interface StudyGroupOption {
   id: string;
@@ -336,7 +337,7 @@ export default function CourseDetailPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-          <p className="mt-4 text-blue-600">{t('common.loading')}</p>
+          <p className="mt-4 text-content">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -370,7 +371,7 @@ export default function CourseDetailPage() {
             <Card>
               <CardHeader>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded">
+                  <span className="text-sm font-medium text-blue-800 bg-blue-50 px-3 py-1 rounded">
                     {course.category.icon} {course.category.name}
                   </span>
                 </div>
@@ -481,7 +482,7 @@ export default function CourseDetailPage() {
                       />
                     ) : (
                       <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center hover:bg-blue-200 transition-colors">
-                        <User className="w-8 h-8 text-blue-600" />
+                        <User className="w-8 h-8 text-content" />
                       </div>
                     )}
                   </Link>
@@ -492,27 +493,18 @@ export default function CourseDetailPage() {
                       </h4>
                     </Link>
                     {course.teacher.bio && (
-                      <div className="text-blue-600 mt-1">
+                      <div className="text-content mt-1">
                         {(() => {
-                          try {
-                            const bioBlocks = JSON.parse(course.teacher.bio);
-                            if (Array.isArray(bioBlocks) && bioBlocks.length > 0) {
-                              return <RichContentViewer content={bioBlocks} />;
-                            }
-                          } catch {
-                            // If not JSON, treat as plain text
-                            return (
-                              <p className="text-blue-600">
-                                {course.teacher.bio}
-                              </p>
-                            );
+                          const bioBlocks = parseBioBlocks(course.teacher.bio, locale);
+                          if (bioBlocks && bioBlocks.length > 0) {
+                            return <RichContentViewer content={bioBlocks} />;
                           }
                           return null;
                         })()}
                       </div>
                     )}
                     {course.teacher.nationality && (
-                      <p className="text-sm text-blue-500 mt-1">
+                      <p className="text-sm text-content-muted mt-1">
                         <MapPin className="w-4 h-4 inline mr-1" />
                         {course.teacher.nationality}
                       </p>
@@ -534,7 +526,7 @@ export default function CourseDetailPage() {
                     : t('course.detail.registerDescGuest')}
                 </CardDescription>
                 {isStudent && (
-                  <p className="text-sm text-blue-600 mt-2">
+                  <p className="text-sm text-content mt-2">
                     <Link href="/student" className="underline font-medium">
                       {t('course.detail.viewMyCourses')}
                     </Link>
@@ -546,7 +538,7 @@ export default function CourseDetailPage() {
                   <div className="text-center py-8">
                     <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" />
                     <h3 className="font-semibold text-lg mb-2">{t('course.detail.successTitle')}</h3>
-                    <p className="text-blue-600 text-sm mb-4">
+                    <p className="text-content text-sm mb-4">
                       {t('course.detail.successMessage')}
                     </p>
                     <div className="space-y-3">
@@ -697,7 +689,7 @@ export default function CourseDetailPage() {
                     </div>
 
                     <div className="pt-4 border-t">
-                      <div className="space-y-2 mb-4 text-sm text-blue-600">
+                      <div className="space-y-2 mb-4 text-sm text-content">
                         {course.expected_duration && (
                           <div className="flex items-center">
                             <Clock className="w-4 h-4 mr-2" />
@@ -739,7 +731,7 @@ export default function CourseDetailPage() {
                 <h3 className="text-lg sm:text-xl font-semibold text-blue-900">
                   {t('course.detail.syllabusModalTitle', { count: sessionCount })}
                 </h3>
-                <p className="text-sm text-blue-600 mt-1">
+                <p className="text-sm text-content mt-1">
                   {t('course.detail.syllabusModalCourse')} <span className="font-medium">{course.title}</span>
                 </p>
               </div>

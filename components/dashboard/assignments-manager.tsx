@@ -372,7 +372,7 @@ export function AssignmentsManager({ groupId, groupName, courseTitle }: Assignme
                         date: new Date(a.due_at).toLocaleString(),
                       })}`}
                   </p>
-                  <p className="text-xs text-blue-600 mt-1">
+                  <p className="text-xs text-content mt-1">
                     {t('assignments.teacher.submittedCount', {
                       count: a.submitted_count ?? 0,
                     })}
@@ -428,7 +428,7 @@ export function AssignmentsManager({ groupId, groupName, courseTitle }: Assignme
                           <li key={f.file_url}>
                             <a
                               href={f.file_url}
-                              className="text-blue-600 hover:underline flex items-center gap-1"
+                              className="text-content hover:underline flex items-center gap-1"
                               target="_blank"
                               rel="noopener noreferrer"
                             >
